@@ -130,6 +130,16 @@ instance (f : Family) : Decidable f.valid := by
   unfold Family.valid
   cases f.destination <;> infer_instance
 
+/-- A verified affine walk into a smaller checkpoint works at every index. -/
+theorem smaller_of_walk {l d : Line} {cs : List Char} (route : walk l cs = some d)
+    (hscale : d.stride ≤ l.stride) (hbase : d.start < l.start)
+    (hd : d.stride % 12 = 0) (hb : d.start % 12 = 5) (q : ℕ) :
+    ∃ p < l.value q, p % 12 = 5 ∧ Meet (l.value q) p := by
+  have hm := walk_sound route q
+  have hmul := Nat.mul_le_mul_right q hscale
+  exact ⟨d.value q, by change d.stride*q+d.start < l.stride*q+l.start; omega,
+    by simp [Line.value, Nat.add_mod, Nat.mul_mod, hd, hb], hm⟩
+
 theorem Family.smaller_checkpoint {f : Family} (h : f.valid) (q : ℕ) :
     let n := f.modulus * q + f.residue
     ∃ p < n, p % 12 = 5 ∧ Meet n p := by
@@ -139,10 +149,8 @@ theorem Family.smaller_checkpoint {f : Family} (h : f.valid) (q : ℕ) :
   | some d =>
     rw [he] at hs
     obtain ⟨hscale, hbase, hd, hb⟩ := hs
-    have hm := walk_sound (show walk ⟨f.modulus, f.residue⟩ f.moves.toList = some d from he) q
-    have hmul := Nat.mul_le_mul_right q hscale
-    exact ⟨d.value q, by change d.stride*q+d.start < f.modulus*q+f.residue; omega,
-      by simp [Line.value, Nat.add_mod, Nat.mul_mod, hd, hb], hm⟩
+    exact smaller_of_walk (show walk ⟨f.modulus, f.residue⟩ f.moves.toList = some d from he)
+      hscale hbase hd hb q
 
 /-- A matching residue in each coordinate identifies the same source family. -/
 theorem Family.excludes {f : Family} (h : f.valid) {n : ℕ}

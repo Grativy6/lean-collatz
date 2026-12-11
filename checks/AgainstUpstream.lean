@@ -83,6 +83,21 @@ theorem finite_meeting_limit (T B : ℕ) :
           (CollatzConjecture.collatzStep^[j]) (17+384*r) :=
   CollatzMarks.Window.seventeen_needs_unbounded_search T B
 
+/-- Every index of the form eight times t supplies an ordinary meeting. -/
+theorem eight_six_handoff (t : ℕ) :
+    (CollatzConjecture.collatzStep^[6]) (5+108*(8*t)) =
+      (CollatzConjecture.collatzStep^[10]) (17+384*(6*t)) :=
+  CollatzMarks.Handoff.eight_to_six t
+
+theorem higher_index_finish : ∃ t, (CollatzConjecture.collatzStep^[t]) (17+384*43659) = 1 :=
+  CollatzMarks.Handoff.converges_by_lower_companion
+
+/-- All indices still have to supply a marked history exceeding the budget. -/
+theorem from_eventual_marks (h : ∀ q > 0, ∃ a u w y e,
+    4+81*q=2^a*u ∧ CollatzMarks.History 3 u w y ∧ CollatzMarks.Handoff.alignmentPhase y=some e ∧
+      CollatzMarks.Handoff.budget a w e) : type_of% CollatzConjecture.collatz_conjecture :=
+  CollatzMarks.Handoff.collatz_iff_eventual_budget.mpr h
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := specimen
@@ -90,6 +105,7 @@ example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := from_addresses
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := entire_period
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := single_address
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := from_eventual_marks
   trivial
 
 open Lean Elab Command in
@@ -98,7 +114,8 @@ run_cmd do
     logInfo m!"Pinned reference {reference} | {← collectAxioms reference}"
   for claim in [``specimen, ``conditional, ``returns_seven, ``return_conditional,
       ``accepted_start, ``contradiction_start, ``from_no_counterexample,
-      ``smaller_ancestor, ``later_return, ``from_addresses, ``entire_period, ``two_starts, ``single_address, ``finite_meeting_limit] do
+      ``smaller_ancestor, ``later_return, ``from_addresses, ``entire_period, ``two_starts, ``single_address, ``finite_meeting_limit,
+      ``eight_six_handoff, ``higher_index_finish, ``from_eventual_marks] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

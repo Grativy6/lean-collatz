@@ -129,7 +129,7 @@ private theorem growth {n k : ℕ} (hd : 2^k ∣ n+1) :
 gives another nonnegative point of the same residue. Its smallest possible
 value is four. This forces the linear comparison in the required direction. -/
 private theorem compare_prefix {n p a L G C v v₀ r c : ℕ} (hn : 4 ≤ n)
-    (hC : 0 < C) (hpmod : p % 81 = 4) (hp : p = L*v+r) (ha : a = G*v+c)
+    (hC : 0 < C) (hpmod : 4 ≤ p % 81) (hp : p = L*v+r) (ha : a = G*v+c)
     (hc : c < G) (hdiv : 81 ∣ v₀) (hchange : G*v₀ = C*(n-4))
     (hlo : G*(p+1) ≤ L*(a+1)) (hband : C*n ≤ a ∧ a+1 ≤ C*(n+1)) : n ≤ p := by
   have hle : G*v₀ ≤ a := hchange ▸ (Nat.mul_le_mul_left C (Nat.sub_le n 4)).trans hband.1
@@ -196,8 +196,8 @@ private theorem short_meeting {n p i j : ℕ} (hd : 2^i ∣ n+1) (hj : j ≤ i)
 
 /-- Starts simultaneously near minus one in base two and four in base three
 cannot meet a smaller four-modulo-81 orbit within the two shortcut budgets. -/
-theorem no_shortcut_meeting_below {n p T i j : ℕ} (h2 : 2^T ∣ n+1)
-    (h3 : ∃ t, n = 4 + 81*3^T*t) (hp : p % 81 = 4) (hi : i ≤ T) (hj : j ≤ T)
+private theorem no_shortcut_meeting_of_lower_residue {n p T i j : ℕ} (h2 : 2^T ∣ n+1)
+    (h3 : ∃ t, n = 4 + 81*3^T*t) (hp : 4 ≤ p % 81) (hi : i ≤ T) (hj : j ≤ T)
     (he : (shortcut^[i]) n = (shortcut^[j]) p) : n ≤ p := by
   have hdi := (pow_dvd_pow 2 hi).trans h2
   by_cases hji : j ≤ i
@@ -252,6 +252,12 @@ theorem no_shortcut_meeting_below {n p T i j : ℕ} (h2 : 2^T ∣ n+1)
     ring
   exact compare_prefix (by omega) hC hp hP.symm ha hc (dvd_mul_right _ _) hchange hlow hband
 
+/-- The equal-residue shortcut criterion. -/
+theorem no_shortcut_meeting_below {n p T i j : ℕ} (h2 : 2^T ∣ n+1)
+    (h3 : ∃ t, n = 4 + 81*3^T*t) (hp : p % 81 = 4) (hi : i ≤ T) (hj : j ≤ T)
+    (he : (shortcut^[i]) n = (shortcut^[j]) p) : n ≤ p :=
+  no_shortcut_meeting_of_lower_residue h2 h3 hp.ge hi hj he
+
 /-- At a common ordinary state both shortcut trajectories can be synchronized:
 if the state is even, take its halving; an odd state is already synchronized. -/
 private def settled (x : ℕ) := if x % 2 = 0 then x / 2 else x
@@ -279,14 +285,20 @@ private theorem synchronize (j x : ℕ) :
           obtain ⟨i,hi,hit⟩ := ih j (by omega) (shortcut x)
           exact ⟨i+1,by omega,by rw [Function.iterate_succ_apply, show j+1+1 = j+2 by omega, Function.iterate_add_apply collatzStep j 2, hh]; exact hit⟩
 
-/-- The same obstruction applies to ordinary Collatz steps. -/
-theorem no_ordinary_meeting_below {n p T i j : ℕ} (h2 : 2^(T+1) ∣ n+1)
-    (h3 : ∃ t, n = 4 + 81*3^(T+1)*t) (hp : p % 81 = 4) (hi : i ≤ T) (hj : j ≤ T)
+/-- The comparison only needs the other starting residue to be at least four. -/
+theorem no_ordinary_meeting_of_lower_residue {n p T i j : ℕ} (h2 : 2^(T+1) ∣ n+1)
+    (h3 : ∃ t, n = 4 + 81*3^(T+1)*t) (hp : 4 ≤ p % 81) (hi : i ≤ T) (hj : j ≤ T)
     (he : (collatzStep^[i]) n = (collatzStep^[j]) p) : n ≤ p := by
   obtain ⟨k,hk,hx⟩ := synchronize i n
   obtain ⟨l,hl,hy⟩ := synchronize j p
-  exact no_shortcut_meeting_below h2 h3 hp (by omega : k ≤ T+1) (by omega : l ≤ T+1)
+  exact no_shortcut_meeting_of_lower_residue h2 h3 hp (by omega : k ≤ T+1) (by omega : l ≤ T+1)
     ((hx.trans (congrArg settled he)).trans hy.symm)
+
+/-- The same obstruction applies to ordinary Collatz steps. -/
+theorem no_ordinary_meeting_below {n p T i j : ℕ} (h2 : 2^(T+1) ∣ n+1)
+    (h3 : ∃ t, n = 4 + 81*3^(T+1)*t) (hp : p % 81 = 4) (hi : i ≤ T) (hj : j ≤ T)
+    (he : (collatzStep^[i]) n = (collatzStep^[j]) p) : n ≤ p :=
+  no_ordinary_meeting_of_lower_residue h2 h3 hp.ge hi hj he
 
 private theorem stays_high {n T i : ℕ} (h2 : 2^(T+1) ∣ n+1) (hi : i ≤ T) :
     n ≤ (collatzStep^[i]) n := by
