@@ -15,8 +15,9 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Streams](CollatzMarks/Streams.lean) and [frontier](CollatzMarks/Frontier.lean) | The positive-start test and the two-cut tail formulation of the open problem |
 | [Return paths](docs/RETURN-PATHS.md) | Factors of three after a one-cut run, entry into five modulo twelve, two smaller-return families and the rising first return from 41 |
 | [Certified starting points](CollatzMarks/StartingPoints.lean) | A strictly increasing family with exact first hits and the least failing checkpoint that would exist if Collatz were false |
+| [Least failing checkpoint](docs/LEAST-MARKS.md) | At Chris’s request on 11 December 2026, Hearthline checked first marks 2, 3 and 5, smaller ancestors, exact residue counts and the finite search limit |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved
 
-The missing statement is `BoundedStreamsEndInTwos`, equivalently `RemainingDescent`. The [return reduction](CollatzMarks/Returns.lean#L198) gives another precise obligation on 27 residue classes modulo 384. The run envelope excludes some long-run patterns. It leaves histories with shorter one-runs and possible nontrivial cycles to account for. Section 6 of the [supplied notes](docs/MARKED-CUTS.md) gives further proposed restrictions on a least counterexample. Those asymptotic restrictions have not been formalized in this checkpoint.
+The missing statement is `BoundedStreamsEndInTwos`, equivalently `RemainingDescent`. The [residue formulation](CollatzMarks/MarkSieve.lean) asks for a universal argument in each of 157,027 classes. The [finite-horizon obstruction](CollatzMarks/MarkLimits.lean) shows why a fixed number of forward steps cannot force the proposed dip. Section 6 of the [supplied notes](docs/MARKED-CUTS.md) gives further proposed asymptotic restrictions.

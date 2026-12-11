@@ -43,10 +43,29 @@ theorem from_no_counterexample (h : ∀ n, ¬CollatzMarks.LeastFailingReturn n) 
     type_of% Erdos1135.erdos_1135 :=
   CollatzMarks.collatz_of_no_least_failing_return h
 
+
+/-- Nine ordinary benchmark steps rule out a whole family of possible least failures. -/
+theorem smaller_ancestor (q : ℕ) :
+    (CollatzConjecture.collatzStep^[9]) (233 + 384 * q) = 593 + 972 * q :=
+  (CollatzMarks.ancestors_at_593 q).ordinary
+
+/-- A later ordinary return supplies a smaller checkpoint after an initial rise at q = 0. -/
+theorem later_return (q : ℕ) :
+    (CollatzConjecture.collatzStep^[19]) (7289 + 49152 * q) = 3893 + 26244 * q :=
+  (CollatzMarks.later_return_7289 q).1
+
+/-- A proof for every quotient at every surviving address suffices for the benchmark. -/
+theorem from_addresses
+    (h : ∀ a < 4478976, CollatzMarks.DyadicCandidate a → CollatzMarks.TernaryCandidate a →
+      ∀ q : ℕ, ¬CollatzMarks.LeastFailingReturn (a + 4478976 * q)) :
+    type_of% CollatzConjecture.collatz_conjecture :=
+  CollatzMarks.collatz_iff_no_failing_address.mpr h
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := specimen
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := return_conditional
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := from_addresses
   trivial
 
 open Lean Elab Command in
@@ -54,7 +73,8 @@ run_cmd do
   for reference in [``CollatzConjecture.collatz_conjecture, ``Erdos1135.erdos_1135] do
     logInfo m!"Pinned reference {reference} | {← collectAxioms reference}"
   for claim in [``specimen, ``conditional, ``returns_seven, ``return_conditional,
-      ``accepted_start, ``contradiction_start, ``from_no_counterexample] do
+      ``accepted_start, ``contradiction_start, ``from_no_counterexample,
+      ``smaller_ancestor, ``later_return, ``from_addresses] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
