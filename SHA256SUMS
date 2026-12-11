@@ -2,7 +2,7 @@ d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c  ./.gitattribut
 b106ca338a4196e7d8823996e2a123473d0a555d7d5e1c7c67171ee0062f5222  ./.github/workflows/certificate.yml
 e9e75b14e42e3189197e446ed76bcb1aea2a69f35b6941c8c84e10963b2a18c3  ./.gitignore
 e3e3fff6d5ba4b1885061796825c2c3fd198c5219fe1fc8822490661ff0d6fc5  ./BUILD-KEY.md
-b0d4f4834859d52406a18c6253bb99ef49a9ad64fa4c837d348d4a10e4c2830e  ./CERTIFICATE.md
+d725e8d8586574056fd0dc3f6907fe6793b2bbf2d80a3c933ce0581a3c576fa4  ./CERTIFICATE.md
 ba556b4c08654c23eee2e13a43d23a19e44ed3adffca133e278646bcf6c1a6a2  ./CollatzMarks.lean
 784c01eb5178da4786116bb707d1ed3c7e76f65a115b6d377d4c04a4da58fde3  ./CollatzMarks/Ancestry.lean
 d4a4c294ee5dfd7d56bdaed5532d32005fc32bb30f6f44caccebed6c1fd9c933  ./CollatzMarks/Audit.lean
@@ -49,4 +49,4 @@ d82bb7c52894d3da6c2d6aeb60b23f1f363ac2f1ea8aa681fd713211e39e03de  ./receipts/MAP
 1ee52695824bcd475366195bfff3effb290f4bcd5752eb7a317fdefdda75b75d  ./receipts/scaffold-v0.1.sha256
 d49083fe624a02f0b43cf73b4e71598598e4f5643c1d4941d7c5d15db0fa3d60  ./scripts/check_marks.py
 b0d6f427f8269e1fce106483aee21325acceec66362bdb30876d3c92830e4c07  ./scripts/find_routes.py
-13850363c43905744db68d58a0e6876a4ea9121085ed740418d1ad09c71e2b9a  ./scripts/verify.py
+5f68ec0d8f17fcb0e2f103857f0b34d1159ae8d44d83d5846f4d5875ffd95c7e  ./scripts/verify.py
