@@ -17,6 +17,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Certified starting points](CollatzMarks/StartingPoints.lean) | A strictly increasing family with exact first hits and the least failing checkpoint that would exist if Collatz were false |
 | [Least failing checkpoint](docs/LEAST-MARKS.md) | At Chris’s request on 11 December 2026, Hearthline checked first marks 2, 3 and 5, smaller ancestors, exact residue counts and the finite search limit |
 | [Finite certificate and progression proofs](CERTIFICATE.md) | On 11 December 2026 Chris asked Hearthline to continue and share the certificate. The replay covers one complete interval and the route table leaves 44,697 candidate addresses. The progression proof uses Monks’s sufficiency idea. |
+| [Search radius](docs/SEARCH-WINDOW.md) | Hearthline for Chris, 11 December 2026. Arbitrarily large convergent starts on the seventeen progression defeat every fixed pair of orbit-search budgets. |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved

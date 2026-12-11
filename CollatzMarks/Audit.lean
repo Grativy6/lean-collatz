@@ -117,7 +117,13 @@ run_cmd do
     ``CollatzMarks.Progression.seventeen_after_ten,
     ``CollatzMarks.Progression.seven_step_index_iff,
     ``CollatzMarks.Progression.upward_refit_increases,
-    ``CollatzMarks.Progression.long_wait_with_finish]
+    ``CollatzMarks.Progression.long_wait_with_finish,
+    ``CollatzMarks.Window.no_shortcut_meeting_below,
+    ``CollatzMarks.Window.no_ordinary_meeting_below,
+    ``CollatzMarks.Window.bounded_meeting_search_fails,
+    ``CollatzMarks.Window.collatz_iff_seventeen_descent,
+    ``CollatzMarks.Window.seventeen_needs_unbounded_search,
+    ``CollatzMarks.Window.first_companion_401]
   for claim in claims do
     let dependencies ← collectAxioms claim
     for ax in dependencies do

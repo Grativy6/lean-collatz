@@ -74,6 +74,15 @@ theorem single_address (h : ∀ q, CollatzMarks.ReachesOne (17 + 384*q)) :
     type_of% CollatzConjecture.collatz_conjecture :=
   CollatzMarks.Progression.collatz_iff_seventeen.mpr h
 
+/-- The two finite search clocks refer to the actual ordinary benchmark step. -/
+theorem finite_meeting_limit (T B : ℕ) :
+    ∃ q ≥ B, CollatzMarks.ReachesOne (17+384*q) ∧
+      (∀ i ≤ T, (CollatzConjecture.collatzStep^[i]) (17+384*q) ≠ 1) ∧
+      ∀ r < q, ∀ i ≤ T, ∀ j ≤ T,
+        (CollatzConjecture.collatzStep^[i]) (17+384*q) ≠
+          (CollatzConjecture.collatzStep^[j]) (17+384*r) :=
+  CollatzMarks.Window.seventeen_needs_unbounded_search T B
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := specimen
@@ -89,7 +98,7 @@ run_cmd do
     logInfo m!"Pinned reference {reference} | {← collectAxioms reference}"
   for claim in [``specimen, ``conditional, ``returns_seven, ``return_conditional,
       ``accepted_start, ``contradiction_start, ``from_no_counterexample,
-      ``smaller_ancestor, ``later_return, ``from_addresses, ``entire_period, ``two_starts, ``single_address] do
+      ``smaller_ancestor, ``later_return, ``from_addresses, ``entire_period, ``two_starts, ``single_address, ``finite_meeting_limit] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
