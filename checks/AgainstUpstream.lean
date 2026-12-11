@@ -61,11 +61,26 @@ theorem from_addresses
     type_of% CollatzConjecture.collatz_conjecture :=
   CollatzMarks.collatz_iff_no_failing_address.mpr h
 
+/-- The finite certificate uses the benchmark's own ordinary Collatz step. -/
+theorem entire_period (n : ℕ) (hn : 0 < n) (hlim : n ≤ 4478976) :
+    ∃ t, (CollatzConjecture.collatzStep^[t]) n = 1 :=
+  CollatzMarks.reaches_one_through_period n hn hlim
+
+theorem two_starts (q : ℕ) : (CollatzConjecture.collatzStep^[12]) (321 + 512*q) =
+    (CollatzConjecture.collatzStep^[12]) (309 + 512*q) :=
+  (CollatzMarks.parallel_twelve q).1.trans (CollatzMarks.parallel_twelve q).2.symm
+
+theorem single_address (h : ∀ q, CollatzMarks.ReachesOne (17 + 384*q)) :
+    type_of% CollatzConjecture.collatz_conjecture :=
+  CollatzMarks.Progression.collatz_iff_seventeen.mpr h
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := specimen
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := return_conditional
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := from_addresses
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := entire_period
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := single_address
   trivial
 
 open Lean Elab Command in
@@ -74,7 +89,7 @@ run_cmd do
     logInfo m!"Pinned reference {reference} | {← collectAxioms reference}"
   for claim in [``specimen, ``conditional, ``returns_seven, ``return_conditional,
       ``accepted_start, ``contradiction_start, ``from_no_counterexample,
-      ``smaller_ancestor, ``later_return, ``from_addresses] do
+      ``smaller_ancestor, ``later_return, ``from_addresses, ``entire_period, ``two_starts, ``single_address] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

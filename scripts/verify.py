@@ -61,6 +61,8 @@ def main():
     subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "CollatzMarks/Audit.lean"],
                    cwd=ROOT, check=True)
     subprocess.run(["lake", "env", "leanchecker", "--verbose", "CollatzMarks"], cwd=ROOT, check=True)
+    subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "checks/Certificate.lean"],
+                   cwd=ROOT, check=True)
     if args.upstream:
         check_reference(args.upstream.resolve())
 

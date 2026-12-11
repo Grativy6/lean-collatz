@@ -2,6 +2,8 @@
 
 A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about positive integer trajectories, a certificate for 21,859, and equivalent formulations of the remaining conjecture.
 
+**[Replay the finite certificate](CERTIFICATE.md)**. Lean proves that all **4,478,976** positive starts in the first period reach 1. The same page links the 77 infinite-family witnesses and the reduction of unrestricted Collatz to the single progression `17 + 384q`.
+
 ## Follow one start
 
 At **21,859**, the first odd update gives 65,578. One halving leaves **32,789**. The next odd update gives **98,368**, and six halvings leave **1,537**. Those first two marks are `[1, 6]`.
