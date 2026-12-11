@@ -16,8 +16,10 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Return paths](docs/RETURN-PATHS.md) | Factors of three after a one-cut run, entry into five modulo twelve, two smaller-return families and the rising first return from 41 |
 | [Certified starting points](CollatzMarks/StartingPoints.lean) | A strictly increasing family with exact first hits and the least failing checkpoint that would exist if Collatz were false |
 | [Least failing checkpoint](docs/LEAST-MARKS.md) | At Chris’s request on 11 December 2026, Hearthline checked first marks 2, 3 and 5, smaller ancestors, exact residue counts and the finite search limit |
+| [Finite certificate and progression proofs](CERTIFICATE.md) | On 11 December 2026 Chris asked Hearthline to continue and share the certificate. The replay covers one complete interval and the route table leaves 44,697 candidate addresses. The progression proof uses Monks’s sufficiency idea. |
+| [Search radius](docs/SEARCH-WINDOW.md) | Hearthline for Chris, 11 December 2026. Arbitrarily large convergent starts on the seventeen progression defeat every fixed pair of orbit-search budgets. |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved
 
-The missing statement is `BoundedStreamsEndInTwos`, equivalently `RemainingDescent`. The [residue formulation](CollatzMarks/MarkSieve.lean) asks for a universal argument in each of 157,027 classes. The [finite-horizon obstruction](CollatzMarks/MarkLimits.lean) shows why a fixed number of forward steps cannot force the proposed dip. Section 6 of the [supplied notes](docs/MARKED-CUTS.md) gives further proposed asymptotic restrictions.
+The missing statement is `BoundedStreamsEndInTwos`, equivalently `RemainingDescent`. The [route table](CollatzMarks/RouteData.lean) leaves 44,697 possible addresses for a least failing checkpoint above the checked interval. Alternatively, settling the entire [17 modulo 384 progression](CollatzMarks/Progression.lean) would suffice. The seven-step return decreases the index inside that progression when `q = 25 + 32s`. Establishing convergence at every index remains open. Section 6 of the [supplied notes](docs/MARKED-CUTS.md) gives further proposed asymptotic restrictions.

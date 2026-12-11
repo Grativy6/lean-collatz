@@ -225,7 +225,7 @@ theorem LeastFailingReturn.component_floor {n x : ℕ} (h : LeastFailingReturn n
 
 /-- An odd state congruent to one modulo three shares its future with the
 checkpoint `4m+1`. -/
-private theorem meets_four_mul_add_one {m : ℕ} (hm : m % 2 = 1) : Meet m (4*m+1) := by
+theorem meets_four_mul_add_one {m : ℕ} (hm : m % 2 = 1) : Meet m (4*m+1) := by
   refine ⟨1, 3, ?_⟩
   change collatzStep m = (collatzStep^[3]) (4*m+1)
   rw [three_steps_four_one]

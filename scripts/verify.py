@@ -60,7 +60,12 @@ def main():
     subprocess.run(["lake", "build", "CollatzMarks", "CollatzMarks.Audit"], cwd=ROOT, check=True)
     subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "CollatzMarks/Audit.lean"],
                    cwd=ROOT, check=True)
-    subprocess.run(["lake", "env", "leanchecker", "--verbose", "CollatzMarks"], cwd=ROOT, check=True)
+    # The bundled checker schedules a task per module. Bound peak memory on portable replays.
+    checker_env = {**os.environ, "LEAN_NUM_THREADS": "1"}
+    subprocess.run(["lake", "env", "leanchecker", "--verbose", "CollatzMarks"],
+                   cwd=ROOT, env=checker_env, check=True)
+    subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "checks/Certificate.lean"],
+                   cwd=ROOT, check=True)
     if args.upstream:
         check_reference(args.upstream.resolve())
 
