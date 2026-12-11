@@ -1,0 +1,16 @@
+# Receipt map
+
+## Human notes
+
+Chris supplied the original preflight on 11 December 2026 and authorized its publication with the key. Hearthline recorded the later build separately.
+
+| Record | Use |
+| --- | --- |
+| [Original Python preflight](python-preflight.json) | Finite ranges, ordered marks, lifted starting residues and alternate multiplier |
+| [Scaffold checksums](scaffold-v0.1.sha256) | Verify the original 12 working files in the [public import](https://github.com/Grativy6/lean-collatz/commit/e4b8d6e04e49833266c36fe786a4b646fe6df311) |
+| [Lean verification](README.md) | Reproduce the kernel results and the optional comparison to the pinned upstream target |
+| [Current source checksums](../SHA256SUMS) | Check the source files for this certificate |
+
+## Unresolved
+
+The universal claim is recorded in the [project map](../MAP.md#unresolved).

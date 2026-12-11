@@ -1,7 +1,8 @@
-import Mathlib
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Logic.Function.Iterate
+import Mathlib.Tactic.Ring
 
-/-! Candidate starting lemmas for the marked-cut investigation.
-    Not yet compiled in the preparation environment. -/
+/-! The ordinary Collatz step, its descent reduction, and the arithmetic of recorded cuts. -/
 namespace CollatzMarks
 
 /-- Same step as the pinned Formal Conjectures target. -/
@@ -20,7 +21,7 @@ def DescentTarget : Prop :=
 theorem one_cycle : collatzStep 1 = 4 ∧ collatzStep 4 = 2 ∧ collatzStep 2 = 1 := by
   decide
 
-/-- Candidate induction bridge. The descent premise is still the open seam. -/
+/-- Reaching a smaller positive iterate from every start above one implies full convergence. -/
 theorem collatz_of_descent (h : DescentTarget) : CollatzTarget := by
   intro n
   refine Nat.strongRecOn n ?_

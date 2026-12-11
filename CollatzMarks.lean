@@ -1,1 +1,4 @@
-import CollatzMarks.Basic
+import CollatzMarks.Frontier
+import CollatzMarks.Obstruction
+import CollatzMarks.RunBound
+import CollatzMarks.Specimen

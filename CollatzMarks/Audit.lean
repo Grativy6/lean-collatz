@@ -1,8 +1,41 @@
-import CollatzMarks.Basic
+import CollatzMarks
+import Lean.Util.CollectAxioms
+
+/-! Reproducible transitive axiom check for the public certificate. -/
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for upstream in [`CollatzConjecture.collatz_conjecture, `Erdos1135.erdos_1135] do
+    if env.contains upstream then
+      throwError "The independent build unexpectedly imported {upstream}."
+  let permitted := [``propext, ``Classical.choice, ``Quot.sound]
+  let claims := [
+    ``CollatzMarks.one_cycle, ``CollatzMarks.collatz_of_descent,
+    ``CollatzMarks.lift_cut, ``CollatzMarks.defect_transport,
+    ``CollatzMarks.History.affine, ``CollatzMarks.history_of_affine,
+    ``CollatzMarks.exists_history_iff, ``CollatzMarks.replay_iff,
+    ``CollatzMarks.History.same_word_iff, ``CollatzMarks.History.same_start_iff,
+    ``CollatzMarks.unique_start_residue, ``CollatzMarks.History.ordinary,
+    ``CollatzMarks.History.translate, ``CollatzMarks.History.descending_progression,
+    ``CollatzMarks.nine_step_descent, ``CollatzMarks.collatz_iff_remaining,
+    ``CollatzMarks.copies_iff, ``CollatzMarks.forever_copies_iff_returns,
+    ``CollatzMarks.replenishment, ``CollatzMarks.no_uniform_descent_window,
+    ``CollatzMarks.bounded_representatives_iff, ``CollatzMarks.collatz_iff_bounded_streams,
+    ``CollatzMarks.run_envelope, ``CollatzMarks.long_run_index_bound,
+    ``CollatzMarks.each_doubling_prefix, ``CollatzMarks.no_doubling_stream,
+    ``CollatzMarks.specimen_counts, ``CollatzMarks.specimen_history,
+    ``CollatzMarks.specimen_reaches_one, ``CollatzMarks.specimen_first_hit,
+    ``CollatzMarks.specimen_peak, ``CollatzMarks.specimen_multipliers,
+    ``CollatzMarks.alternate_history, ``CollatzMarks.alternate_digits]
+  for claim in claims do
+    let dependencies ← collectAxioms claim
+    for ax in dependencies do
+      unless permitted.contains ax do
+        throwError "{claim} depends on unexpected axiom {ax}"
+    logInfo m!"{claim} | {dependencies}"
+  logInfo m!"{claims.length} named declarations passed the transitive axiom check."
 
 #check CollatzMarks.CollatzTarget
-#check CollatzMarks.DescentTarget
-#print axioms CollatzMarks.one_cycle
-#print axioms CollatzMarks.collatz_of_descent
-#print axioms CollatzMarks.lift_cut
-#print axioms CollatzMarks.defect_transport
+#check CollatzMarks.RemainingDescent
+#check CollatzMarks.BoundedStreamsEndInTwos
