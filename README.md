@@ -4,6 +4,8 @@ A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvi
 
 **[Replay the finite certificate](CERTIFICATE.md)**. Lean proves that all **4,478,976** positive starts in the first period reach 1. The same page links the 77 infinite-family witnesses and the reduction of unrestricted Collatz to the single progression `17 + 384q`.
 
+The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. New split proofs remove **623** homes for a least failing checkpoint, leaving **44,074** on the original period. The all-index obligation remains open.
+
 ## Follow one start
 
 At **21,859**, the first odd update gives 65,578. One halving leaves **32,789**. The next odd update gives **98,368**, and six halvings leave **1,537**. Those first two marks are `[1, 6]`.

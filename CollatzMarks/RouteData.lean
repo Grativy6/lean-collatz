@@ -142,9 +142,11 @@ def columnCount (r : List (ℕ × ℕ)) := (List.range 2187).countP (survivingCo
 
 /-- The count sums over all eligible binary coordinates. Each passing pair
 is one address in the common period by `unique_paired_residue`. -/
-def addressCount : ℕ :=
-  let rows := ((List.range 2048).filter (fun d ↦ decide (DyadicCandidate d))).map rowColumns
+def countGrid (row : ℕ → List (ℕ × ℕ)) : ℕ :=
+  let rows := ((List.range 2048).filter (fun d ↦ decide (DyadicCandidate d))).map row
   (rows.map columnCount).sum
+
+def addressCount : ℕ := countGrid rowColumns
 
 /-- Representatives of the nine row patterns, with their verified widths.
 Using the shared width avoids replaying the same 2,187 tests for each row. -/
@@ -159,25 +161,32 @@ private theorem checked_widths : ∀ e ∈ widths, columnCount (rowColumns e.1) 
   rcases he with h | h | h | h | h | h | h | h | h
   all_goals subst e; as_aux_lemma => decide +kernel
 
-private def cachedWidth (r : List (ℕ × ℕ)) : ℕ :=
-  match widths.find? (fun e ↦ rowColumns e.1 == r) with
+def cachedWidth (row : ℕ → List (ℕ × ℕ)) (entries : List (ℕ × ℕ)) (r : List (ℕ × ℕ)) : ℕ :=
+  match entries.find? (fun e ↦ row e.1 == r) with
   | some e => e.2
   | none => columnCount r
 
-private theorem cachedWidth_eq (r : List (ℕ × ℕ)) : cachedWidth r = columnCount r := by
-  unfold cachedWidth
-  split
-  · next e he =>
-      have hr : rowColumns e.1 = r := eq_of_beq (List.find?_some (p := fun f : ℕ × ℕ ↦ rowColumns f.1 == r) he)
-      rw [← hr]
-      exact (checked_widths e (List.mem_of_find?_eq_some he)).symm
-  · rfl
+/-- Apply a cache of previously verified column counts to any refinement
+on the same binary and ternary periods. Unlisted rows are counted directly. -/
+theorem countGrid_cached {row : ℕ → List (ℕ × ℕ)} {entries : List (ℕ × ℕ)}
+    (checked : ∀ e ∈ entries, columnCount (row e.1) = e.2) :
+    countGrid row = ((((List.range 2048).filter (fun d ↦ decide (DyadicCandidate d))).map row).map
+      (cachedWidth row entries)).sum := by
+  have eq (r : List (ℕ × ℕ)) : cachedWidth row entries r = columnCount r := by
+    unfold cachedWidth
+    split
+    · next e he =>
+        have hr : row e.1 = r := eq_of_beq (List.find?_some (p := fun f : ℕ × ℕ ↦ row f.1 == r) he)
+        rw [← hr]
+        exact (checked e (List.mem_of_find?_eq_some he)).symm
+    · rfl
+  unfold countGrid
+  rw [show cachedWidth row entries = columnCount from funext eq]
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 0 in
 theorem surviving_address_count : addressCount = 44697 := by
-  unfold addressCount
-  rw [show columnCount = cachedWidth from funext fun r ↦ (cachedWidth_eq r).symm]
+  rw [addressCount, countGrid_cached checked_widths]
   decide +kernel
 
 end CollatzMarks.Route

@@ -97,6 +97,16 @@ private theorem stream_of_odd {n : ℕ} (hn : n % 2 = 1) :
     rw [cutPrefix_succ]
     exact ih.append (.cons (state t).property (hk _) (hy _) (.nil (state (t+1)).property))
 
+/-- A convergent odd start admits a finite exact odd-to-odd history to one. -/
+theorem history_to_one {n : ℕ} (ho : n%2=1) (h : ∃ t, (collatzStep^[t]) n = 1) :
+    ∃ w, History 3 n w 1 := by
+  obtain ⟨t,ht⟩ := h
+  obtain ⟨c,_,hc⟩ := stream_of_odd ho
+  obtain ⟨z,hz⟩ := hc t
+  have hl : t ≤ (cutPrefix c t).length + (cutPrefix c t).sum := by
+    simpa only [cutPrefix,List.length_map,List.length_range] using Nat.le_add_right t (cutPrefix c t).sum
+  exact ⟨_, (odd_after_one ht hl hz.ordinary hz.end_odd) ▸ hz⟩
+
 /-- The original conjecture is equivalent to an assertion about infinite cut streams. An
 unbounded representative sequence cannot be the history of an ordinary positive start. -/
 theorem collatz_iff_bounded_streams : CollatzTarget ↔ BoundedStreamsEndInTwos := by

@@ -12,6 +12,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 | [Return-path verification](../docs/RETURN-PATHS.md#verification) | Part two, including the separate Lean4Lean replay and upstream type controls |
 | [Least-checkpoint verification](../docs/LEAST-MARKS.md#verification) | The expanded 104-theorem audit, nine- and 19-step benchmark witnesses and the residue proof obligation |
 | [Complete-period certificate](../CERTIFICATE.md) | Finite theorem and replay commands, the two-sided route count and the ordinary-step single-progression comparison |
+| [Post-drop replay](../docs/AFTER-SEVEN.md#replay) | All 67 child routes, the count on the original grid, the finite reader survey and the optional route rediscovery |
 | [Current source checksums](../SHA256SUMS) | Check the source files for this certificate |
 
 ## Unresolved
