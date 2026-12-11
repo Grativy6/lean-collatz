@@ -1,12 +1,14 @@
 # Collatz Marks
 
-A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about actual positive integer trajectories, a certificate for 21,859, and two equivalent formulations of the remaining conjecture.
+A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about positive integer trajectories, a certificate for 21,859, and equivalent formulations of the remaining conjecture.
 
 ## Follow one start
 
 At **21,859**, the first odd update gives 65,578. One halving leaves **32,789**. The next odd update gives **98,368**, and six halvings leave **1,537**. Those first two marks are `[1, 6]`.
 
 The same nine ordinary steps take **every** start `256q + 99` to `18q + 7`, strictly smaller, for every natural `q`. The specimen is the case `q = 85`. Its full certificate checks all **57 odd updates and 105 halvings**, its first visit to 1 at step **162**, and its maximum **98,368**. [Lean certificate](CollatzMarks/Specimen.lean)
+
+There is an infinite family with a certified finish as well. Start at **466,325** and repeatedly replace the starting number by `64n + 21`. At index `t`, the ordinary trajectory lands on 21,859 after `6t+7` steps and first reaches 1 after `6t+169`. [Proof and the least-counterexample starting point](docs/RETURN-PATHS.md#a-start-with-a-complete-certificate)
 
 ## What the marks determine
 
@@ -20,6 +22,10 @@ The distinction between a finite and an infinite history is visible in one examp
 
 It would suffice to prove that every start above one congruent to **7, 11 or 15 modulo 16** eventually reaches a smaller positive integer. The other residue classes already descend. No fixed number of ordinary steps can witness descent at every start. [Residue reduction](CollatzMarks/Descent.lean) · [Unbounded waiting times](CollatzMarks/Obstruction.lean)
 
+There is also a return class. Every positive start reaches 1 or a number congruent to **5 modulo 12**. From 41 the first such return is 161, while every start `384q + 17` returns to the smaller `108q + 5` in seven ordinary steps. Two proved families leave a sufficient smaller-return obligation on 27 residue classes modulo 384. [Return paths, examples and verification](docs/RETURN-PATHS.md)
+
+A smaller checkpoint can also reach the candidate from behind. For example, **nine steps take every `233 + 384q` to `593 + 972q`**. The endpoint cannot be the least failing checkpoint because its smaller ancestor would fail too. Combining forward and backward proofs leaves **157,027 candidate residue classes modulo 4,478,976**. Ruling out every member of each surviving class would prove Collatz. [Proof, examples and limits of the search](docs/LEAST-MARKS.md)
+
 There is an equivalent question in Chris’s coordinates. Among infinite positive cut sequences, bounded least prefix representatives characterize exactly the sequences belonging to a single positive start. Does every such sequence eventually consist entirely of two-cuts? Lean checks both directions of the equivalence with ordinary Collatz. The universal implication is still open. [Bounded representatives](CollatzMarks/Streams.lean) · [Equivalence](CollatzMarks/Frontier.lean)
 
 ## Replay
@@ -30,7 +36,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-This matches the original Python receipt, builds with **Lean 4.33.1**, audits the transitive axioms of 34 named declarations, and replays the project modules with `leanchecker`. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+This matches the original Python receipt, builds with **Lean 4.33.1**, audits the transitive axioms of the named declarations in [the Lean audit](CollatzMarks/Audit.lean), and replays the project modules with `leanchecker`. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
