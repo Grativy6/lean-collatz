@@ -14,8 +14,9 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Run envelope](CollatzMarks/RunBound.lean) | A nonperiodic cut stream whose finite prefixes all occur although the whole stream cannot occur |
 | [Streams](CollatzMarks/Streams.lean) and [frontier](CollatzMarks/Frontier.lean) | The positive-start test and the two-cut tail formulation of the open problem |
 | [Return paths](docs/RETURN-PATHS.md) | Factors of three after a one-cut run, entry into five modulo twelve, two smaller-return families and the rising first return from 41 |
+| [Certified starting points](CollatzMarks/StartingPoints.lean) | A strictly increasing family with exact first hits and the least failing checkpoint that would exist if Collatz were false |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved
 
-The missing statement is `BoundedStreamsEndInTwos`, equivalently `RemainingDescent`. The [return reduction](CollatzMarks/Returns.lean#L188) gives another precise obligation on 27 residue classes modulo 384. The run envelope excludes some long-run patterns. It leaves histories with shorter one-runs and possible nontrivial cycles to account for. Section 6 of the [supplied notes](docs/MARKED-CUTS.md) gives further proposed restrictions on a least counterexample. Those asymptotic restrictions have not been formalized in this checkpoint.
+The missing statement is `BoundedStreamsEndInTwos`, equivalently `RemainingDescent`. The [return reduction](CollatzMarks/Returns.lean#L198) gives another precise obligation on 27 residue classes modulo 384. The run envelope excludes some long-run patterns. It leaves histories with shorter one-runs and possible nontrivial cycles to account for. Section 6 of the [supplied notes](docs/MARKED-CUTS.md) gives further proposed restrictions on a least counterexample. Those asymptotic restrictions have not been formalized in this checkpoint.

@@ -35,7 +35,12 @@ run_cmd do
     ``CollatzMarks.return_77, ``CollatzMarks.return_17,
     ``CollatzMarks.collatz_iff_remaining_returns, ``CollatzMarks.remaining_return_residue_count,
     ``CollatzMarks.History.two_cut_direction, ``CollatzMarks.same_run_different_charge,
-    ``CollatzMarks.first_return_41]
+    ``CollatzMarks.first_return_41,
+    ``CollatzMarks.smallerReturn_of_covered, ``CollatzMarks.preimage21859_equation,
+    ``CollatzMarks.preimage21859_strictMono, ``CollatzMarks.preimage21859_mod96,
+    ``CollatzMarks.preimage21859_lands, ``CollatzMarks.preimage21859_first_hit,
+    ``CollatzMarks.preimage21859_smallerReturn, ``CollatzMarks.counterexample_start_iff,
+    ``CollatzMarks.LeastFailingReturn.avoids_certified, ``CollatzMarks.collatz_of_no_least_failing_return]
   for claim in claims do
     let dependencies ← collectAxioms claim
     for ax in dependencies do

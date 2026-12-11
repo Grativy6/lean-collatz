@@ -183,6 +183,16 @@ theorem return_17 (q : ℕ) :
   norm_num [List.sum_cons, ← Nat.mul_assoc] at hp
   exact hp
 
+/-- The two certified subfamilies meet the smaller-return obligation at an explicit time. -/
+theorem smallerReturn_of_covered {n : ℕ} (hc : n % 96 = 77 ∨ n % 384 = 17) : SmallerReturn n := by
+  rcases hc with h77 | h17
+  · obtain ⟨q, rfl⟩ : ∃ q, n = 77 + 96 * q := ⟨n / 96, by omega⟩
+    obtain ⟨he, hm, hlt⟩ := return_77 q
+    exact ⟨4, by decide, Or.inr (he ▸ And.intro hm hlt)⟩
+  · obtain ⟨q, rfl⟩ : ∃ q, n = 17 + 384 * q := ⟨n / 384, by omega⟩
+    obtain ⟨he, hm, hlt⟩ := return_17 q
+    exact ⟨7, by decide, Or.inr (he ▸ And.intro hm hlt)⟩
+
 /-- Checking smaller returns on the remaining starts would suffice for ordinary Collatz.
 The two omitted subfamilies have the explicit uniform returns above. -/
 theorem collatz_iff_remaining_returns : CollatzTarget ↔
@@ -191,15 +201,9 @@ theorem collatz_iff_remaining_returns : CollatzTarget ↔
   constructor
   · exact fun h n hn _ _ ↦ h n hn
   · intro h n hn
-    by_cases h77 : n % 96 = 77
-    · obtain ⟨q, rfl⟩ : ∃ q, n = 77 + 96 * q := ⟨n / 96, by omega⟩
-      obtain ⟨he, hm, hlt⟩ := return_77 q
-      exact ⟨4, by decide, Or.inr (he ▸ And.intro hm hlt)⟩
-    by_cases h17 : n % 384 = 17
-    · obtain ⟨q, rfl⟩ : ∃ q, n = 17 + 384 * q := ⟨n / 384, by omega⟩
-      obtain ⟨he, hm, hlt⟩ := return_17 q
-      exact ⟨7, by decide, Or.inr (he ▸ And.intro hm hlt)⟩
-    exact h n hn h77 h17
+    by_cases hc : n % 96 = 77 ∨ n % 384 = 17
+    · exact smallerReturn_of_covered hc
+    · exact h n hn (fun h77 ↦ hc (Or.inl h77)) (fun h17 ↦ hc (Or.inr h17))
 
 /-- These are the residues in a full period of the remaining-return obligation. -/
 theorem remaining_return_residue_count :

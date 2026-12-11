@@ -8,6 +8,8 @@ At **21,859**, the first odd update gives 65,578. One halving leaves **32,789**.
 
 The same nine ordinary steps take **every** start `256q + 99` to `18q + 7`, strictly smaller, for every natural `q`. The specimen is the case `q = 85`. Its full certificate checks all **57 odd updates and 105 halvings**, its first visit to 1 at step **162**, and its maximum **98,368**. [Lean certificate](CollatzMarks/Specimen.lean)
 
+There is an infinite family with a certified finish as well. Start at **466,325** and repeatedly replace the starting number by `64n + 21`. At index `t`, the ordinary trajectory lands on 21,859 after `6t+7` steps and first reaches 1 after `6t+169`. [Proof and the least-counterexample starting point](docs/RETURN-PATHS.md#a-start-with-a-complete-certificate)
+
 ## What the marks determine
 
 For an odd start and odd multiplier, a nonempty word with total cut count `K` determines the multiplier modulo `2^(K+1)`. In the specimen, the multiplier `3 + 2^106` gives exactly the same 57 marks and a **1,792-digit endpoint**. With the multiplier fixed instead, every prescribed finite positive word has exactly one starting residue modulo that same power of two. [Multiplier theorem](CollatzMarks/Multipliers.lean) · [Starting residues](CollatzMarks/Starts.lean)

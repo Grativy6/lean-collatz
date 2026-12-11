@@ -57,7 +57,7 @@ def main():
                     imports.add(line.split()[1])
         subprocess.run(["lake", "exe", "cache", "get", *sorted(imports)], cwd=ROOT, check=True)
 
-    subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    subprocess.run(["lake", "build", "CollatzMarks", "CollatzMarks.Audit"], cwd=ROOT, check=True)
     subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "CollatzMarks/Audit.lean"],
                    cwd=ROOT, check=True)
     subprocess.run(["lake", "env", "leanchecker", "--verbose", "CollatzMarks"], cwd=ROOT, check=True)
