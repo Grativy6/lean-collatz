@@ -27,7 +27,15 @@ run_cmd do
     ``CollatzMarks.specimen_counts, ``CollatzMarks.specimen_history,
     ``CollatzMarks.specimen_reaches_one, ``CollatzMarks.specimen_first_hit,
     ``CollatzMarks.specimen_peak, ``CollatzMarks.specimen_multipliers,
-    ``CollatzMarks.alternate_history, ``CollatzMarks.alternate_digits]
+    ``CollatzMarks.alternate_history, ``CollatzMarks.alternate_digits,
+    ``CollatzMarks.History.ones_balance, ``CollatzMarks.History.ones_three_dvd,
+    ``CollatzMarks.History.threes_after_cut, ``CollatzMarks.History.ones_end_five,
+    ``CollatzMarks.exists_ones_to_five, ``CollatzMarks.reaches_one_or_five,
+    ``CollatzMarks.collatz_iff_return_descent, ``CollatzMarks.History.return_progression,
+    ``CollatzMarks.return_77, ``CollatzMarks.return_17,
+    ``CollatzMarks.collatz_iff_remaining_returns, ``CollatzMarks.remaining_return_residue_count,
+    ``CollatzMarks.History.two_cut_direction, ``CollatzMarks.same_run_different_charge,
+    ``CollatzMarks.first_return_41]
   for claim in claims do
     let dependencies ← collectAxioms claim
     for ax in dependencies do
@@ -39,3 +47,4 @@ run_cmd do
 #check CollatzMarks.CollatzTarget
 #check CollatzMarks.RemainingDescent
 #check CollatzMarks.BoundedStreamsEndInTwos
+#check CollatzMarks.ReturnDescent

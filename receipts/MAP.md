@@ -9,6 +9,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 | [Original Python preflight](python-preflight.json) | Finite ranges, ordered marks, lifted starting residues and alternate multiplier |
 | [Scaffold checksums](scaffold-v0.1.sha256) | Verify the original 12 working files in the [public import](https://github.com/Grativy6/lean-collatz/commit/e4b8d6e04e49833266c36fe786a4b646fe6df311) |
 | [Lean verification](README.md) | Reproduce the kernel results and the optional comparison to the pinned upstream target |
+| [Return-path verification](../docs/RETURN-PATHS.md#verification) | Part two, including the separate Lean4Lean replay and upstream type controls |
 | [Current source checksums](../SHA256SUMS) | Check the source files for this certificate |
 
 ## Unresolved

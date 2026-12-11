@@ -20,6 +20,8 @@ The distinction between a finite and an infinite history is visible in one examp
 
 It would suffice to prove that every start above one congruent to **7, 11 or 15 modulo 16** eventually reaches a smaller positive integer. The other residue classes already descend. No fixed number of ordinary steps can witness descent at every start. [Residue reduction](CollatzMarks/Descent.lean) · [Unbounded waiting times](CollatzMarks/Obstruction.lean)
 
+There is also a return class. Every positive start reaches 1 or a number congruent to **5 modulo 12**. From 41 the first such return is 161, while every start `384q + 17` returns to the smaller `108q + 5` in seven ordinary steps. Two proved families leave a sufficient smaller-return obligation on 27 residue classes modulo 384. [Return paths, examples and verification](docs/RETURN-PATHS.md)
+
 There is an equivalent question in Chris’s coordinates. Among infinite positive cut sequences, bounded least prefix representatives characterize exactly the sequences belonging to a single positive start. Does every such sequence eventually consist entirely of two-cuts? Lean checks both directions of the equivalence with ordinary Collatz. The universal implication is still open. [Bounded representatives](CollatzMarks/Streams.lean) · [Equivalence](CollatzMarks/Frontier.lean)
 
 ## Replay
@@ -30,7 +32,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-This matches the original Python receipt, builds with **Lean 4.33.1**, audits the transitive axioms of 34 named declarations, and replays the project modules with `leanchecker`. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+This matches the original Python receipt, builds with **Lean 4.33.1**, audits the transitive axioms of the named declarations in [the Lean audit](CollatzMarks/Audit.lean), and replays the project modules with `leanchecker`. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
