@@ -1,0 +1,39 @@
+# Collatz Marks
+
+A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about actual positive integer trajectories, a certificate for 21,859, and two equivalent formulations of the remaining conjecture.
+
+## Follow one start
+
+At **21,859**, the first odd update gives 65,578. One halving leaves **32,789**. The next odd update gives **98,368**, and six halvings leave **1,537**. Those first two marks are `[1, 6]`.
+
+The same nine ordinary steps take **every** start `256q + 99` to `18q + 7`, strictly smaller, for every natural `q`. The specimen is the case `q = 85`. Its full certificate checks all **57 odd updates and 105 halvings**, its first visit to 1 at step **162**, and its maximum **98,368**. [Lean certificate](CollatzMarks/Specimen.lean)
+
+## What the marks determine
+
+For an odd start and odd multiplier, a nonempty word with total cut count `K` determines the multiplier modulo `2^(K+1)`. In the specimen, the multiplier `3 + 2^106` gives exactly the same 57 marks and a **1,792-digit endpoint**. With the multiplier fixed instead, every prescribed finite positive word has exactly one starting residue modulo that same power of two. [Multiplier theorem](CollatzMarks/Multipliers.lean) · [Starting residues](CollatzMarks/Starts.lean)
+
+A repeated word has an exact divisibility budget. If the word can repeat arbitrarily often from one start, a single copy returns to that start. A two-cut step can nevertheless create an arbitrarily long run of one-cuts. [Repetition theorem](CollatzMarks/Repetition.lean) · [Replenishment family](CollatzMarks/Replenishment.lean)
+
+The distinction between a finite and an infinite history is visible in one example. Take runs of one-cuts of lengths 1, 2, 4, 8 and so on, separated by a single two-cut. **Every finite prefix is realizable. No single positive integer realizes the entire stream.** The proof bounds the length of a one-run by its starting position and the original integer. [Checked obstruction](CollatzMarks/RunBound.lean)
+
+## What would finish the proof?
+
+It would suffice to prove that every start above one congruent to **7, 11 or 15 modulo 16** eventually reaches a smaller positive integer. The other residue classes already descend. No fixed number of ordinary steps can witness descent at every start. [Residue reduction](CollatzMarks/Descent.lean) · [Unbounded waiting times](CollatzMarks/Obstruction.lean)
+
+There is an equivalent question in Chris’s coordinates. Among infinite positive cut sequences, bounded least prefix representatives characterize exactly the sequences belonging to a single positive start. Does every such sequence eventually consist entirely of two-cuts? Lean checks both directions of the equivalence with ordinary Collatz. The universal implication is still open. [Bounded representatives](CollatzMarks/Streams.lean) · [Equivalence](CollatzMarks/Frontier.lean)
+
+## Replay
+
+With Python 3.10+ and Elan installed, run this from the checkout:
+
+```sh
+python3 scripts/verify.py --fetch-cache
+```
+
+This matches the original Python receipt, builds with **Lean 4.33.1**, audits the transitive axioms of 34 named declarations, and replays the project modules with `leanchecker`. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+
+For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
+
+## Provenance
+
+Chris Pang supplied the research direction, the marked-cut viewpoint, the 21,859 specimen, and the challenge to investigate the full conjecture. Hearthline assisted with the original derivations and the Lean formalization. The supplied [construction key](BUILD-KEY.md), [mathematical notes](docs/MARKED-CUTS.md), and [target pins and prior literature](TARGETS.md) retain their original wording and status at preparation. The [original public source snapshot](https://github.com/Grativy6/lean-collatz/commit/e4b8d6e04e49833266c36fe786a4b646fe6df311) preserves the pre-certificate files. [Project map](MAP.md)
