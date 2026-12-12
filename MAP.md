@@ -23,6 +23,13 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [Beyond the first meeting](docs/AFTER-TURN.md) | 12 December 2026, Hearthline for Chris’s lab. [Any lead](checks/ExactLead.lean), [later exits](CollatzMarks/AfterTurn/Near.lean), [price](CollatzMarks/AfterTurn/Price.lean) and [the refined count](checks/LaterCensus.lean). |
+| [The first missing pair](docs/INTERVAL-MAP.md) | 12 December 2026, Hearthline for Chris’s ongoing lab goal. [Two minima](CollatzMarks/IntervalMap/Pair.lean), [independent clocks](CollatzMarks/IntervalMap/Clocks.lean), [large count](checks/WindowCensus.lean) and [17 positions](CollatzMarks/IntervalMap/Price.lean). |
+| [Consecutive starts](docs/PAIR-MAP.md) | 12 December 2026, Hearthline for Chris’s ongoing mathematics goal. [Affine pairs](CollatzMarks/PairMap/Density.lean), [equal first hitting times](CollatzMarks/PairMap/Runs.lean), [bounded gaps](checks/BoundedGaps.lean), [seventeen](checks/SeventeenStarts.lean) and [a supplied index](CollatzMarks/PairMap/Line.lean). |
+| [Through the first turn](docs/EXIT-BUDGET.md) | Hearthline for Chris’s lab goal, 12 December 2026. [Fixed grid](CollatzMarks/ExitBudget/Grid.lean), [variable window](CollatzMarks/ExitBudget/Window.lean), [actual pairs](checks/ExitClient.lean) and [reader](scripts/exit_budget.py). |
+| [Through cost 53](docs/FIXED-RISE.md#one-more-odd-move) | 12 December 2026, Hearthline for Chris. [The census](CollatzMarks/Mirror/At53/Census.lean) proves 500 unit and 69 checkpoint classes modulo 729 on the 48-move line. [Independent client](checks/FixedRiseClient.lean). |
+| [Test a fixed original](docs/FIXED-RISE.md) | 12 December 2026. Hearthline for Chris’s ongoing lab work. [Unique minimum partner](CollatzMarks/Mirror/Unique.lean), [checkpoint rule](CollatzMarks/Mirror/Gate.lean), [164 classes](CollatzMarks/Mirror/Status.lean), [reader](scripts/fixed_rise.py) and [client](checks/FixedRiseClient.lean). |
+| [The price at every rise](docs/RISE-PRICE.md) | Hearthline for Chris’s mathematics goal, 12 December 2026. [A shared clock](CollatzMarks/Mirror/Decision.lean), [one or two extra moves](CollatzMarks/Mirror/Premium.lean), [fixed factors of three](CollatzMarks/Mirror/Transfer.lean) and [arbitrarily expensive partners](CollatzMarks/Mirror/Density.lean). [Reader](scripts/rise_price.py) and [client](checks/RiseClient.lean). |
 | [The 74th odd move](CollatzMarks/Alternates/OneMore.lean) | 12 December 2026. Hearthline for Chris. The [client](checks/AlternateClient.lean) checks that the unit answers through 73 and 74 coincide. |
 | [A fixed start at step 51](docs/FIXED-MEETING.md) · [Reader](scripts/fixed_meeting.py) | Hearthline for Chris, 12 December 2026. [Lookup](CollatzMarks/Alternates/Lookup.lean), [digit limits](CollatzMarks/Alternates/Resolution.lean), [new unit screen](CollatzMarks/Alternates/Screen.lean) and [client](checks/AlternateClient.lean). |
 | [First returns at arbitrary rises](docs/LONG-RETURN.md) · [Reader](scripts/long_return.py) | Hearthline for Chris, 12 December 2026. [Family](CollatzMarks/LongReturn/Family.lean), [preserved digits](CollatzMarks/LongReturn/Preserve.lean), [prior screens](CollatzMarks/LongReturn/Beyond.lean), [twins](CollatzMarks/LongReturn/Twins.lean) and [ordinary client](checks/LongClient.lean). |
@@ -40,6 +47,12 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved
+
+[One surviving address](CollatzMarks/AfterTurn/Address.lean) carries the full convergence question with a fixed nine-step meeting. Follow what the supplied path does when the next turn only halves once.
+
+[Pair screen](CollatzMarks/IntervalMap/Gate.lean). One successful member per surviving pair above twice the verified floor would suffice. The timing gives a meeting even when neither path has been shown to reach 1.
+
+[One bound on the gaps between convergent starts](CollatzMarks/PairMap/Family.lean) would suffice. The construction places a long run at a chosen residue, leaving its higher digits free.
 
 On 11 December 2026 Chris asked Hearthline and the parallel rooms to keep investigating the surviving address. The new exact count and cost certificates retain the 44,074 parent addresses. [The remaining quantifier](docs/THINNING.md#where-the-quantifiers-matter) uses a fixed natural index at increasing depths.
 

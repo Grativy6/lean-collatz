@@ -2,6 +2,18 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## A smaller partner at step 34, a drop at step 42
+
+A trajectory can join a smaller start's path any prescribed number of ordinary steps before its own first drop. [The example, proof and refined count](docs/AFTER-TURN.md) show why the choice of clock matters.
+
+## What the first failure would look like
+
+If k is the least positive start that misses 1, the first failed adjacent pair is **2k and 2k + 1**. Its first meeting time is determined by the factors of two in k + 1. [See the proof, the address count and the 17-position transfer](docs/INTERVAL-MAP.md).
+
+## Consecutive starts, one clock
+
+**3,360 through 3,366** all reach 38 at step 22 and first reach 1 at step 43. The next start takes 87 steps. Lean proves that runs of equal first hitting time and equal odd count can be arbitrarily long and arbitrarily far out. The [block construction](docs/PAIR-MAP.md) includes a checked example with 17 consecutive starts, a smaller checkpoint and a [standalone reader](scripts/pair_map.py).
+
 ## Try two paths
 
 The ordinary rule halves an even number and sends an odd number n to 3n + 1. What can you learn about two paths from a record that keeps only the low digits?
@@ -18,12 +30,24 @@ The two starts give the same **199 readings** modulo 1,679,616, including 4 → 
 | --- | --- |
 | What has been verified for every start up to the finite bound? | [Finite certificate](CERTIFICATE.md) |
 | How do the marks work? | [Follow 21,859](#follow-one-start) |
+| How much sooner can a smaller path meet the original? | [Exact lead](docs/AFTER-TURN.md) |
+| Where could the first adjacent failures occur? | [Binary and ternary tests](docs/INTERVAL-MAP.md) |
+| Can whole runs of consecutive starts reach 1 together? | [An arbitrary length and a concrete 17](docs/PAIR-MAP.md) |
+| What changes when we wait for the next turn? | [A variable window with two clocks](docs/EXIT-BUDGET.md) |
+| Which supplied starts actually attain a family minimum? | [Fixed-input theorem and replacement tests](docs/FIXED-RISE.md) |
+| How much extra does a checkpoint cost? | [One or two odd moves at every rise](docs/RISE-PRICE.md) |
 | Can we choose when two paths first meet? | [A construction for every rise length](docs/LONG-RETURN.md) |
 | Can we test a supplied start without changing it? | [Step-51 lookup and the 74-move result](docs/FIXED-MEETING.md) |
 | How do I check the work? | [Replay instructions](#replay) · [All source hashes](SHA256SUMS) |
 | What still needs a proof? | [Open question](#what-would-finish-the-proof) · [Map](MAP.md) |
 
 ## Meeting times and smaller partners
+
+[Wait or spend another odd move?](docs/EXIT-BUDGET.md) On the 48-move line, waiting until step 35 adds 229 classes on a common grid of 2,916. Raising the relative allowance from 36 to 37 at step 33 adds none. The window theorem extends to arbitrarily long initial rises. Try `python3 -B scripts/exit_budget.py`.
+
+[Keep the original fixed](docs/FIXED-RISE.md). The [53-move classification](docs/FIXED-RISE.md#one-more-odd-move) gives 500 unit classes and 69 checkpoint classes out of 729 on one infinite line. At index 42 the cheapest partner is divisible by three. A different one arrives four odd moves later, and a checkpoint can join it for one more. Index 285 loses that last option. Try `python3 -B scripts/fixed_rise.py`.
+
+[The same 64 bits, two different prices](docs/RISE-PRICE.md). At rise 17 the cheapest fresh meeting costs 48 odd moves. Requiring three to divide the shifted original raises the minimum to 52. Run `python3 -B scripts/rise_price.py` with and without `--threes 1`. Each command constructs a new pair and walks both paths.
 
 [Can this start use the shortcut?](docs/FIXED-MEETING.md) The step-51 lookup classifies every input in the screened progression at the two sharp budgets. Try `python3 -B scripts/fixed_meeting.py --trits 43` and repeat with 44.
 
@@ -97,7 +121,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and four independent arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [1,326 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs the certificate and fixed-input clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and ten arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [1,851 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs eight receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
