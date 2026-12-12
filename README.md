@@ -2,9 +2,13 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## Two classes or a million and one?
+
+For every start 262,144q + 244,735 a smaller partner exists. [Which digit helps?](docs/WHICH-DIGIT.md) proves that the original four moves can cover all residue classes of q exactly for even moduli. A new move covers the whole family at once. It lowers the [first-pair bound](docs/MIXED-CELLS.md) by 1,117 labels.
+
 ## Can a single route serve the whole family?
 
-[Three targets suffice](docs/THREE-TARGETS.md) for the complete affine relay language. One switch always suffices when a word exists. No word works on 4q + 3, although 3 itself reaches 1 in seven ordinary steps.
+[Three targets suffice](docs/THREE-TARGETS.md) for the original four-letter language. One switch always suffices when a word exists. No word works on 4q + 3, although 3 itself reaches 1 in seven ordinary steps.
 
 ## Which switch can stay?
 
@@ -12,7 +16,7 @@
 
 ## A two-step handoff
 
-Every 262,144q + 19,455 has a smaller partner even though no fixed pair of search deadlines always finds one. [Joining observations](docs/RELAY.md) saves two steps per path and gives a second certificate. The [combined filter](docs/MIXED-CELLS.md) leaves at most 5,084,044 labels per 1,146,617,856.
+Every 262,144q + 19,455 has a smaller partner even though no fixed pair of search deadlines always finds one. [Joining observations](docs/RELAY.md) saves two steps per path and gives a second certificate. The [combined filter](docs/MIXED-CELLS.md) leaves at most 5,082,927 labels per 1,146,617,856.
 
 ## A guaranteed meeting with no fixed deadline
 
@@ -149,7 +153,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and twelve arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [2,363 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs fourteen receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and twelve arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [2,447 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs fifteen receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 

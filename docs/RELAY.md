@@ -43,12 +43,13 @@ Suppose clocks (i,j) establish a meeting of A with B, and (u,v) establish a meet
 | U | Take the shortcut when the line has fixed parity. |
 | E | Walk back to the even predecessor. |
 | O | Walk back to the odd shortcut predecessor when the whole line is 2 modulo 3. |
-| T | Use the switch where x is at least 2 and below 2n. Continue at 3x + 2 if the half did not finish. |
+| T | Use the original switch where x is at least 2 and below 2n. Continue at 3x + 2 if the half did not finish. |
+| J | At 3p+1 with 0 < p < n, either meet p immediately or continue at 3(3p+1)+1. |
 
 For the progression above the word takes 18 shortcuts, walks back by O, applies T and then follows inverse edges to p. [The client](../checks/RelayClient.lean) also rejects the damaged route that substitutes E for the first O.
 
-The [51 proposed words](../scripts/relay_words.txt) are search hints. [The generator](../scripts/relay.py) tests them on the binary rows and refines the ternary residue when needed. The Lean checker revalidates their congruences, transitions, slopes and terminal comparisons. The [numerical kernel client](../checks/MixedCensus.lean) uses these alongside the earlier affine rules in the full address reduction. All retained new proposals use one switch. The later [uniform theorem](THREE-TARGETS.md) proves that additional switches are redundant in this language.
+The [57 proposed words](../scripts/relay_words.txt) are search hints. [The generator](../scripts/relay.py) tests them on the binary rows and refines the ternary residue when needed. The Lean checker revalidates their congruences, transitions, slopes and terminal comparisons. The [numerical kernel client](../checks/MixedCensus.lean) uses these alongside the earlier affine rules in the full address reduction. The [original theorem](THREE-TARGETS.md) handles U, E, O and T. [The extended theorem](WHICH-DIGIT.md) allows J as well. In either version one conditional move suffices.
 
-The revised upper bound is **5,084,044** labels per period of 1,146,617,856. These are necessary conditions on the first failed adjacent pair, not examples of failures.
+The revised upper bound is **5,082,927** labels per period of 1,146,617,856. These are necessary conditions on the first failed adjacent pair, not examples of failures.
 
 After building the project, run `lake env lean checks/RelayClient.lean`. The large census in `checks/MixedCensus.lean` runs separately and took about 21 GiB of peak resident memory on Dust.

@@ -1,6 +1,8 @@
 # Three targets for a whole progression
 
-Suppose one word accepted by the [relay checker](../CollatzMarks/Mixed/Relay.lean) works on an arithmetic progression A·q + b. Can we choose a short replacement **before** seeing q?
+This page concerns the original U, E, O and T alphabet. [The J extension](WHICH-DIGIT.md) admits another way to qualify for the third target.
+
+Suppose one word accepted by the original [relay checker](../CollatzMarks/Mixed/Relay.lean) works on an arithmetic progression A·q + b. Can we choose a short replacement **before** seeing q?
 
 **Yes.** The [one-word theorem](../CollatzMarks/Mixed/Word.lean) needs at most one switch. It keeps the same slope and intercept at the start and can choose a different smaller endpoint. The earlier [clock result](CLOCK-ORDER.md) preserved the specified split times for live sites. Here we can change the schedule and must serve the whole progression, including early exits.
 

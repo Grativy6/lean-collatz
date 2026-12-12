@@ -90,6 +90,97 @@ theorem follows_sound (yes : follows k x w=true) (q : ℕ) (link : Meet (k.atQ q
     rename_i y go
     exact (move_sound go q link).elim id (ih yes)
 
+/-! The J instruction reads a preceding value p from x=3p+1.
+If p is odd, its own next ordinary value is x. Otherwise x is
+odd, so the original path can continue at 3x+1. The old checker
+`follows` and its finite completeness theorem stay unchanged. -/
+namespace Jump
+
+theorem fork (p : ℕ) :
+    Meet (3*p+1) p ∨ Meet (3*p+1) (3*(3*p+1)+1) := by
+  by_cases even : p%2=0
+  · exact .inr ⟨1,0,by
+      change collatzStep (3*p+1)=_
+      rw [collatzStep,if_neg (by rw [Nat.even_iff];omega)];rfl⟩
+  · exact .inl ⟨0,1,by
+      change 3*p+1=collatzStep p
+      rw [collatzStep,if_neg (by rwa [Nat.even_iff])]⟩
+
+/-- At a least failure this test identifies the parity of a later
+value, without choosing another binary digit of the start. -/
+theorem forces {n p : ℕ} (bad : IntervalMap.Minimum n) (link : Meet n (3*p+1))
+    (positive : 0<p) (lt : p<n) : p%2=0 ∧ (3*p+1)%2=1 := by
+  by_cases even : p%2=0
+  · exact ⟨even,by omega⟩
+  have step : Meet (3*p+1) p := ⟨0,1,by
+    change 3*p+1=collatzStep p
+    rw [collatzStep,if_neg (by rwa [Nat.even_iff])]⟩
+  exact (lt.not_ge (bad.floor positive (link.trans step))).elim
+
+def ready (k x : Ray) : Prop :=
+  x.a%3=0 ∧ x.b%3=1 ∧ 4≤x.b ∧ x.b<3*k.b+1 ∧ x.a≤3*k.a
+
+instance (k x : Ray) : Decidable (ready k x) := by unfold ready;infer_instance
+
+def next (x : Ray) : Ray := ⟨3*x.a,3*x.b+1⟩
+
+theorem step (ok : ready k x) (q : ℕ) (link : Meet (k.atQ q) (x.atQ q)) :
+    Lower (k.atQ q) ∨ Meet (k.atQ q) ((next x).atQ q) := by
+  let p := (x.a/3)*q+x.b/3
+  have line : x.atQ q=3*p+1 := by
+    have h : x.a*q=3*((x.a/3)*q) := by
+      rw [←Nat.mul_assoc,Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero ok.1)]
+    unfold p Ray.atQ
+    rw [Nat.mul_add];unfold ready at ok;omega
+  have below : 0<p ∧ p<k.atQ q := by
+    have h := Nat.mul_le_mul_right q ok.2.2.2.2
+    rw [Nat.mul_assoc] at h
+    unfold ready at ok
+    unfold Ray.atQ at *
+    omega
+  rw [line] at link
+  rcases fork p with small|go
+  · exact .inl ⟨p,below.1,below.2,link.trans small⟩
+  rw [show (next x).atQ q=3*(3*p+1)+1 by rw [←line];unfold next Ray.atQ;simp;ring]
+  exact .inr (link.trans go)
+
+/-- Extended relay language. U, E, O and T keep their existing tests. -/
+def accepts (k : Ray) : Ray → List Char → Bool
+  | x, [] => follows k x []
+  | x, c::cs =>
+    if c='J' then decide (ready k x) && accepts k (next x) cs
+    else match move k x c with
+      | some y => accepts k y cs
+      | none => false
+
+theorem sound (ok : accepts k x w=true) (q : ℕ) (link : Meet (k.atQ q) (x.atQ q)) :
+    Lower (k.atQ q) := by
+  induction w generalizing x with
+  | nil => exact follows_sound (w:=[]) ok q link
+  | cons c cs ih =>
+    rw [accepts] at ok
+    split at ok
+    · rw [Bool.and_eq_true,decide_eq_true_eq] at ok
+      exact (step ok.1 q link).elim id (ih ok.2)
+    split at ok
+    · rename_i y edge
+      exact (move_sound edge q link).elim id (ih ok)
+    contradiction
+
+theorem includes (ok : follows k x w=true) : accepts k x w=true := by
+  induction w generalizing x with
+  | nil => exact ok
+  | cons c cs ih =>
+    rw [follows] at ok
+    split at ok
+    · contradiction
+    rename_i y edge
+    have ne : c≠'J' := by rintro rfl; simp [move] at edge
+    rw [accepts,if_neg ne,edge]
+    exact ih ok
+
+end Jump
+
 structure Relay where
   e : ℕ
   t : ℕ
@@ -100,14 +191,14 @@ def Relay.accepts (l : Relay) (v : ℕ) := v%3^l.e == l.t
 def Relay.valid (b d inv r : ℕ) (l : Relay) : Bool :=
   let n := root l.e l.t b inv r
   let seed : Ray := ⟨2^b*3^l.e,n⟩
-  decide (l.e≤d ∧ n<seed.a ∧ n%3^l.e=l.t) && follows seed seed l.word
+  decide (l.e≤d ∧ n<seed.a ∧ n%3^l.e=l.t) && Jump.accepts seed seed l.word
 
 theorem Relay.visit {b d inv k : ℕ} {l : Relay}
     (ok : l.valid b d inv (k%2^b)=true) (tag : l.accepts (k%3^d)=true) : Lower k := by
   simp only [valid,Bool.and_eq_true,decide_eq_true_eq] at ok
   obtain ⟨⟨depth,low,trit⟩,yes⟩ := ok
   obtain ⟨q,same⟩ := address (k:=k) (e:=l.e) (t:=l.t) (b:=b) (inv:=inv) depth low trit tag
-  have reached := follows_sound yes q ⟨0,0,rfl⟩
+  have reached := Jump.sound yes q ⟨0,0,rfl⟩
   change Lower (2^b*3^l.e*q+root l.e l.t b inv (k%2^b)) at reached
   rwa [same] at reached
 

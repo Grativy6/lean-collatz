@@ -21,11 +21,11 @@ theorem hint_priced : ∀ w ∈ picks, priced (PairArrival.addresses 7 12) w := 
     obtain ⟨h,eq⟩ := List.getElem?_eq_some_iff.mp eq
     exact List.mem_cons_of_mem _ (eq ▸ List.getElem_mem h)
 
-theorem total : capacity picks=5084044 := by decide +kernel
+theorem total : capacity picks=5082927 := by decide +kernel
 
 /-- A count alone says nothing about admissibility. This is used with
 `all_checks` below, which validates the proposed routes on every row. -/
-theorem limit : IntervalMap.period 18 7=1146617856 ∧ (cells 18 7 12 picks).card≤5084044 :=
+theorem limit : IntervalMap.period 18 7=1146617856 ∧ (cells 18 7 12 picks).card≤5082927 :=
   ⟨by decide, (size 18 hint_priced).trans total.le⟩
 
 theorem all_checks : aligned 18 7 1027 (PairArrival.rows 18) picks=true := by

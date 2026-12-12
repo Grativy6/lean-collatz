@@ -19,7 +19,7 @@ theorem Ends.done (endpt : Ends x z) : Done k x ↔ Sender k z := by
 private theorem agree (h : Ends x z) (g : Up x t) (odd : t.a%2=1) : z=t :=
   h.agree ⟨g,odd⟩ (.id _)
 
-private theorem locate (e : Ends k z) (g : Guard k p) (hit : Link k p)
+private theorem locate (e : Ends x z) (g : Guard k p) (hit : Link x p)
     (w : Ends (sw p) t) (ok : Sender k t) : Three k z := by
   have a : Ends p z := ⟨e.extend hit,e.2⟩
   have b := w.2
@@ -33,11 +33,11 @@ private theorem locate (e : Ends k z) (g : Guard k p) (hit : Link k p)
     rw [agree a ((up run).tail (.halve _)) (by omega)]
     exact .inr (.inr ⟨⟨p,g,run⟩,ok⟩)
 
-theorem Ends.classify (e : Ends k z) : Once k k ↔ Three k z := by
+theorem Ends.classify_from (e : Ends x z) : Once k x ↔ Three k z := by
   constructor
   · rintro (done | ⟨p,g,hit,small⟩)
     · exact .inl (e.done.mp done)
-    have hk : 0<k.a := (positive_up e.1).mpr (by have := e.2;omega)
+    have hk : 0<x.a := (positive_up e.1).mpr (by have := e.2;omega)
     have hp := hit.positive.mp hk
     have w := closed (x:=sw p) (by simp [sw,hp])
     exact locate e g hit w (w.done.mp small)
@@ -48,6 +48,8 @@ theorem Ends.classify (e : Ends k z) : Once k k ↔ Three k z := by
   rw [show sw (even z)=even (late z) by apply ext <;> simp [sw,even,late] <;> omega] at next
   exact .inr ⟨p,g,⟨_,e.1,(up run).tail (.halve _)⟩,
     y,s,⟨_,next.tail (.halve _),back⟩⟩
+
+theorem Ends.classify (e : Ends k z) : Once k k ↔ Three k z := e.classify_from
 
 /-- The quantifier on the left covers arbitrary strings, with no
 ceiling on either the number of switches or the number of steps. -/

@@ -48,7 +48,8 @@ The [previous grid](PAIR-ARRIVAL.md) retained at most 4,600 × 1,110 = 5,106,000
 | Independent filters | — | 5,106,000 |
 | Direct mixed meetings | 4,925 | 5,101,075 |
 | Two possible routes | 2,544 | 5,098,531 |
-| [Relay words](RELAY.md) | 14,487 | **5,084,044** |
+| [Original relay words](RELAY.md) | 14,487 | 5,084,044 |
+| [The new J move](WHICH-DIGIT.md) | 1,117 | **5,082,927** |
 
 [The generator](../scripts/mixed_hints.py) supplies candidate rules. The first k on the combined label is checked by congruences. The smaller p and the two shortcut profiles are checked directly. Slopes then lift the result to every high part, using either an equality or the switch. [Lifting](../CollatzMarks/Mixed/Lift.lean) · [Row accounting](../CollatzMarks/Mixed/Rows.lean) · [Generated data](../CollatzMarks/Mixed/Sample.lean)
 

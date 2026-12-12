@@ -56,3 +56,4 @@ import CollatzMarks.Mixed.Bypass
 import CollatzMarks.Mixed.Prefix
 import CollatzMarks.Mixed.Order
 import CollatzMarks.Mixed.Targets
+import CollatzMarks.Mixed.Width

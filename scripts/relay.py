@@ -1,6 +1,6 @@
 """Rebuild the proposed row assignments from reusable words.
 Words are search hints only. Each successful hint will be checked again
-on its full arithmetic progression by Mixed.follows_sound.
+on its full arithmetic progression by Mixed.Jump.sound.
 """
 from pathlib import Path
 
@@ -24,20 +24,28 @@ def route(r, b, d, word):
         elif ch == "E":
             s *= 2
             v *= 2
-        elif ch == "O":
+        elif ch in ("O", "J"):
+            target = 2 if ch == "O" else 1
             if s % 3 != 0:
                 if e == d:
                     return
-                digit = (2 - v) * s % 3
+                digit = (target - v) * s % 3
                 v += s*digit
                 n += m*digit
                 s *= 3
                 m *= 3
                 e += 1
-            if v % 3 != 2:
+            if v % 3 != target:
                 return
-            v = (2*v-1)//3
-            s = 2*(s//3)
+            if ch == "O":
+                v = (2*v-1)//3
+                s = 2*(s//3)
+            else:
+                # x = 3p+1. Either p is the smaller partner now
+                # or x is odd and the next ordinary value is 3x+1.
+                if not (4 <= v < 3*n+1 and s <= 3*m):
+                    return
+                v, s = 3*v + 1, 3*s
         elif ch == "T":
             if not (2 <= v < 2*n and s <= 2*m):
                 return
