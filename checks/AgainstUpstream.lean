@@ -289,8 +289,48 @@ theorem period_from_joint
   rw [same_shortcut] at ret
   exact CollatzMarks.JointCut.joint_period floor tests hn hp ret
 
+/-- A later trade may need the reverse implication. Its direction
+is fixed by the parity of the actual number of swaps. -/
+theorem directed_end (depth : ℕ → ℕ) :
+    (type_of% CollatzConjecture.collatz_conjecture) ↔
+    ∀ k w, CollatzMarks.Front.Ticket depth k w → CollatzMarks.Front.direction k w :=
+  CollatzMarks.Front.terminal depth
+
+theorem start_test (depth : ℕ → ℕ) :
+    (type_of% Erdos1135.erdos_1135) ↔
+    ∀ q, CollatzMarks.Front.retained (depth q) q →
+      (∃ i : ℕ, (CollatzConjecture.collatzStep^[i]) (3*q+2)=1) →
+      ∃ j : ℕ, (CollatzConjecture.collatzStep^[j]) (18*q+13)=1 :=
+  CollatzMarks.Front.transfer depth
+
+theorem arbitrary_clocks :
+    (type_of% CollatzConjecture.collatz_conjecture) ↔
+    ∀ q, CollatzMarks.Crossing.Separate q →
+      ((∃ i : ℕ, (CollatzConjecture.collatzStep^[i]) (18*q+13)=1) ↔
+       ∃ j : ℕ, (CollatzConjecture.collatzStep^[j]) (3*q+2)=1) :=
+  CollatzMarks.Crossing.reduced
+
+theorem ten_digit_test :
+    (type_of% Erdos1135.erdos_1135) ↔
+    ∀ q, q%1024 ∈ CollatzMarks.Crossing.remaining 10 →
+      ((∃ i : ℕ, (CollatzConjecture.collatzStep^[i]) (18*q+13)=1) ↔
+       ∃ j : ℕ, (CollatzConjecture.collatzStep^[j]) (3*q+2)=1) :=
+  CollatzMarks.Crossing.survivors_iff 10
+
+theorem period_from_parent_tests
+    (floor : type_of% CollatzConjecture.collatz_conjecture_of_le_two_pow_71)
+    (tests : ∀ n ∈ CollatzMarks.TernaryPrice.Count.old.filter (fun x =>
+      ¬CollatzMarks.TernaryPrice.Count.cleared x), CollatzMarks.RunPair.Settled n) :
+    type_of% CollatzConjecture.le_period_collatzShortcut := by
+  intro n hn p hp ret
+  rw [same_shortcut] at ret
+  exact CollatzMarks.TernaryPrice.Count.period floor tests hn hp ret
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := directed_end (fun _ => 10)
+  fail_if_success have : type_of% Erdos1135.erdos_1135 := arbitrary_clocks
+  fail_if_success have : type_of% CollatzConjecture.le_period_collatzShortcut := period_from_parent_tests
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := fixed_exit
   fail_if_success have : type_of% Erdos1135.erdos_1135 := CollatzMarks.Exit.uniform 0 17
   fail_if_success have : type_of% CollatzConjecture.le_period_collatzShortcut := period_from_joint
@@ -324,7 +364,8 @@ run_cmd do
       ``checked_cycle, ``ordinary_cycle, ``period_from_tests, ``exception_counts,
       ``period_of_minimum_count, ``finite_tail, ``same_pair_question, ``same_transfer,
       ``period_from_unit_tests, ``by_three, ``decoded_transfer, ``fixed_exit,
-      ``count_preserves_question, ``period_from_joint] do
+      ``count_preserves_question, ``period_from_joint, ``directed_end, ``start_test,
+      ``arbitrary_clocks, ``ten_digit_test, ``period_from_parent_tests] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

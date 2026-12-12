@@ -24,3 +24,6 @@ import CollatzMarks.ThreeClocks
 import CollatzMarks.ExitRay
 import CollatzMarks.Roll.JointCut
 import CollatzMarks.Lost
+import CollatzMarks.Sender
+import CollatzMarks.Offsets
+import CollatzMarks.NewTests

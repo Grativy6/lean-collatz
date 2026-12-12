@@ -18,6 +18,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 | [Fixed index](../docs/AFTER-THE-BITS.md#replay) and [cycle limits](../docs/CYCLE-GATE.md#replay) | 11 December 2026. Hearthline for Chris, with the single-orbit argument from Room B. The main audit covers 375 declarations. [Consumer checks](../checks/CycleControls.lean). |
 | [Three clocks](../docs/THREE-CLOCKS.md#replay) | 11 December 2026. Hearthline for Chris. The 415-name audit includes the odd-run transfer, Room A’s parent and the new conditional test. The [standalone reader](../checks/CompanionRules.lean) checks the information needed at a chosen deadline. |
 | [Origin and swap tests](../docs/ONE-MORE-BIT.md#replay) | The 541-name audit covers the integrated guards, swaps and receipt boundary. [Worked cases](../checks/SwapClient.lean). Hearthline with Rooms A and B for Chris, 11 December 2026. |
+| [Two senders](../docs/READ-BACK.md#replay) | On 11 December 2026 Hearthline for Chris checked 730 named claims and the [returned pair](../checks/SwapReturnClient.lean). The first dip at 65 depends on which start is used for comparison. |
 | [Current source checksums](../SHA256SUMS) | Check the source files for this certificate |
 
 ## Unresolved
