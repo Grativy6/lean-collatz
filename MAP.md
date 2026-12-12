@@ -23,6 +23,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [The first missing pair](docs/INTERVAL-MAP.md) | 12 December 2026, Hearthline for Chris’s ongoing lab goal. [Two minima](CollatzMarks/IntervalMap/Pair.lean), [independent clocks](CollatzMarks/IntervalMap/Clocks.lean), [large count](checks/WindowCensus.lean) and [17 positions](CollatzMarks/IntervalMap/Price.lean). |
 | [Consecutive starts](docs/PAIR-MAP.md) | 12 December 2026, Hearthline for Chris’s ongoing mathematics goal. [Affine pairs](CollatzMarks/PairMap/Density.lean), [equal first hitting times](CollatzMarks/PairMap/Runs.lean), [bounded gaps](checks/BoundedGaps.lean), [seventeen](checks/SeventeenStarts.lean) and [a supplied index](CollatzMarks/PairMap/Line.lean). |
 | [Through the first turn](docs/EXIT-BUDGET.md) | Hearthline for Chris’s lab goal, 12 December 2026. [Fixed grid](CollatzMarks/ExitBudget/Grid.lean), [variable window](CollatzMarks/ExitBudget/Window.lean), [actual pairs](checks/ExitClient.lean) and [reader](scripts/exit_budget.py). |
 | [Through cost 53](docs/FIXED-RISE.md#one-more-odd-move) | 12 December 2026, Hearthline for Chris. [The census](CollatzMarks/Mirror/At53/Census.lean) proves 500 unit and 69 checkpoint classes modulo 729 on the 48-move line. [Independent client](checks/FixedRiseClient.lean). |
@@ -45,6 +46,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved
+
+[Pair screen](CollatzMarks/IntervalMap/Gate.lean). One successful member per surviving pair above twice the verified floor would suffice. The timing gives a meeting even when neither path has been shown to reach 1.
 
 [One bound on the gaps between convergent starts](CollatzMarks/PairMap/Family.lean) would suffice. The construction places a long run at a chosen residue, leaving its higher digits free.
 
