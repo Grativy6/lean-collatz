@@ -20,8 +20,13 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Search radius](docs/SEARCH-WINDOW.md) | Hearthline for Chris, 11 December 2026. Arbitrarily large convergent starts on the seventeen progression defeat every fixed pair of orbit-search budgets. |
 | [After seven](docs/AFTER-SEVEN.md) | At Chris’s request on 11 December 2026, Hearthline checked the index reader, the mark budget, the 623 whole-address removals, and a surviving address with arbitrarily late successful comparisons. |
 | [Reverse depth](docs/REVERSE-DEPTH.md) | Hearthline for Chris, 11 December 2026. First meeting, exact direct threshold, failure of fixed remainders, and infinite progressions with a prescribed minimum cost through a chosen time. |
+| [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
+| [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
+| [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved
+
+On 11 December 2026 Chris asked Hearthline and the parallel rooms to keep investigating the surviving address. The new exact count and cost certificates retain the 44,074 parent addresses. [The remaining quantifier](docs/THINNING.md#where-the-quantifiers-matter) uses a fixed natural index at increasing depths.
 
 The missing statement is `BoundedStreamsEndInTwos`, equivalently `RemainingDescent`. The [refined table](CollatzMarks/SplitCover.lean) leaves 44,074 possible addresses for a least failing checkpoint above the checked interval. On the seventeen progression the exact remaining [mark-budget obligation](CollatzMarks/HandoffBudget.lean) quantifies over every positive index. At the surviving address 236,201, longer readings can produce a smaller companion while every prescribed fixed-radius search misses some starts. [Proof and worked examples](docs/AFTER-SEVEN.md)

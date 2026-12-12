@@ -14,6 +14,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 | [Complete-period certificate](../CERTIFICATE.md) | Finite theorem and replay commands, the two-sided route count and the ordinary-step single-progression comparison |
 | [Post-drop replay](../docs/AFTER-SEVEN.md#replay) | All 67 child routes, the count on the original grid, the finite reader survey and the optional route rediscovery |
 | [Reverse-depth replay](../docs/REVERSE-DEPTH.md#replay) | 226 audited declarations, the fourth-input minimum and two exact integer examples at a common companion time of 24. |
+| [Grid and clocks](../docs/THINNING.md#reproduce-it) | 11 December 2026, Hearthline for Chris. The main audit covers 292 names. The exact-count and clock clients have their own replay. [Commands and scope](../docs/LINEAR-WINDOWS.md#replay) |
 | [Current source checksums](../SHA256SUMS) | Check the source files for this certificate |
 
 ## Unresolved

@@ -14,3 +14,7 @@ import CollatzMarks.HandoffBudget
 import CollatzMarks.LateHandoff
 import CollatzMarks.ReverseTwins
 import CollatzMarks.MovingWindow
+import CollatzMarks.LinearExit
+import CollatzMarks.Clock
+import CollatzMarks.Thin
+import CollatzMarks.Prices

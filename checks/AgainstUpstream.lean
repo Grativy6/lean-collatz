@@ -142,6 +142,44 @@ theorem exact_window_price {C : ℕ} (hc : 10 ≤ C) (B : ℕ) :
     CollatzMarks.Reverse.exact_progression (target:=1) hc B (by decide)
   exact ⟨k,d,i,hk,hd,comp.reachesOne_iff.mpr ⟨0,rfl⟩,all⟩
 
+/-- Reading a low score on a residue class yields a hit or an actual
+meeting on the ordinary reference map, including all higher lifts. -/
+theorem low_handoff {a k r : ℕ} (pos : 0 < a+4478976*k)
+    (low : k % 2^(8*r) ∉ CollatzMarks.Thin.remaining a r) :
+    (∃ t, (CollatzConjecture.collatzStep^[t]) (a+4478976*k)=1) ∨
+    ∃ p < a+4478976*k, p%12=5 ∧ ∃ t j, (CollatzConjecture.collatzStep^[t]) (a+4478976*k) =
+      (CollatzConjecture.collatzStep^[j]) p :=
+  CollatzMarks.Thin.outside_resolves pos low
+
+/-- This is the remaining quantifier. The number of bits may depend on k. -/
+theorem all_exit_iff : (type_of% CollatzConjecture.collatz_conjecture) ↔
+    ∀ a < 4478976, ∀ k, CollatzMarks.Refined.Candidate (a+4478976*k) →
+      ∃ b, k % 2^(8*CollatzMarks.Thin.blocks b) ∉
+        CollatzMarks.Thin.remaining a (CollatzMarks.Thin.blocks b) :=
+  CollatzMarks.Thin.collatz_iff_exit
+
+theorem price_ten (k : ℕ) (hit : k % 2^57=100370811981265126) :
+    (∃ p < 236201+4478976*k, p%12=5 ∧ ∃ j,
+      (CollatzConjecture.collatzStep^[110]) (236201+4478976*k) =
+      (CollatzConjecture.collatzStep^[j]) p ∧ CollatzMarks.Reverse.oddMoves p j=10) ∧
+    ∀ t ≤ 110, ∀ p < 236201+4478976*k, p%12=5 → ∀ j,
+      (CollatzConjecture.collatzStep^[t]) (236201+4478976*k) =
+      (CollatzConjecture.collatzStep^[j]) p → 10 ≤ CollatzMarks.Reverse.oddMoves p j := by
+  obtain ⟨y,_,_,arrive,all,small,hp,hf,j,comp,cost⟩ :=
+    (CollatzMarks.Reverse.LinearExit.Example.ten_family (k:=k) hit).1
+  exact ⟨⟨small,hp,hf,j,arrive.trans comp.symm,cost⟩,fun t ht => (all t ht).2⟩
+
+/-- The 352-bit elimination comes with a short, genuine companion
+on the reference step. The original start can be arbitrarily large. -/
+theorem explicit_low_meeting {a k : ℕ} (hk : 0 < k)
+    (candidate : CollatzMarks.Refined.Candidate (a+4478976*k))
+    (low : k % 2^352 ∉ CollatzMarks.Thin.remaining a 44) :
+    ∃ p i j : ℕ, p%12=5 ∧ 3*p<2*(a+4478976*k) ∧ i≤587 ∧ j≤8 ∧
+      CollatzMarks.Reverse.oddMoves p j=1 ∧
+      (CollatzConjecture.collatzStep^[i]) (a+4478976*k) =
+        (CollatzConjecture.collatzStep^[j]) p :=
+  CollatzMarks.Reverse.Prices.low_to_companion hk candidate low
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := specimen
@@ -151,6 +189,8 @@ example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := single_address
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := from_eventual_marks
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := exact_window_price (Nat.le_refl 10) 0
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := all_exit_iff
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := CollatzMarks.Thin.below_one_parent
   trivial
 
 open Lean Elab Command in
@@ -162,7 +202,8 @@ run_cmd do
       ``smaller_ancestor, ``later_return, ``from_addresses, ``entire_period, ``two_starts, ``single_address, ``finite_meeting_limit,
       ``eight_six_handoff, ``higher_index_finish, ``from_eventual_marks,
       ``earliest_meeting_lower_bound, ``fourteen_odd_family, ``direct_budget_iff,
-      ``arbitrary_reverse_cost, ``exact_window_price] do
+      ``arbitrary_reverse_cost, ``exact_window_price,
+      ``low_handoff, ``all_exit_iff, ``price_ten, ``explicit_low_meeting] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

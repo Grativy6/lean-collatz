@@ -8,6 +8,10 @@ The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family i
 
 At **236,201** no smaller checkpoint ever reaches the start, yet one joins its orbit exactly 42 steps later. The [reverse-depth certificate](docs/REVERSE-DEPTH.md) classifies direct visits through fourteen odd updates and constructs entire families whose minimum meeting cost through a chosen time is any prescribed integer from ten upward.
 
+**How small can the unresolved part get?** The [counting proof](docs/THINNING.md) splits each of those 44,074 addresses by 352 more binary digits. The exact remaining share is about **0.26849 of one original address**. Every parent still has surviving children. The unresolved condition is whether every fixed natural index eventually exits.
+
+The [two clocks](docs/LINEAR-WINDOWS.md) show how to find an actual cheaper companion, what a receipt can tell you about it and how much work a fixed budget can miss. For a concrete answer run `python3 -B scripts/read_frontier.py --quotient 0`.
+
 ## Follow one start
 
 At **21,859**, the first odd update gives 65,578. One halving leaves **32,789**. The next odd update gives **98,368**, and six halvings leave **1,537**. Those first two marks are `[1, 6]`.
