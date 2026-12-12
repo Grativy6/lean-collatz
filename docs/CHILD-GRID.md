@@ -10,6 +10,8 @@ Start with a binary row, say **27 modulo 262144**. One more binary digit splits 
 
 A label here describes k, the half of a possible first failed pair (2k, 2k+1). An open child means only that these particular tests left it in the table.
 
+[A later test](QUARTER-RETURN.md) removes 1,115 additional child labels from the same period. The original table and its counts below are the inputs to that step.
+
 ## Check the middle row by hand
 
 Both 181927963 and 755236891 have the parent reading (27, 181). The first is low. The second is high. The high child meets a smaller positive start.
@@ -61,4 +63,4 @@ python3 -B scripts/child_grid.py --check
 python3 -B scripts/replay_children.py
 ```
 
-The second command runs the generator check again, builds the supporting library, compiles all six numerical clients in a temporary directory and replays them in the Lean module checker. Run it separately from other large proofs. The largest individual stage on Dust used about 15.3 GiB of resident memory. The [ordinary conjecture](../README.md) is still open.
+The second command runs the generator check again, builds the supporting library, compiles the six numerical clients and the later quarter refinement in a temporary directory and replays them in the Lean module checker. Run it separately from other large proofs. The largest individual stage on Dust used about 15.3 GiB of resident memory. The [ordinary conjecture](../README.md) is still open.

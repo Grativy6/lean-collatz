@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ("ChildParents", "ChildColumns", "ChildAssignments",
-          "ChildExact", "ChildDirection", "ChildCensus")
+          "ChildExact", "ChildDirection", "ChildCensus", "QuarterCensus")
 
 
 def replay(modules, out, env):
@@ -26,12 +26,12 @@ def replay(modules, out, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--example", action="store_true",
-                        help="only check the small worked contact and its negative control")
+                        help="only check the worked contacts and controls")
     opts = parser.parse_args()
     if not opts.example:
         subprocess.run([sys.executable, "-B", "scripts/child_grid.py", "--check"],
                        cwd=ROOT, check=True)
-    targets = ["Observation", "Tally"]
+    targets = ["Observation", "Tally", "Refit"]
     if not opts.example:
         targets.extend(["Batch", "Seeds", "Columns", "ChildData"])
     subprocess.run(["lake", "build", *["+CollatzMarks.Mixed." + name for name in targets]],
@@ -40,7 +40,7 @@ def main():
                                      "import os; print(os.environ['LEAN_PATH'])"],
                                     text=True, cwd=ROOT).strip()
     env = dict(os.environ, LEAN_PATH=paths)
-    modules = ("ChildExample",) if opts.example else STAGES
+    modules = ("ChildExample", "QuarterClient") if opts.example else STAGES
     with tempfile.TemporaryDirectory(prefix="child-grid-") as dest:
         replay(modules, Path(dest), env)
     print("Verified", len(modules), "module(s).", flush=True)
