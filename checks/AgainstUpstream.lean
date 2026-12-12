@@ -260,8 +260,40 @@ theorem by_three :
   ⟨(CollatzMarks.RunPair.three_clocks 3).2.1.mpr le_rfl,
     fun h => (by decide : ¬42≤3) ((CollatzMarks.RunPair.three_clocks 3).2.2.mp h)⟩
 
+/-- Exact comparison of the decoded transfer against the original,
+allowing the inspection depth to depend on the exit parameter. -/
+theorem decoded_transfer (depth : ℕ → ℕ) :
+    (type_of% CollatzConjecture.collatz_conjecture) ↔
+    ∀ q, CollatzMarks.Exit.Pass (depth q) q →
+      (∃ i : ℕ, (CollatzConjecture.collatzStep^[i]) (3*q+2)=1) →
+      ∃ j : ℕ, (CollatzConjecture.collatzStep^[j]) (18*q+13)=1 :=
+  CollatzMarks.Exit.transfer depth
+
+theorem fixed_exit : (type_of% Erdos1135.erdos_1135) ↔
+    ∀ q, ∃ d, ¬CollatzMarks.Exit.Pass d q :=
+  CollatzMarks.Exit.fixed
+
+theorem count_preserves_question (d a b B : ℕ) (s : CollatzMarks.Exit.Side) :
+    (type_of% Erdos1135.erdos_1135) ↔
+    ∃ f : ℕ → Prop, ∀ q≥B, (∀ i≤d, CollatzMarks.Exit.Pass i q) →
+      (f (q%(2^a*3^b)) ↔ ∃ j : ℕ,
+        (CollatzConjecture.collatzStep^[j]) (CollatzMarks.Exit.value s q)=1) :=
+  CollatzMarks.Exit.decoder d a b B s
+
+theorem period_from_joint
+    (floor : type_of% CollatzConjecture.collatz_conjecture_of_le_two_pow_71)
+    (tests : ∀ n ∈ CollatzMarks.Guards.pending.filter (fun x =>
+      ¬ CollatzMarks.PrefixCut.paired x), CollatzMarks.RunPair.Settled n) :
+    type_of% CollatzConjecture.le_period_collatzShortcut := by
+  intro n hn p hp ret
+  rw [same_shortcut] at ret
+  exact CollatzMarks.JointCut.joint_period floor tests hn hp ret
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := fixed_exit
+  fail_if_success have : type_of% Erdos1135.erdos_1135 := CollatzMarks.Exit.uniform 0 17
+  fail_if_success have : type_of% CollatzConjecture.le_period_collatzShortcut := period_from_joint
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := same_pair_question
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := same_transfer
   fail_if_success have : type_of% CollatzConjecture.le_period_collatzShortcut := period_from_unit_tests
@@ -291,7 +323,8 @@ run_cmd do
       ``low_handoff, ``all_exit_iff, ``price_ten, ``explicit_low_meeting,
       ``checked_cycle, ``ordinary_cycle, ``period_from_tests, ``exception_counts,
       ``period_of_minimum_count, ``finite_tail, ``same_pair_question, ``same_transfer,
-      ``period_from_unit_tests, ``by_three] do
+      ``period_from_unit_tests, ``by_three, ``decoded_transfer, ``fixed_exit,
+      ``count_preserves_question, ``period_from_joint] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

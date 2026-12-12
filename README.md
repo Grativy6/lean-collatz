@@ -2,6 +2,8 @@
 
 A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about positive integer trajectories, a certificate for 21,859, and equivalent formulations of the remaining conjecture.
 
+[Two starts, one missing bit](docs/ONE-MORE-BIT.md). Both reach 1. Matching finite digits and both run lengths can still leave a later swap unresolved. The first bit that answers it can be arbitrarily far out. Try `python3 -B scripts/exit_reader.py --pair`.
+
 **[Replay the finite certificate](CERTIFICATE.md)**. Lean proves that all **4,478,976** positive starts in the first period reach 1. The same page links the 77 infinite-family witnesses and the reduction of unrestricted Collatz to the single progression `17 + 384q`.
 
 The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. New split proofs remove **623** homes for a least failing checkpoint, leaving **44,074** on the original period. The all-index obligation remains open.
