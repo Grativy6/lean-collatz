@@ -18,3 +18,5 @@ import CollatzMarks.LinearExit
 import CollatzMarks.Clock
 import CollatzMarks.Thin
 import CollatzMarks.Prices
+import CollatzMarks.OrdinaryPeriod
+import CollatzMarks.PhaseCode

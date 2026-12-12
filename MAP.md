@@ -23,6 +23,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [After the last input bit](docs/AFTER-THE-BITS.md) | [Carry](CollatzMarks/Carry.lean), [sparse visits](CollatzMarks/Sparse.lean), [exact code price](CollatzMarks/PhaseCode.lean) and the [reader](scripts/phase_reader.py). |
+| [Cycle certificate](docs/CYCLE-GATE.md) | [Short blocks](CollatzMarks/BlockCover.lean), [power comparisons](CollatzMarks/PowerCheck.lean), [period](CollatzMarks/Cycle.lean), [turns](CollatzMarks/Turns.lean), [minimum](CollatzMarks/CycleGate.lean), [gate count](CollatzMarks/GateCount.lean) and [ordinary clock](CollatzMarks/OrdinaryPeriod.lean). |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved

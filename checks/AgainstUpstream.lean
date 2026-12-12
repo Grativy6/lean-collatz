@@ -180,6 +180,59 @@ theorem explicit_low_meeting {a k : ℕ} (hk : 0 < k)
         (CollatzConjecture.collatzStep^[j]) p :=
   CollatzMarks.Reverse.Prices.low_to_companion hk candidate low
 
+/-- Both clocks agree with the reference definitions. -/
+private theorem same_shortcut :
+    CollatzConjecture.collatzShortcut = CollatzMarks.shortcut := by
+  funext n
+  simp only [CollatzConjecture.collatzShortcut,CollatzMarks.shortcut,Nat.even_iff]
+
+theorem checked_cycle (n p : ℕ) (hn : 2<n) (hp : 0<p)
+    (ret : (CollatzConjecture.collatzShortcut^[p]) n=n) :
+    15241 ≤ p ∧ 9616 ≤ CollatzMarks.Thin.odds p n := by
+  rw [same_shortcut] at ret
+  exact CollatzMarks.Cycle.minimum_period hn hp ret
+
+theorem ordinary_cycle (n p : ℕ) (hn : 4<n) (hp : 0<p)
+    (ret : (CollatzConjecture.collatzStep^[p]) n=n) : 24857 ≤ p :=
+  CollatzMarks.Cycle.ordinary_period hn hp ret
+
+/-- The reference's 71-bit verification and its period statement enter
+the type only. The second premise is an additional open obligation. -/
+theorem period_from_tests
+    (floor : type_of% CollatzConjecture.collatz_conjecture_of_le_two_pow_71)
+    (sweep : ∀ x ∈ CollatzMarks.Cycle.potential, ∃ j, (CollatzConjecture.collatzShortcut^[j]) x<x) :
+    type_of% CollatzConjecture.le_period_collatzShortcut := by
+  intro n hn p hp ret
+  rw [same_shortcut] at ret sweep
+  exact CollatzMarks.Cycle.from_tests floor sweep hn hp ret
+
+theorem exception_counts
+    (floor : type_of% CollatzConjecture.collatz_conjecture_of_le_two_pow_71)
+    {n p : ℕ} (hn : 2<n) (hp : 0<p)
+    (ret : (CollatzConjecture.collatzShortcut^[p]) n=n) (short : p<217976794617) :
+    p=114208327604 ∧ CollatzMarks.Thin.odds p n=72057431991 ∧
+      13012221340 ≤ CollatzMarks.Cycle.minima n p := by
+  rw [same_shortcut] at ret
+  exact CollatzMarks.Cycle.sole_exception floor hn hp ret short
+
+/-- The local minimum count is the actual filter in the reference m-cycle. -/
+theorem period_of_minimum_count
+    (floor : type_of% CollatzConjecture.collatz_conjecture_of_le_two_pow_71)
+    {m n : ℕ} (few : m<13012221340) (hn : 2<n) (cycle : CollatzConjecture.IsMCycle m n) :
+    ∃ p, 217976794617 ≤ p ∧ (CollatzConjecture.collatzShortcut^[p]) n=n ∧
+      ((List.range p).map (CollatzConjecture.collatzShortcut^[·] n)).Nodup := by
+  obtain ⟨_,p,hp,ret,distinct,dips⟩ := cycle
+  refine ⟨p,?_,ret,distinct⟩
+  rw [same_shortcut] at ret dips
+  apply CollatzMarks.Cycle.period_if_few_minima floor hn hp ret
+  exact lt_of_eq_of_lt dips few
+
+theorem finite_tail (n : ℕ) (pos : 0<n) :
+    (∃ i, (CollatzConjecture.collatzStep^[i]) n=1) ↔
+    ∃ j N, N<15241 ∧ CollatzMarks.Carry.Code ((CollatzConjecture.collatzShortcut^[j]) n) N := by
+  rw [same_shortcut]
+  exact CollatzMarks.Carry.tail_iff pos
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := specimen
@@ -191,6 +244,8 @@ example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := exact_window_price (Nat.le_refl 10) 0
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := all_exit_iff
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := CollatzMarks.Thin.below_one_parent
+  fail_if_success have : type_of% CollatzConjecture.le_period_collatzShortcut := period_from_tests
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := checked_cycle
   trivial
 
 open Lean Elab Command in
@@ -203,7 +258,9 @@ run_cmd do
       ``eight_six_handoff, ``higher_index_finish, ``from_eventual_marks,
       ``earliest_meeting_lower_bound, ``fourteen_odd_family, ``direct_budget_iff,
       ``arbitrary_reverse_cost, ``exact_window_price,
-      ``low_handoff, ``all_exit_iff, ``price_ten, ``explicit_low_meeting] do
+      ``low_handoff, ``all_exit_iff, ``price_ten, ``explicit_low_meeting,
+      ``checked_cycle, ``ordinary_cycle, ``period_from_tests, ``exception_counts,
+      ``period_of_minimum_count, ``finite_tail] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

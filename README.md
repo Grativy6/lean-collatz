@@ -12,6 +12,10 @@ At **236,201** no smaller checkpoint ever reaches the start, yet one joins its o
 
 The [two clocks](docs/LINEAR-WINDOWS.md) show how to find an actual cheaper companion, what a receipt can tell you about it and how much work a fixed budget can miss. For a concrete answer run `python3 -B scripts/read_frontier.py --quotient 0`.
 
+[What happens after the last input bit?](docs/AFTER-THE-BITS.md) One bit of quotient leaves 162 different positions on the remaining path. Lean checks the exact label count and a pair whose twelfth parity reading separates them. Try `python3 -B scripts/phase_reader.py --check`.
+
+[How short could a loop be?](docs/CYCLE-GATE.md) The local floor rules out a nontrivial return below 15,241 shortcuts or 24,857 ordinary steps. The separate large-period comparison states its additional assumptions explicitly.
+
 ## Follow one start
 
 At **21,859**, the first odd update gives 65,578. One halving leaves **32,789**. The next odd update gives **98,368**, and six halvings leave **1,537**. Those first two marks are `[1, 6]`.
