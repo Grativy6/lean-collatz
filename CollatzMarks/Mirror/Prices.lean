@@ -8,11 +8,14 @@ set_option maxRecDepth 6000 in
 set_option maxHeartbeats 1600000 in
 private theorem blocked : noMirror 17 32 240=true := by decide +kernel
 
+theorem min_time17 {a t : ℕ} (hit : (minusStep^[t]) a=4) (ct : count a t=17) :
+    50≤t :=
+  (noMirror_complete (r:=17) (h:=32) (n:=240) (by decide +kernel)).mp blocked a t hit ct
+
 theorem clock17 (marked : Bool) (s : ℕ) :
     Possible marked 17 s ↔ 0<s ∧ fee marked*2^s*(2^33*4)<3^s*2^17 := by
-  have no := (noMirror_complete (r:=17) (h:=32) (n:=240) (by decide +kernel)).mp blocked
   exact first_clock (r:=17) (h:=33) (a:=273) (by decide) (by decide +kernel) (by decide +kernel)
-    (fun b t hit ct => no b t hit ct) marked s
+    (fun _ _ => min_time17) marked s
 
 set_option maxRecDepth 6000 in
 theorem clock18 (marked : Bool) (s : ℕ) :

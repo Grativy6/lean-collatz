@@ -64,24 +64,35 @@ theorem first_clock {r h a : ℕ} (hr : 0<r)
   rw [time,Nat.add_sub_cancel_left]
   exact rate
 
+def Seed (R h a : ℕ) : Prop :=
+  3≤a ∧ a%2=1 ∧ (minusStep^[R+h]) a=4 ∧ count a (R+h)=R
+
+/-- The first hit for an odd count R can always start at an odd seed. -/
+theorem shortest_clock {R : ℕ} (hr : 0<R) :
+    ∃ h, (∃ a, Seed R h a) ∧ ∀ a t, (minusStep^[t]) a=4 → count a t=R → R+h≤t := by
+  classical
+  have any : ∃ t a, (minusStep^[t]) a=4 ∧ count a t=R := by
+    obtain ⟨k,least⟩ := least_exists false hr
+    obtain ⟨_,a,t,_,_,hit,cnt,_⟩ := required least.2.1
+    exact ⟨t,a,hit,cnt⟩
+  obtain ⟨a,hit,cnt⟩ := Nat.find_spec any
+  have enough := cnt.symm.le.trans (count_le _ _)
+  have duration := Nat.add_sub_of_le enough
+  obtain ⟨v,j,large,odd,go,bill,le⟩ := strip hr hit cnt
+  have same := le.antisymm (Nat.find_min' any ⟨v,go,bill⟩)
+  refine ⟨Nat.find any-R,⟨v,large,odd,?_,?_⟩,?_⟩
+  · rwa [duration,←same]
+  · rwa [duration,←same]
+  intro x t visit price
+  rw [duration]
+  exact Nat.find_min' any ⟨x,visit,price⟩
+
 /-- The clock exists for every r, independently of the partner rule.
 A finite search can stop at the first mirror hit with r odd moves. -/
 theorem shared_clock {r : ℕ} (hr : 0<r) :
     ∃ h, ∀ marked s, Possible marked r s ↔
       0<s ∧ fee marked*2^s*(2^h*4)<3^s*2^r := by
-  classical
-  have any : ∃ t a, (minusStep^[t]) a=4 ∧ count a t=r := by
-    obtain ⟨k,least⟩ := least_exists false hr
-    obtain ⟨_,a,t,_,_,hit,cnt,_⟩ := required least.2.1
-    exact ⟨t,a,hit,cnt⟩
-  obtain ⟨a,hit,cnt⟩ := Nat.find_spec any
-  have enough : r≤Nat.find any := cnt.symm.le.trans (count_le _ _)
-  have duration := Nat.add_sub_of_le enough
-  refine ⟨Nat.find any-r,first_clock (a:=a) hr ?_ ?_ ?_⟩
-  · rwa [duration]
-  · rwa [duration]
-  intro b t go paid
-  rw [duration]
-  exact Nat.find_min' any ⟨b,go,paid⟩
+  obtain ⟨h,⟨a,root⟩,early⟩ := shortest_clock hr
+  exact ⟨h,first_clock hr root.2.2.1 root.2.2.2 early⟩
 
 end CollatzMarks.Mirror
