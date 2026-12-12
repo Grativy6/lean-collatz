@@ -46,6 +46,8 @@ The 68-bit address and the residue modulo three together leave at most one numbe
 
 It would suffice to prove that each surviving integer eventually drops below itself. **That sweep has not been completed.** As a control, 2^71 + 1,055 passes the filter and drops below its start after 110 shortcuts. The [control client](../checks/CycleControls.lean) checks this example, the insufficiency of the shorter 21-step tree, and the exact inequalities for the exceptional pair.
 
+A [later test](THREE-CLOCKS.md#a-smaller-finite-test-for-the-period-bound) uses the least failing start prime to three. Its upper bound is 222,903,255,476,944,609. It retains the same external floor and allows a smaller companion to discharge an address.
+
 ## Replay
 
 ```sh

@@ -233,8 +233,38 @@ theorem finite_tail (n : ℕ) (pos : 0<n) :
   rw [same_shortcut]
   exact CollatzMarks.Carry.tail_iff pos
 
+/-- No clock bound is imposed on either side of the pair question. -/
+theorem same_pair_question : (type_of% CollatzConjecture.collatz_conjecture) ↔
+    ∀ q : ℕ, ∃ i j : ℕ, (CollatzConjecture.collatzStep^[i]) (18*q+13) =
+      (CollatzConjecture.collatzStep^[j]) (3*q+2) :=
+  CollatzMarks.RunPair.collatz_iff_pairs
+
+theorem same_transfer : (type_of% Erdos1135.erdos_1135) ↔
+    ∀ q : ℕ, (∃ j : ℕ, (CollatzConjecture.collatzStep^[j]) (3*q+2)=1) →
+      ∃ i : ℕ, (CollatzConjecture.collatzStep^[i]) (18*q+13)=1 :=
+  CollatzMarks.RunPair.collatz_iff_transfer
+
+theorem period_from_unit_tests
+    (floor : type_of% CollatzConjecture.collatz_conjecture_of_le_two_pow_71)
+    (tests : ∀ x ∈ CollatzMarks.RunPair.remaining, CollatzMarks.RunPair.Settled x) :
+    type_of% CollatzConjecture.le_period_collatzShortcut := by
+  intro n hn p hp ret
+  rw [same_shortcut] at ret
+  exact CollatzMarks.RunPair.period floor tests hn hp ret
+
+theorem by_three :
+    (∃ i ≤ 3, ∃ p < 236201, p%3≠0 ∧ ∃ j : ℕ,
+      (CollatzConjecture.collatzStep^[i]) 236201=(CollatzConjecture.collatzStep^[j]) p) ∧
+    ¬ (∃ i ≤ 3, ∃ p < 236201, p%12=5 ∧ ∃ j : ℕ,
+      (CollatzConjecture.collatzStep^[i]) 236201=(CollatzConjecture.collatzStep^[j]) p) :=
+  ⟨(CollatzMarks.RunPair.three_clocks 3).2.1.mpr le_rfl,
+    fun h => (by decide : ¬42≤3) ((CollatzMarks.RunPair.three_clocks 3).2.2.mp h)⟩
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := same_pair_question
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := same_transfer
+  fail_if_success have : type_of% CollatzConjecture.le_period_collatzShortcut := period_from_unit_tests
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := specimen
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := return_conditional
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := from_addresses
@@ -260,7 +290,8 @@ run_cmd do
       ``arbitrary_reverse_cost, ``exact_window_price,
       ``low_handoff, ``all_exit_iff, ``price_ten, ``explicit_low_meeting,
       ``checked_cycle, ``ordinary_cycle, ``period_from_tests, ``exception_counts,
-      ``period_of_minimum_count, ``finite_tail] do
+      ``period_of_minimum_count, ``finite_tail, ``same_pair_question, ``same_transfer,
+      ``period_from_unit_tests, ``by_three] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

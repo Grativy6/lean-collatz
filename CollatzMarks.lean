@@ -20,3 +20,4 @@ import CollatzMarks.Thin
 import CollatzMarks.Prices
 import CollatzMarks.OrdinaryPeriod
 import CollatzMarks.PhaseCode
+import CollatzMarks.ThreeClocks
