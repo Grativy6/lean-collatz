@@ -79,18 +79,22 @@ theorem periodic (b d h : ℕ) (ws : List Block) (n : ℕ) :
   rw [Nat.mod_mod_of_dvd _ (dvd_mul_right ..),Nat.mod_mul_right_div_self,
     Nat.mod_mod_of_dvd _ (dvd_mul_right ..),Nat.mod_mod_of_dvd _ (dvd_mul_left ..)]
 
-theorem size (b : ℕ) (ok : ∀ w ∈ ws, priced (addresses d h) w) :
-    (cells b d h ws).card ≤ capacity ws := by
-  let pool := cells b d h ws
+/-- The count only needs the candidate pool to lie in one period
+and each half-label to be covered. The binary rows may themselves
+be refinements of a shorter checked list. -/
+theorem count_pool (b : ℕ) (pool : Finset ℕ)
+    (ok : ∀ w ∈ ws, priced (addresses d h) w)
+    (covered : ∀ n ∈ pool, n<period b d ∧ n%2=0 ∧
+      (n/2%2^b,n/2%3^d) ∈ pairs (addresses d h) rs ws) :
+    pool.card ≤ capacity ws := by
   let f := fun n : ℕ => (n/2%2^b,n/2%3^d)
   have mem (n : ℕ) (hn : n∈pool) :
-      f n ∈ (pairs (addresses d h) (rows b) ws).toFinset :=
-    List.mem_toFinset.mpr (Finset.mem_filter.mp hn).2.2
+      f n ∈ (pairs (addresses d h) rs ws).toFinset :=
+    List.mem_toFinset.mpr (covered n hn).2.2
   have inj : Set.InjOn f (↑pool) := by
     intro n hn m hm eq
-    obtain ⟨ln,en,_⟩ := Finset.mem_filter.mp hn
-    obtain ⟨lm,em,_⟩ := Finset.mem_filter.mp hm
-    rw [Finset.mem_range] at ln lm
+    obtain ⟨ln,en,_⟩ := covered n hn
+    obtain ⟨lm,em,_⟩ := covered m hm
     have cop := ((by decide : Nat.Coprime 2 3).pow_left b).pow_right d
     have same := (Nat.modEq_and_modEq_iff_modEq_mul cop).mp
       (show n/2 ≡ m/2 [MOD 2^b] ∧ n/2 ≡ m/2 [MOD 3^d] from Prod.mk.inj eq)
@@ -98,6 +102,13 @@ theorem size (b : ℕ) (ok : ∀ w ∈ ws, priced (addresses d h) w) :
     have := same.eq_of_lt_of_lt (by omega) (by omega)
     omega
   exact (Finset.card_le_card_of_injOn f mem inj).trans ((List.toFinset_card_le _).trans (cost ok))
+
+theorem size (b : ℕ) (ok : ∀ w ∈ ws, priced (addresses d h) w) :
+    (cells b d h ws).card ≤ capacity ws := by
+  apply count_pool (rs:=rows b) b _ ok
+  intro n hn
+  obtain ⟨lt,pass⟩ := Finset.mem_filter.mp hn
+  exact ⟨Finset.mem_range.mp lt,pass⟩
 
 theorem necessary {n : ℕ} (bad : First n) (valid : aligned b d inv (rows b) ws=true)
     (h : ℕ) : allowed b d h ws n := by

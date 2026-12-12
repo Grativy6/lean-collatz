@@ -37,6 +37,8 @@ This concerns residues of q, the specified clock pairs and the stated languages.
 
 ## Grid and replay
 
+The [next resolution](CHILD-GRID.md) keeps both children separate. Its period is twice the one used here.
+
 The J proposals remove all 1,110 previously surviving ternary labels at binary row 244735 and seven at row 234587. The latter are 169, 727, 1348, 1456, 1942, 2023 and 2185 modulo 2187. The [updated count](MIXED-CELLS.md) is at most **5,082,927** labels per period of 1,146,617,856 for a first failed adjacent pair.
 
 ```sh

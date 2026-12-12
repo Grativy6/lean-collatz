@@ -56,8 +56,8 @@ def route(r, b, d, word):
         return (e, n % (3**e), word)
 
 
-def add_relays(b, d, rows, trits, slots, groups):
-    words = sorted(WORDS.read_text().splitlines(), key=lambda z: (len(z), z))
+def add_relays(b, d, rows, trits, slots, groups, file=WORDS):
+    words = sorted(file.read_text().splitlines(), key=lambda z: (len(z), z))
     old = sum(map(len, slots.values()))
     for r in rows:
         candidates = [rule for word in words if (rule := route(r, b, d, word))]
