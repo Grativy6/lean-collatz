@@ -47,7 +47,8 @@ The [previous grid](PAIR-ARRIVAL.md) retained at most 4,600 × 1,110 = 5,106,000
 | --- | ---: | ---: |
 | Independent filters | — | 5,106,000 |
 | Direct mixed meetings | 4,925 | 5,101,075 |
-| Two possible routes | 2,544 | **5,098,531** |
+| Two possible routes | 2,544 | 5,098,531 |
+| [Relay words](RELAY.md) | 14,487 | **5,084,044** |
 
 [The generator](../scripts/mixed_hints.py) supplies candidate rules. The first k on the combined label is checked by congruences. The smaller p and the two shortcut profiles are checked directly. Slopes then lift the result to every high part, using either an equality or the switch. [Lifting](../CollatzMarks/Mixed/Lift.lean) · [Row accounting](../CollatzMarks/Mixed/Rows.lean) · [Generated data](../CollatzMarks/Mixed/Sample.lean)
 
@@ -55,7 +56,7 @@ The counts refer to addresses, not to actual failures. In [MixedCensus](../check
 
 ## Replay
 
-After the project build, use the small client first. The numerical census is separate. Its Lean run used about 18.5 GiB peak resident memory.
+After the project build, use the small client first. The numerical census is separate. Its Lean run used about 21 GiB peak resident memory.
 
 ```sh
 python3 -B scripts/mixed_hints.py --check

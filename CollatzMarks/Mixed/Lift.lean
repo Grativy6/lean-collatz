@@ -19,14 +19,38 @@ structure Rule where
   via : Bool
 deriving Repr, DecidableEq
 
+/-- The inverse is a hint. Only the two checked congruences matter. -/
+def root (e t b inv r : ℕ) :=
+  let m := 3^e
+  r + 2^b * (((t+m-r%m)*inv)%m)
+
+theorem address {k e t b d inv : ℕ} (depth : e≤d)
+    (low : root e t b inv (k%2^b)<2^b*3^e)
+    (trit : root e t b inv (k%2^b)%3^e=t)
+    (tag : (k%3^d%3^e == t)=true) :
+    ∃ q, 2^b*3^e*q+root e t b inv (k%2^b)=k := by
+  let n := root e t b inv (k%2^b)
+  have left : k ≡ n [MOD 2^b] := by
+    unfold n root
+    exact (Nat.mod_modEq ..).symm.trans
+      (Nat.left_modEq_add_iff.mpr (dvd_mul_right ..))
+  have right : k ≡ n [MOD 3^e] := by
+    rw [beq_iff_eq,Nat.mod_mod_of_dvd _ (pow_dvd_pow _ depth)] at tag
+    exact tag.trans trit.symm
+  have cop := ((by decide : Nat.Coprime 2 3).pow_left b).pow_right e
+  have eq : k%(2^b*3^e)=n := Eq.trans ((Nat.modEq_and_modEq_iff_modEq_mul cop).mp
+    ⟨left,right⟩ : k%(2^b*3^e)=n%(2^b*3^e)) (Nat.mod_eq_of_lt low)
+  let q := k/(2^b*3^e)
+  have start : 2^b*3^e*q+n=k := by
+    rw [←eq]
+    exact Nat.div_add_mod k _
+  exact ⟨q,start⟩
+
 namespace Rule
 
 def accepts (w : Rule) (v : ℕ) := v%3^w.e == w.t
 
-/-- inv is an inverse hint. A wrong hint must still pass both congruences. -/
-def first (w : Rule) (b inv r : ℕ) :=
-  let m := 3^w.e
-  r + 2^b * (((w.t+m-r%m)*inv)%m)
+def first (w : Rule) (b inv r : ℕ) := root w.e w.t b inv r
 
 def sender (w : Rule) (x : ℕ) := ((w.num:ℤ)*x + w.c).toNat / w.den
 
@@ -85,24 +109,10 @@ theorem translate (ok : valid b d inv r w=true) (q : ℕ) :
 of how many more trits than e were used to describe the candidate. -/
 theorem visit (ok : valid b d inv (k%2^b) w=true) (tag : w.accepts (k%3^d)=true) :
     ∃ p>0, p<k ∧ Meet k p := by
-  let n := w.first b inv (k%2^b)
   have facts := ok
   simp only [valid,decide_eq_true_eq] at facts
   obtain ⟨depth,low,trit,_⟩ := facts
-  have left : k ≡ n [MOD 2^b] := by
-    unfold n first
-    exact (Nat.mod_modEq ..).symm.trans
-      (Nat.left_modEq_add_iff.mpr (dvd_mul_right ..))
-  have right : k ≡ n [MOD 3^w.e] := by
-    rw [accepts,beq_iff_eq,Nat.mod_mod_of_dvd _ (pow_dvd_pow _ depth)] at tag
-    exact tag.trans trit.symm
-  have cop := ((by decide : Nat.Coprime 2 3).pow_left b).pow_right w.e
-  have eq : k%(2^b*3^w.e)=n := Eq.trans ((Nat.modEq_and_modEq_iff_modEq_mul cop).mp
-    ⟨left,right⟩ : k%(2^b*3^w.e)=n%(2^b*3^w.e)) (Nat.mod_eq_of_lt low)
-  let q := k/(2^b*3^w.e)
-  have start : 2^b*3^w.e*q+n=k := by
-    rw [←eq]
-    exact Nat.div_add_mod k _
+  obtain ⟨q,start⟩ := address (k:=k) (e:=w.e) (inv:=inv) depth low trit tag
   have yes := translate ok q
   rw [show 2^b*3^w.e*q+w.first b inv (k%2^b)=k from start] at yes
   exact yes

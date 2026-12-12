@@ -51,3 +51,4 @@ import CollatzMarks.PairArrival.Change
 import CollatzMarks.PairArrival.Survivor
 import CollatzMarks.Mixed.Sample
 import CollatzMarks.Mixed.Choices
+import CollatzMarks.Mixed.Obstruction

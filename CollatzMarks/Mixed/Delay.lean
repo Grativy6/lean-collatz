@@ -26,14 +26,19 @@ theorem initial (q : ℕ) :
   change (collatzStep^[25]) (32768*q+26367)=59049*q+47516 at hit
   exact ⟨hit,cost⟩
 
-theorem wait (rise : 2^r∣entry q+1) (pos : 0<r) (digits : 3^d∣q) :
-    Protected (source q) (source q) (25+2*r) d := by
+/-- Transfer the comparison at the end of a rising run back through a
+fixed prefix. Only its length, odd count and two affine endpoints matter. -/
+theorem Strict.prefix {A B a b t c : ℕ} (f : Strict a b A B)
+    (slack : A*(b+1)≤B*(a+2)) (le : A*q+a≤B*q+b)
+    (first : (collatzStep^[t]) (A*q+a)=B*q+b) (paid : oddMoves (A*q+a) t=c)
+    (rise : 2^r∣B*q+b+1) (pos : 0<r) (digits : 3^(c+d)∣B*q) :
+    Protected (A*q+a) (A*q+a) (t+2*r) d := by
   apply Guard.earlier
-  rw [oddMoves_add,(initial q).1,(initial q).2,rise_count rise,
-    Nat.add_comm 25,Function.iterate_add_apply,(initial q).1]
+  rw [oddMoves_add,first,paid,rise_count rise,
+    Nat.add_comm t,Function.iterate_add_apply,first]
   intro p j hit fee
-  change (collatzStep^[j]) p=endValue (entry q) r at hit
-  have rem : endValue (entry q) r%3≠1 := by
+  change (collatzStep^[j]) p=endValue (B*q+b) r at hit
+  have rem : endValue (B*q+b) r%3≠1 := by
     obtain ⟨u,eq⟩ := rise
     have val := end_eq eq
     have := dvd_mul_of_dvd_left (dvd_pow_self 3 pos.ne') u
@@ -42,11 +47,14 @@ theorem wait (rise : 2^r∣entry q+1) (pos : 0<r) (digits : 3^d∣q) :
   have bill := (profile_bill s p).1
   unfold Thin.odds at bill
   rw [len] at bill
-  have div : 3^((shortcutProfile s p).1-r)∣59049*q := by
-    refine (pow_dvd_pow 3 (show (shortcutProfile s p).1-r≤10+d by omega)).trans ?_
-    rw [pow_add]
-    exact Nat.mul_dvd_mul_left (3^10) digits
-  exact sharp_band.shield (by decide) (by omega) rise div ((end_rise rise).trans trace.symm)
+  have div := (pow_dvd_pow 3 (show (shortcutProfile s p).1-r≤c+d by omega)).trans digits
+  exact f.shield slack le rise div ((end_rise rise).trans trace.symm)
+
+theorem wait (rise : 2^r∣entry q+1) (pos : 0<r) (digits : 3^d∣q) :
+    Protected (source q) (source q) (25+2*r) d := by
+  refine sharp_band.prefix (q:=q) (by decide) (by omega) (initial q).1 (initial q).2 rise pos ?_
+  rw [pow_add]
+  exact Nat.mul_dvd_mul_left (3^10) digits
 
 theorem arbitrarily_late {z : ℕ} (pos : 0<z) (H d floor : ℕ) :
     ∃ q>floor, Meet (source q) z ∧

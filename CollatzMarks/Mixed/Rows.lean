@@ -1,4 +1,4 @@
-import CollatzMarks.Mixed.Lift
+import CollatzMarks.Mixed.Relay
 
 /-! A compressed list of proposals. The checker charges for the
 labels remaining in each row, so that overlaps cost only once. -/
@@ -8,13 +8,13 @@ open IntervalMap PairArrival
 /-- The requested budget on a row and a list of proposed exclusions. -/
 structure Block where
   cap : ℕ
-  routes : List Rule
+  routes : List Hint
 
 def Block.left (w : Block) (ts : List ℕ) :=
   ts.filter fun u => w.routes.all fun path => !path.accepts u
 
 def Block.fits (b d inv r : ℕ) (w : Block) :=
-  w.routes.all (Rule.valid b d inv r)
+  w.routes.all (Hint.valid b d inv r)
 
 /-- Missing, extra or invalid proposals all cause the check to fail. -/
 def aligned (b d inv : ℕ) : List ℕ → List Block → Bool
@@ -61,7 +61,7 @@ theorem keeps (bad : Minimum k) (valid : aligned b d inv rs ws=true)
         refine List.mem_map.mpr ⟨_,List.mem_filter.mpr ⟨column,List.all_eq_true.mpr ?_⟩,rfl⟩
         intro path used
         have yes := List.all_eq_true.mp valid.1 path used
-        rw [Rule.misses bad yes];rfl
+        rw [Hint.misses bad yes];rfl
       exact .inr (ih valid.2 later)
 
 def allowed (b d h : ℕ) (ws : List Block) (n : ℕ) :=
