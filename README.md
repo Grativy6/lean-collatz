@@ -2,6 +2,10 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## What happens when the step-34 test misses?
+
+The second worked example finds a smaller 5-modulo-12 checkpoint at 180, one step before its own first drop. [An exact decision rule](docs/FIRST-CHECKPOINT.md) describes all earlier exceptions on a progression through that start.
+
 ## A smaller partner at step 34, a drop at step 42
 
 A trajectory can join a smaller start's path any prescribed number of ordinary steps before its own first drop. [The example, proof and refined count](docs/AFTER-TURN.md) show why the choice of clock matters.
@@ -121,7 +125,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and ten arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [1,851 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs eight receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and ten arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [1,952 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs nine receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
