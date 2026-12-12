@@ -384,8 +384,29 @@ theorem after_mirror (depth window : ℕ → ℕ) :
         CollatzMarks.Exit.start q :=
   CollatzMarks.Mirror.remaining depth window
 
+theorem long_partners (r depth window B : ℕ) (pos : 0<r) :
+    (type_of% Erdos1135.erdos_1135) ↔
+    ∀ v p j, B<CollatzMarks.Mirror.start v →
+      CollatzMarks.LongReturn.Survives depth window (CollatzMarks.Mirror.start v) →
+      CollatzMarks.LongReturn.Return v r (r+1) p j →
+      ∃ i : ℕ, (CollatzConjecture.collatzStep^[i]) p=1 :=
+  CollatzMarks.LongReturn.partner_target r depth window B pos
+
+theorem after_long (depth window : ℕ → ℕ) {ι : Type} {r R : ι → ℕ}
+    (lines : ∀ i, CollatzMarks.LongReturn.Line (r i) (R i)) :
+    (type_of% CollatzConjecture.collatz_conjecture) ↔
+      ∀ n, CollatzMarks.LongReturn.Survives (depth n) (window n) n →
+        (∀ i, ¬(lines i).accepts n) →
+        ∃ k, CollatzMarks.Cluster.Repeated.pick
+          (CollatzMarks.Cluster.Repeated.arrival (k+1) n)<n :=
+  CollatzMarks.LongReturn.remaining depth window lines
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
+  have price := long_partners 17 131 51 0 (by decide)
+  have examples := CollatzMarks.LongReturn.family 17 17 0 (by decide) (by decide) (by decide)
+  fail_if_success have : type_of% Erdos1135.erdos_1135 := price
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := examples
   fail_if_success have : type_of% Erdos1135.erdos_1135 := (after_mirror (fun _ => 131) (fun _ => 51))
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := (CollatzMarks.Mirror.useful 131 51 0)
   fail_if_success have : type_of% Erdos1135.erdos_1135 :=
@@ -439,7 +460,7 @@ run_cmd do
       ``period_from_unit_tests, ``by_three, ``decoded_transfer, ``fixed_exit,
       ``count_preserves_question, ``period_from_joint, ``directed_end, ``start_test,
       ``arbitrary_clocks, ``ten_digit_test, ``period_from_parent_tests, ``wide_transfer,
-      ``grouped_ordinary, ``grouped_descent, ``grouped_terminal, ``price_reduction, ``all_depth_price, ``after_short_test, ``after_mirror] do
+      ``grouped_ordinary, ``grouped_descent, ``grouped_terminal, ``price_reduction, ``all_depth_price, ``after_short_test, ``after_mirror, ``long_partners, ``after_long] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
