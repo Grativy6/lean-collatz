@@ -32,3 +32,4 @@ import CollatzMarks.Cluster.Cases
 import CollatzMarks.HistoryPrice.Disclosure
 import CollatzMarks.APath.Frontier
 import CollatzMarks.ShortReturn.Control
+import CollatzMarks.Mirror.Screen

@@ -2,6 +2,8 @@
 
 A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about positive integer trajectories, a certificate for 21,859, and equivalent formulations of the remaining conjecture.
 
+[What does it cost to meet at step 51?](docs/STEP-51.md) One infinite progression has exact minima of 73 odd updates for a smaller partner and 75 for a smaller 5 modulo 12 checkpoint. Try `python3 -B scripts/meeting_cost.py --budget 74`.
+
 [A smaller checkpoint in six moves](docs/SHORT-RETURN.md). The smaller path meets the original at step 50 even when neither one-step parent is small enough. The grouped search can notice arbitrarily late. Try `python3 -B scripts/short_return.py --start 197164135 --window 51`.
 
 [Nothing yet, or never?](docs/NOTHING-YET.md) A cheaper direct ancestor can first appear at any chosen depth from two onward. Another input can agree for as many digits and checks as you like and never improve. Try `python3 -B scripts/earlier_clock.py --compare`.

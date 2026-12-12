@@ -72,16 +72,18 @@ private theorem class_mod (x y : ℕ) (eq : 3*x=32*y+21) (low : y%128=41) (r : x
   have b : y ≡ 8361 [MOD 128] := low
   exact (Nat.modEq_and_modEq_iff_modEq_mul (by decide : Nat.Coprime 81 128)).mp ⟨a,b⟩
 
-theorem admission {d n : ℕ} (large : 4478976<n) (bits : n%4096=3175)
+/-- Also admit the terminal lane at 6193. It is used when a
+new path joins during the run beyond the second grouped sample. -/
+theorem admission_extra {d n : ℕ} (large : 4478976<n) (bits : n%4096=3175)
     (ok : Guards.read 8 n d ≠ Guards.Mode.out)
-    (tr : n%6561=4735 ∨ n%6561=4006 ∨ n%6561=1819) :
+    (tr : n%6561=6193 ∨ n%6561=4735 ∨ n%6561=4006 ∨ n%6561=1819) :
     ∃ q, Exit.start q=n ∧ Cluster.retained d q ∧ ¬entered q ∧ Source q n 1 := by
   let q := (3*n-21)/32
   have link : 3*n=32*q+21 := by unfold q;omega
   have low : q%128=41 := by unfold q;omega
   have three : n%27=10 := by
     rw [←Nat.mod_mod_of_dvd n (by decide : 27∣6561)]
-    rcases tr with a|a|a <;> rw [a]
+    rcases tr with a|a|a|a <;> rw [a]
   have src : Source q n 1 := by
     clear tr
     refine ⟨.inl (by omega),(n+1)/8,?_,?_⟩ <;> norm_num <;> omega
@@ -103,14 +105,20 @@ theorem admission {d n : ℕ} (large : 4478976<n) (bits : n%4096=3175)
     omega
   refine ⟨q,st,⟨⟨⟨⟨pass,?_⟩,?_,?_,blocked⟩,?_,?_⟩,⟨ac,fun h => (out h).elim⟩,?_⟩,out,src⟩
   · rw [st,←TernaryPrice.extra_mod]
-    rcases tr with a|a|a <;> rw [a] <;> decide +kernel
+    rcases tr with a|a|a|a <;> rw [a] <;> decide +kernel
   · unfold Rewind.unresolved;omega
   · unfold Front.test;omega
   · rw [st,←ShiftPrice.cut_mod]
     unfold ShiftPrice.cut ShiftPrice.mirror4 ShiftPrice.mirror6
-    rcases tr with a|a|a <;> rw [a] <;> decide
+    rcases tr with a|a|a|a <;> rw [a] <;> decide
   · omega
   · unfold Cluster.enough;omega
+
+theorem admission {d n : ℕ} (large : 4478976<n) (bits : n%4096=3175)
+    (ok : Guards.read 8 n d ≠ Guards.Mode.out)
+    (tr : n%6561=4735 ∨ n%6561=4006 ∨ n%6561=1819) :
+    ∃ q, Exit.start q=n ∧ Cluster.retained d q ∧ ¬entered q ∧ Source q n 1 :=
+  admission_extra large bits ok (.inr tr)
 
 theorem residue {k c d n : ℕ} (positive : 0<k) (large : 4478976<n) (bits : n%4096=3175)
     (ok : Guards.read 8 n d ≠ Guards.Mode.out)
