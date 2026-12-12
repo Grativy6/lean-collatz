@@ -84,7 +84,7 @@ def lower_companion(q):
     return dict(start=n, fifth=w, companion=y, clocks=[36, 7])
 
 
-def read(w, direction, depth):
+def read(w, direction, depth, *, frontier=False):
     """Return the least offered witness within the stated inverse depth."""
     from wide_reader import pair as endpoints, parents
 
@@ -113,9 +113,13 @@ def read(w, direction, depth):
             rows = [(q, dt+t, char+rest) for end, t, rest in rows
                     for q, dt, char in parents(end)]
     val, depth_used, parent, time, letters, start_side = winner
-    return dict(destination=w, side=direction, search_depth=depth, visited=visited,
-                minimum_offer=val, via=parent, origin_side=start_side,
-                swaps=depth_used, ordinary_steps=time, word=letters)
+    output = dict(destination=w, side=direction, search_depth=depth, visited=visited,
+                  minimum_offer=val, via=parent, origin_side=start_side,
+                  swaps=depth_used, ordinary_steps=time, word=letters)
+    if frontier:
+        # A child exists precisely when this level has a valid incoming edge.
+        output["exhausted"] = not any(next(parents(p), None) for p, _, _ in rows)
+    return output
 
 
 def check(limit=65537):

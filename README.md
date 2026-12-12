@@ -2,6 +2,8 @@
 
 A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about positive integer trajectories, a certificate for 21,859, and equivalent formulations of the remaining conjecture.
 
+[Nothing yet, or never?](docs/NOTHING-YET.md) A cheaper direct ancestor can first appear at any chosen depth from two onward. Another input can agree for as many digits and checks as you like and never improve. Try `python3 -B scripts/earlier_clock.py --compare`.
+
 [Can two earlier swaps do better?](docs/TWO-SWAP-PRICE.md) One earlier swap cannot lower the original price after the ternary screen. Two can. Three low binary and 22 low ternary digits settle this particular yes/no question, with sharp lower bounds. Try `python3 -B scripts/swap_price.py --compare`.
 
 [The meeting a clock can miss](docs/GROUPED-CLOCKS.md). Both paths from 7 and 44 meet in one step. The grouped record first shows a shared value at step nine. The exact inverse recovers all possible senders and the smallest eligible one. Try `python3 -B scripts/grouped_clock.py`.

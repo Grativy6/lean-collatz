@@ -358,8 +358,18 @@ theorem price_reduction (depth : ℕ → ℕ) :
         ((CollatzMarks.Cluster.jump^[k]) (27*q+20)) < CollatzMarks.Exit.start q :=
   CollatzMarks.Receiver.remaining depth
 
+theorem all_depth_price (depth : ℕ → ℕ) :
+    (type_of% Erdos1135.erdos_1135) ↔
+    ∀ q, CollatzMarks.Cluster.retained (depth q) q → ¬CollatzMarks.APath.Ever q →
+      (∃ i : ℕ, (CollatzConjecture.collatzStep^[i]) (3*q+2)=1) →
+      ∃ j : ℕ, (CollatzConjecture.collatzStep^[j]) (18*q+13)=1 :=
+  CollatzMarks.APath.terminal depth
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
+  fail_if_success have : type_of% Erdos1135.erdos_1135 := all_depth_price (fun _ => 131)
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture :=
+    CollatzMarks.APath.any_checkpoint 131 2 0 (Nat.zero_lt_succ 1)
   fail_if_success have : type_of% Erdos1135.erdos_1135 := price_reduction (fun _ => 131)
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := grouped_ordinary
   fail_if_success have : type_of% Erdos1135.erdos_1135 := grouped_descent (fun _ => 23)
@@ -404,7 +414,7 @@ run_cmd do
       ``period_from_unit_tests, ``by_three, ``decoded_transfer, ``fixed_exit,
       ``count_preserves_question, ``period_from_joint, ``directed_end, ``start_test,
       ``arbitrary_clocks, ``ten_digit_test, ``period_from_parent_tests, ``wide_transfer,
-      ``grouped_ordinary, ``grouped_descent, ``grouped_terminal, ``price_reduction] do
+      ``grouped_ordinary, ``grouped_descent, ``grouped_terminal, ``price_reduction, ``all_depth_price] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

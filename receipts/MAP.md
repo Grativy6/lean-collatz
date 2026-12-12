@@ -6,6 +6,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [Waiting for a strict gain](../docs/NOTHING-YET.md) | Hearthline for Chris, 12 December 2026. [Ordinary and grouped controls](../checks/ThirdClock.lean) and [all-depth target test](../checks/AgainstUpstream.lean). |
 | [Two-swap price](../docs/TWO-SWAP-PRICE.md) | Hearthline for Chris, 11–12 December 2026. [Clock controls](../checks/LowDigits.lean), [decision check](../scripts/swap_price.py) and [comparison with the target](../checks/AgainstUpstream.lean). |
 | [Grouped clocks and prices](../docs/GROUPED-CLOCKS.md) | Hearthline for Chris, 11 December 2026. [Client](../checks/Grouped.lean), [finite replay](../scripts/grouped_clock.py) and [three upstream type checks](../checks/AgainstUpstream.lean). Both checkers replayed all 32 new modules. |
 | [Same clock, two senders](../docs/SIX-FAMILIES.md) | Hearthline for Chris, 11 December 2026. Kernel and Lean4Lean replay, 767 named declarations audited. [Independent finite controls](../scripts/wide_reader.py). |
