@@ -6,6 +6,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [No fixed deadline](../docs/MIXED-CELLS.md) | Hearthline for Chris, 12 December 2026. [Client](../checks/MixedClient.lean), 2,141 names, [rule generator](../scripts/mixed_hints.py) and separate [kernel count](../checks/MixedCensus.lean) checked on Dust. |
 | [Meeting at 40](../docs/PAIR-ARRIVAL.md) | 12 December 2026. Hearthline for Chris checked [the client](../checks/ArrivalClient.lean), 2,078 names and the separate [kernel census](../checks/ArrivalCensus.lean). [Independent search](../scripts/arrival.py). |
 | [Extra time](../docs/EXTRA-TIME.md) | 12 December 2026, Hearthline for Chris. The 2,002-name audit, [receiving examples](../checks/ExtraTime.lean) and separate [large count](../checks/IncomingCensus.lean) passed locally. |
 | [Single-even branch](../docs/FIRST-CHECKPOINT.md) | 12 December 2026, Hearthline for Chris. [First checkpoint client](../checks/FirstCheckpoint.lean), the new modules and the 1,952-name axiom audit were checked locally. |
