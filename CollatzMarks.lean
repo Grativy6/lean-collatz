@@ -40,3 +40,5 @@ import CollatzMarks.LongReturn.Demo
 import CollatzMarks.Alternates.OneMore
 import CollatzMarks.Alternates.Overlap
 import CollatzMarks.ExitBudget.Window
+import CollatzMarks.PairMap.Runs
+import CollatzMarks.PairMap.Line

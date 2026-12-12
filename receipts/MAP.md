@@ -6,6 +6,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [Consecutive starts](../docs/PAIR-MAP.md) | 12 December 2026, Hearthline for Chris. The audit covers 1,661 names. [Seven and eight](../checks/PairMapClient.lean) are in the driver. [Seventeen](../checks/SeventeenStarts.lean) and [bounded gaps](../checks/BoundedGaps.lean) replay separately. |
 | [Waiting for an exit](../docs/EXIT-BUDGET.md) | 12 December 2026, Hearthline for Chris. [Checked examples](../checks/ExitClient.lean) include an early gain, a later gain through the lifted comparison and an unresolved start. The audit covers 1,603 names. |
 | [53 odd operations](../docs/FIXED-RISE.md#one-more-odd-move) | 12 December 2026, Hearthline for Chris. [The counts and periodic tests](../CollatzMarks/Mirror/At53/Census.lean) and [positive witnesses](../scripts/fixed_rise.py) are checked by the 1,518-name audit and reader replay, respectively. |
 | [A fixed rise](../docs/FIXED-RISE.md) | 12 December 2026. Hearthline for Chris. The [client](../checks/FixedRiseClient.lean) checks the pair at 42 and 285. The [arithmetic reader](../scripts/fixed_rise.py) exercises all 729 indices in the sample. The [audit](../CollatzMarks/Audit.lean) covers 1,479 declarations. |
