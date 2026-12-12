@@ -35,3 +35,5 @@ import CollatzMarks.ShortReturn.Control
 import CollatzMarks.Mirror.Screen
 import CollatzMarks.LongReturn.Screen
 import CollatzMarks.LongReturn.Demo
+import CollatzMarks.Alternates.Resolution
+import CollatzMarks.Alternates.Overlap
