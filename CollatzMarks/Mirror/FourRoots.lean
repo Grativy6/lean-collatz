@@ -22,7 +22,9 @@ private theorem table : Alternates.roots 114 88994310448228316789144 48 =
     [82323102574481244158,82323102574481244157,82323102574481244156,82323102574481244159] :=
   by decide +kernel
 
-private theorem pad {j x t : ℕ} (go : (collatzStep^[t]) x=target j)
+/-- Leading doublings place every shorter candidate on the same
+114-step clock. The four lifted values differ by at most three. -/
+theorem padded_entries {j x t : ℕ} (go : (collatzStep^[t]) x=target j)
     (ct : oddMoves x t=48) (le : t≤114) :
     ∃ c≤3, 2^(114-t)*x=4*partner j+c := by
   let d := 114-t
@@ -54,7 +56,7 @@ private theorem inherited {p : ℕ} (unit : p%3≠0) (i : ℕ) :
 theorem two_entries {j x t : ℕ} (gap : j%3=0) (unit : x%3≠0) (odd : x%2=1)
     (go : (collatzStep^[t]) x=target j) (ct : oddMoves x t=48) (le : t≤114) :
     (t=113 ∧ x=2*partner j+1) ∨ (t=114 ∧ x=4*partner j+1) := by
-  obtain ⟨c,cap,eq⟩ := pad go ct le
+  obtain ⟨c,cap,eq⟩ := padded_entries go ct le
   have mult : partner j%3=0 := by unfold partner;norm_num;omega
   have safe : ¬3∣2^(114-t)*x := fun h => unit (Nat.dvd_iff_mod_eq_zero.mp
     (((by decide : Nat.Coprime 3 2).pow_right _).dvd_of_dvd_mul_left h))

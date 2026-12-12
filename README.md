@@ -27,7 +27,7 @@ The two starts give the same **199 readings** modulo 1,679,616, including 4 → 
 
 ## Meeting times and smaller partners
 
-[Keep the original fixed](docs/FIXED-RISE.md). At index 42 the cheapest partner is divisible by three. A different one arrives four odd moves later, and a checkpoint can join it for one more. Index 285 loses that last option. Try `python3 -B scripts/fixed_rise.py`.
+[Keep the original fixed](docs/FIXED-RISE.md). The [53-move classification](docs/FIXED-RISE.md#one-more-odd-move) gives 500 unit classes and 69 checkpoint classes out of 729 on one infinite line. At index 42 the cheapest partner is divisible by three. A different one arrives four odd moves later, and a checkpoint can join it for one more. Index 285 loses that last option. Try `python3 -B scripts/fixed_rise.py`.
 
 [The same 64 bits, two different prices](docs/RISE-PRICE.md). At rise 17 the cheapest fresh meeting costs 48 odd moves. Requiring three to divide the shifted original raises the minimum to 52. Run `python3 -B scripts/rise_price.py` with and without `--threes 1`. Each command constructs a new pair and walks both paths.
 
@@ -103,7 +103,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and six arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [1,479 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs four receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and six arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [1,518 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs four receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 

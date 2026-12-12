@@ -67,23 +67,62 @@ def minimum(w, r, d, marked, cap):
     return info
 
 
+def prefixes(x, odds, time):
+    """Every unit start reaching x within the remaining ordinary clock."""
+    if x % 3 == 0 or time < 2*odds - 1:
+        return
+    if odds == 0:
+        for i in range(time + 1):
+            yield x << i, i
+        return
+    # At an even target there may be an unpaired final odd update.
+    if x % 6 == 4:
+        for p, i in prefixes(x // 3, odds-1, time-1):
+            yield p, i+1
+    for p, i in prefixes(2*x, odds, time-1):
+        yield p, i+1
+
+
+def extension(w, q, marked):
+    """Return a verified witness, choosing the least odd cost in the search."""
+    # Each tuple specifies an odd start and its time to the even parent.
+    tails = [(q, 112), (2*q+1, 113), (4*q+1, 114), (4*q+3, 114)]
+    if not marked:
+        tails += [(8*q+5, 115), (8*q+7, 115)]
+    for e in range(1, 5) if marked else (5,):
+        fuel = 112+2*e+max(e-2, 0)
+        for x, t in tails:
+            for y, i in prefixes(x, e, fuel-t):
+                if marked and y % 9 != 4:
+                    continue
+                p = (4*y-1)//3 if marked else y
+                row = witness(w, 17, p, i+t+1+3*int(marked), 48+e+int(marked), marked)
+                require(row["fresh"] and row["prime_to_three"], "Failed extension replay.")
+                return row
+    return None
+
+
 def line_results(w, q):
     j, rem = divmod((w+1)//2**17 - OFFSET, STRIDE)
     require(j >= 0 and not rem and w == source(j), "Bad line index.")
     require(q == 20580775643620311039 + 2**66*j, "Bad 48-move partner.")
     info = {"index": j, "unit_by_52": q % 3 != 0, "checkpoint_by_50": j % 27 == 20}
-    if j % 3:
-        return info
-    info["checkpoint_by_53"] = j % 729 == 42
     if j % 243 in (42, 123):
         p = 2464895826194034554095 + 2**72*(j//81)
         second = witness(w, 17, p, 123, 52)
         require(second["fresh"] and second["prime_to_three"], "Bad 52-move replacement.")
         info.update(unit_by_52=True, replacement=second)
-        if info["checkpoint_by_53"]:
-            marked = witness(w, 17, (4*p-1)//3, 126, 53, True)
-            require(marked["fresh"], "Bad checkpoint meeting.")
-            info["checkpoint_replacement"] = marked
+    if not info["unit_by_52"]:
+        second = extension(w, q, False)
+        if second:
+            info["replacement"] = second
+    info["unit_by_53"] = q % 3 != 0 or "replacement" in info
+    checkpoint = extension(w, q, True)
+    info["checkpoint_by_53"] = checkpoint is not None
+    if checkpoint and not info["checkpoint_by_50"]:
+        info["checkpoint_replacement"] = checkpoint
+    if j % 3 == 0:
+        require(info["checkpoint_by_53"] == (j % 729 == 42), "Unexpected checkpoint lift.")
     return info
 
 
@@ -112,7 +151,7 @@ def read(w, r=17, d=0, cap=100000):
 def check():
     require(seeds(17, 500) == (33, (273,)), "Wrong first seed list.")
     require(seeds(18, 1500) == (36, (727, 729, 759)), "Wrong second seed list.")
-    units = marked = recovered = 0
+    units = marked = units53 = marked53 = 0
     for j in range(729):
         result = read(source(j))
         row = result["line"]
@@ -120,8 +159,10 @@ def check():
         require(row["checkpoint_by_50"] == result["marked"]["attained_here"], "Marked code.")
         units += row["unit_by_52"]
         marked += row["checkpoint_by_50"]
-        recovered += row.get("checkpoint_by_53", False)
-    require((units, marked, recovered) == (492, 27, 1), "Wrong residue counts.")
+        units53 += row["unit_by_53"]
+        marked53 += row["checkpoint_by_53"]
+        require(not row["checkpoint_by_53"] or row["unit_by_53"], "Broken inclusion.")
+    require((units, marked, units53, marked53) == (492, 27, 500, 69), "Wrong residue counts.")
     for u, success in [(10550547698367426, False), (9293218387369364, False),
                        (7110460422065003, True), (77259274497033702, True),
                        (25970400087035933, True)]:
@@ -139,7 +180,7 @@ def check():
             continue
         raise ValueError("Bad input or incomplete enumeration gave a decision.")
     return {"indices": 729, "unit_by_52": units, "marked_by_50": marked,
-            "new_marked_by_53_on_nonunit_third": recovered, "retained_controls": 5}
+            "unit_by_53": units53, "checkpoint_by_53": marked53, "retained_controls": 5}
 
 
 def main():

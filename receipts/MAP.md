@@ -6,6 +6,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [53 odd operations](../docs/FIXED-RISE.md#one-more-odd-move) | 12 December 2026, Hearthline for Chris. [The counts and periodic tests](../CollatzMarks/Mirror/At53/Census.lean) and [positive witnesses](../scripts/fixed_rise.py) are checked by the 1,518-name audit and reader replay, respectively. |
 | [A fixed rise](../docs/FIXED-RISE.md) | 12 December 2026. Hearthline for Chris. The [client](../checks/FixedRiseClient.lean) checks the pair at 42 and 285. The [arithmetic reader](../scripts/fixed_rise.py) exercises all 729 indices in the sample. The [audit](../CollatzMarks/Audit.lean) covers 1,479 declarations. |
 | [Mirror prices](../docs/RISE-PRICE.md) | 12 December 2026. Hearthline for Chris’s ongoing mathematics goal. [The two actual minima](../checks/RiseClient.lean) and [offline pair checks](../scripts/rise_price.py). [The audit](../CollatzMarks/Audit.lean) covers 1,380 named declarations. |
 | [Waiting for a strict gain](../docs/NOTHING-YET.md) | Hearthline for Chris, 12 December 2026. [Ordinary and grouped controls](../checks/ThirdClock.lean) and [all-depth target test](../checks/AgainstUpstream.lean). |

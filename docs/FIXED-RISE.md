@@ -73,6 +73,27 @@ For j divisible by three the [four backward candidates](../CollatzMarks/Mirror/F
 
 [Seed 545](../CollatzMarks/Mirror/SecondTail.lean) constructs the replacement. [The exact unit test](../CollatzMarks/Mirror/Replacement.lean) on this third is j ≡ 42 or 123 modulo 243. A checkpoint through 53 on this third exists exactly at j ≡ 42 modulo 729. The second of these tests does not describe the other two thirds.
 
+## One more odd move
+
+Every nonnegative j on this line has a definite answer for each of the following two questions. [Lean proves both equivalences and counts the successful residues](../CollatzMarks/Mirror/At53/Census.lean).
+
+| First meeting at step 33 within 53 odd operations | Yes among 729 classes | No within this search |
+|---|---:|---:|
+| Smaller partner prime to three | 500 | 229 |
+| Smaller checkpoint at 5 modulo 12 | 69 | 660 |
+
+All 69 checkpoint classes lie among the 500 unit classes. Each successful unit class excludes every one of its originals as a least failing unit. Raising the unit budget from 52 to 53 adds exactly eight classes on this grid. Their residues are 54, 150, 228, 384, 393, 471, 540 and 627.
+
+### Why the table repeats
+
+The unrestricted winner q advances by 2⁶⁶ for each increment of j. Split before the last 48 odd operations on a competing path. A checkpoint first spends a two-cut, leaving a state congruent to 4 modulo 9. For a unit we require just a nonzero remainder modulo 3. A branch that reaches the meeting for the first time from the other side has to come from twice the meeting value.
+
+The [height and clock bounds](../CollatzMarks/Mirror/At53/Bounds.lean) leave four possible odd entry points to that suffix for a checkpoint. These are q, 2q + 1, 4q + 1 and 4q + 3. The [unit calculation](../CollatzMarks/Mirror/At53/Extra.lean) can also use 8q + 5 and 8q + 7. [Each listed entry actually reaches the required value](../CollatzMarks/Mirror/At53/Entries.lean).
+
+[The short backward test](../CollatzMarks/Mirror/At53/Backward.lean) reconstructs the prefix. Reversing a halving doubles the endpoint. Reversing an odd operation is possible only at 4 modulo 6 and uses one extra ternary digit. A checkpoint needs at most four reversed odd operations plus two digits to read its initial residue. A unit needs at most five plus one. In both cases six digits suffice. The even stride supplies the parity bit.
+
+The [checkpoint proof](../CollatzMarks/Mirror/At53/Marked.lean) and [unit proof](../CollatzMarks/Mirror/At53/Unit.lean) check the inverse search in both directions. A count for one period therefore applies to every j, including arbitrarily large ones. The [reader](../scripts/fixed_rise.py) reconstructs and walks positive witnesses rather than trusting a list of successful classes. Try indices 42, 54, 123 and 285.
+
 ## Unresolved
 
-[164 of 243](../CollatzMarks/Mirror/Status.lean) residue classes of j now have a smaller unit by cost 52. This excludes their originals as least failing units. The 79 remaining classes can still have more expensive or earlier or later meetings. These are subdivisions of this line, separate from the old 44,074 checkpoint addresses. Proving convergence of the unrestricted partners even on any one fixed nonempty ternary progression is equivalent to the full ordinary conjecture by [partner_target](../CollatzMarks/Mirror/UnitLine.lean).
+[164 of 243](../CollatzMarks/Mirror/Status.lean) residue classes of j now have a smaller unit by cost 52. This excludes their originals as least failing units. Through 53 moves the remaining 229 of 729 can still have more expensive, earlier or later meetings. These are subdivisions of this line, separate from the old 44,074 checkpoint addresses. Proving convergence of the unrestricted partners even on any one fixed nonempty ternary progression is equivalent to the full ordinary conjecture by [partner_target](../CollatzMarks/Mirror/UnitLine.lean).

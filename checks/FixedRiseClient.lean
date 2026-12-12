@@ -36,6 +36,24 @@ theorem boundary : (¬UnitBy 42 51) ∧ (¬UnitBy 285 51) ∧
     marked_gap (j:=42) (by decide) 52 (by decide),covered]
   decide
 
+/-- At every index 42+729k the checkpoint is available by 53.
+At 285+729k only the unit is available within that odd budget. -/
+theorem lifts (k : ℕ) :
+    AtMost true 17 (source (42+729*k)) 53 ∧ UnitBy (285+729*k) 53 ∧
+    ¬AtMost true 17 (source (285+729*k)) 53 := by
+  rw [At53.class_iff,At53.units_iff,At53.class_iff,Nat.add_mul_mod_self_left,
+    Nat.add_mul_mod_self_left]
+  decide +kernel
+
+theorem counts : At53.winners.card=69 ∧ At53.units.card=500 ∧
+    ((Finset.range 729) \ At53.units).card=229 :=
+  ⟨At53.exact_count,At53.unit_count,At53.other_count⟩
+
+#print axioms counts
+#print axioms lifts
+#print axioms At53.class_iff
+#print axioms At53.units_iff
+#print axioms At53.no_least
 #print axioms input
 #print axioms pair
 #print axioms boundary
