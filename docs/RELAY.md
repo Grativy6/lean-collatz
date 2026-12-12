@@ -47,7 +47,7 @@ Suppose clocks (i,j) establish a meeting of A with B, and (u,v) establish a meet
 
 For the progression above the word takes 18 shortcuts, walks back by O, applies T and then follows inverse edges to p. [The client](../checks/RelayClient.lean) also rejects the damaged route that substitutes E for the first O.
 
-The [51 proposed words](../scripts/relay_words.txt) are search hints. [The generator](../scripts/relay.py) tests them on the binary rows and refines the ternary residue when needed. The Lean checker revalidates their congruences, transitions, slopes and terminal comparisons. The [numerical kernel client](../checks/MixedCensus.lean) uses these alongside the earlier affine rules in the full address reduction. All retained new proposals use one switch. The search has not established that additional switches are redundant.
+The [51 proposed words](../scripts/relay_words.txt) are search hints. [The generator](../scripts/relay.py) tests them on the binary rows and refines the ternary residue when needed. The Lean checker revalidates their congruences, transitions, slopes and terminal comparisons. The [numerical kernel client](../checks/MixedCensus.lean) uses these alongside the earlier affine rules in the full address reduction. All retained new proposals use one switch. The later [uniform theorem](THREE-TARGETS.md) proves that additional switches are redundant in this language.
 
 The revised upper bound is **5,084,044** labels per period of 1,146,617,856. These are necessary conditions on the first failed adjacent pair, not examples of failures.
 

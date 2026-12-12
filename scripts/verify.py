@@ -72,7 +72,7 @@ def main():
                    cwd=ROOT, env=checker_env, check=True)
     for client in ("Certificate", "AlternateClient", "RiseClient", "FixedRiseClient", "ExitClient",
                    "PairMapClient", "IntervalClient", "AfterTurnClient", "FirstCheckpoint",
-                   "ArrivalClient", "MixedClient", "RelayClient", "PhaseClient"):
+                   "ArrivalClient", "MixedClient", "RelayClient", "PhaseClient", "WordClient"):
         subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", f"checks/{client}.lean"],
                        cwd=ROOT, check=True)
     if args.upstream:
