@@ -45,6 +45,12 @@ A trit is a base-three digit. Choose the row using q modulo three. Let c be the 
 
 Each code has 27 possible next blocks. All permit the 73-move partner. Exactly 18 make it prime to three, with one of those also permitting the marked 75-move partner. [Resolution](../CollatzMarks/Alternates/Resolution.lean) shows that each trit bound is sharp even given any fixed number of extra low binary digits.
 
+## Does one more odd move help?
+
+The [74-move theorem](../CollatzMarks/Alternates/OneMore.lean) answers this for the partner prime to three. A fresh return from p using exactly 74 odd moves takes 177 ordinary steps. It forces a 73-move partner u with 2(u + 1) = 3(p + 1). Thus u is 2 modulo 3, so it already qualifies. The existing unit test answers both budgets.
+
+For example, at q = 14165692732352164576 the 73-move partner is divisible by three. There is no eligible substitute through 74. The question for an unmarked unit at 75 remains separate.
+
 ## Why the lookup is complete
 
 At the new meeting the only unused way into the original’s even observation passes through its double. [Entry](../CollatzMarks/Alternates/Entry.lean) separates the clocks at that point. A segment with 32 odd moves needs at least 92 ordinary steps by the previous residue calculation. At the sharp prices, the [height and spacing bounds](../CollatzMarks/Alternates/Forced.lean) force equality. The earlier portion consists of 41 single cuts in the first case. In the marked case the first two-cut is followed by 42 singles.

@@ -1,4 +1,4 @@
-import CollatzMarks.Alternates.Resolution
+import CollatzMarks.Alternates.OneMore
 import CollatzMarks.Alternates.Overlap
 
 /-! A fixed historical input. The check determines both clocks
@@ -36,6 +36,12 @@ theorem control :
 
 theorem count : added 16 ∧ ¬added 25 ∧ ¬added 0 := by decide +kernel
 
+theorem no_extra (q : ℕ) :
+    (∃ p j, reaches q p j ∧ p%3≠0 ∧ Reverse.oddMoves p j≤74) ↔
+      ∃ p j, Can q p j ∧ p%3≠0 :=
+  (within74 q).trans (save_iff q)
+
+#print axioms no_extra
 #print axioms known
 #print axioms answer
 #print axioms neighbor

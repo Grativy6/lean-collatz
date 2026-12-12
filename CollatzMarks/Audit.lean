@@ -1304,7 +1304,10 @@ run_cmd do
     ``CollatzMarks.Alternates.counts,
     ``CollatzMarks.Alternates.classify,
     ``CollatzMarks.Alternates.boundary,
-    ``CollatzMarks.Alternates.excludes]
+    ``CollatzMarks.Alternates.excludes,
+    ``CollatzMarks.Alternates.one_more,
+    ``CollatzMarks.Alternates.within74,
+    ``CollatzMarks.Alternates.nonunit_control]
   for claim in claims do
     let dependencies ← collectAxioms claim
     for ax in dependencies do

@@ -1,6 +1,29 @@
 # Collatz Marks
 
-A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about positive integer trajectories, a certificate for 21,859, and equivalent formulations of the remaining conjecture.
+**The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
+
+## Try two paths
+
+The ordinary rule halves an even number and sends an odd number n to 3n + 1. What can you learn about two paths from a record that keeps only the low digits?
+
+```sh
+python3 -B scripts/long_return.py --demo
+```
+
+The two starts give the same **199 readings** modulo 1,679,616, including 4 → 2 → 1. One actually reaches 1 at step 198. The other first reaches 1 at step 5,202. [Lean checks both first visits](CollatzMarks/LongReturn/Demo.lean).
+
+## Where to start
+
+| Question | Open |
+| --- | --- |
+| What has been verified for every start up to the finite bound? | [Finite certificate](CERTIFICATE.md) |
+| How do the marks work? | [Follow 21,859](#follow-one-start) |
+| Can we choose when two paths first meet? | [A construction for every rise length](docs/LONG-RETURN.md) |
+| Can we test a supplied start without changing it? | [Step-51 lookup and the 74-move result](docs/FIXED-MEETING.md) |
+| How do I check the work? | [Replay instructions](#replay) · [All source hashes](SHA256SUMS) |
+| What still needs a proof? | [Open question](#what-would-finish-the-proof) · [Map](MAP.md) |
+
+## Meeting times and smaller partners
 
 [Can this start use the shortcut?](docs/FIXED-MEETING.md) The step-51 lookup classifies every input in the screened progression at the two sharp budgets. Try `python3 -B scripts/fixed_meeting.py --trits 43` and repeat with 44.
 
@@ -22,9 +45,11 @@ A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvi
 
 [Two starts, one missing bit](docs/ONE-MORE-BIT.md). Both reach 1. Matching finite digits and both run lengths can still leave a later swap unresolved. The first bit that answers it can be arbitrarily far out. Try `python3 -B scripts/exit_reader.py --pair`.
 
+## Finite checks and remaining classes
+
 **[Replay the finite certificate](CERTIFICATE.md)**. Lean proves that all **4,478,976** positive starts in the first period reach 1. The same page links the 77 infinite-family witnesses and the reduction of unrestricted Collatz to the single progression `17 + 384q`.
 
-The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. New split proofs remove **623** homes for a least failing checkpoint, leaving **44,074** on the original period. The all-index obligation remains open.
+The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. The split proofs remove **623** homes for a least failing checkpoint, leaving **44,074** on the original period. The all-index obligation remains open.
 
 At **236,201** no smaller checkpoint ever reaches the start, yet one joins its orbit exactly 42 steps later. The [reverse-depth certificate](docs/REVERSE-DEPTH.md) classifies direct visits through fourteen odd updates and constructs entire families whose minimum meeting cost through a chosen time is any prescribed integer from ten upward.
 
@@ -72,7 +97,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-This matches the original Python receipt, builds with **Lean 4.33.1**, audits the transitive axioms of the named declarations in [the Lean audit](CollatzMarks/Audit.lean), and replays the project modules with `leanchecker`. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and four independent arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [1,326 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs the certificate and fixed-input clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
