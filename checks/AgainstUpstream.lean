@@ -326,8 +326,16 @@ theorem period_from_parent_tests
   rw [same_shortcut] at ret
   exact CollatzMarks.TernaryPrice.Count.period floor tests hn hp ret
 
+theorem wide_transfer (depth : ℕ → ℕ) :
+    (type_of% Erdos1135.erdos_1135) ↔
+    ∀ q, CollatzMarks.Wide.retained (depth q) q →
+      (∃ i : ℕ, (CollatzConjecture.collatzStep^[i]) (3*q+2)=1) →
+      ∃ j : ℕ, (CollatzConjecture.collatzStep^[j]) (18*q+13)=1 :=
+  CollatzMarks.Wide.transfer depth
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
+  fail_if_success have : type_of% Erdos1135.erdos_1135 := wide_transfer (fun _ => 6)
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := directed_end (fun _ => 10)
   fail_if_success have : type_of% Erdos1135.erdos_1135 := arbitrary_clocks
   fail_if_success have : type_of% CollatzConjecture.le_period_collatzShortcut := period_from_parent_tests
@@ -365,7 +373,7 @@ run_cmd do
       ``period_of_minimum_count, ``finite_tail, ``same_pair_question, ``same_transfer,
       ``period_from_unit_tests, ``by_three, ``decoded_transfer, ``fixed_exit,
       ``count_preserves_question, ``period_from_joint, ``directed_end, ``start_test,
-      ``arbitrary_clocks, ``ten_digit_test, ``period_from_parent_tests] do
+      ``arbitrary_clocks, ``ten_digit_test, ``period_from_parent_tests, ``wide_transfer] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

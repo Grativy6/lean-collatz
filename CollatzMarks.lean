@@ -27,3 +27,4 @@ import CollatzMarks.Lost
 import CollatzMarks.Sender
 import CollatzMarks.Offsets
 import CollatzMarks.NewTests
+import CollatzMarks.WideCount

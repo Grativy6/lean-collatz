@@ -6,6 +6,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [Same clock, two senders](../docs/SIX-FAMILIES.md) | Hearthline for Chris, 11 December 2026. Kernel and Lean4Lean replay, 767 named declarations audited. [Independent finite controls](../scripts/wide_reader.py). |
 | [Original Python preflight](python-preflight.json) | Finite ranges, ordered marks, lifted starting residues and alternate multiplier |
 | [Scaffold checksums](scaffold-v0.1.sha256) | Verify the original 12 working files in the [public import](https://github.com/Grativy6/lean-collatz/commit/e4b8d6e04e49833266c36fe786a4b646fe6df311) |
 | [Lean verification](README.md) | Reproduce the kernel results and the optional comparison to the pinned upstream target |
