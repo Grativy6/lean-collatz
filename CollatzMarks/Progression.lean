@@ -24,6 +24,14 @@ private theorem turn_succ (j y : ℕ) : turn (j+1) y = turn j (turn j (turn j y)
   simp only [turn, offset]
   ring
 
+private theorem turn_scale (j y : ℕ) :
+    3 * turn j y + 1 = 4^(3^j) * (3*y+1) := by
+  induction j generalizing y with
+  | zero => simp [turn, offset]; ring
+  | succ j ih =>
+    rw [turn_succ, ih, ih, ih, pow_succ 3 j, pow_mul]
+    ring
+
 private theorem offset_unit (j : ℕ) : ∃ u, offset j = 3^j * (3*u+1) := by
   induction j with
   | zero => exact ⟨0, rfl⟩
@@ -63,13 +71,14 @@ private theorem lift_digit {m z r u : ℕ} (h : z ≡ r [MOD m])
     _ = r := Nat.mod_add_div r m
 
 /-- The odd sibling moves can prescribe any finite number of ternary digits
-without leaving the given ordinary Collatz component. -/
-private theorem prescribe_digits {y : ℕ} (hy : y % 2 = 1) (r b : ℕ) :
-    ∃ z ≥ y, z % 2 = 1 ∧ Meet y z ∧ z ≡ r [MOD 3^b] := by
+without leaving the given ordinary Collatz component. Record the exact
+power of four relating the two odd numerators. -/
+theorem prescribe_digits {y : ℕ} (hy : y % 2 = 1) (r b : ℕ) :
+    ∃ z ≥ y, z % 2 = 1 ∧ Meet y z ∧ z ≡ r [MOD 3^b] ∧ ∃ e : ℕ, 3*z+1 = 4^e * (3*y+1) := by
   induction b with
-  | zero => exact ⟨y, le_rfl, hy, ⟨0,0,rfl⟩, by change y % 1 = r % 1; omega⟩
+  | zero => exact ⟨y, le_rfl, hy, ⟨0,0,rfl⟩, by change y % 1 = r % 1; omega, 0, by simp⟩
   | succ j ih =>
-    obtain ⟨z,hyz,ho,hm,hr⟩ := ih
+    obtain ⟨z,hyz,ho,hm,hr,e,hscale⟩ := ih
     let m := 3^j
     have hmod : z ≡ r [MOD m] := hr
     obtain ⟨u, h1⟩ := turn_digit j z
@@ -84,10 +93,13 @@ private theorem prescribe_digits {y : ℕ} (hy : y % 2 = 1) (r b : ℕ) :
         (z/m + ((3*u+1)+(3*v+1))) % 3 = r/m % 3 := by omega
     rw [pow_succ]
     rcases cases' with h | h | h
-    · refine ⟨z,hyz,ho,hm,?_⟩
+    · refine ⟨z,hyz,ho,hm,?_,e,hscale⟩
       simpa using (lift_digit (u := 0) hmod (by simpa only [Nat.add_zero] using (show z/m ≡ r/m [MOD 3] from h)))
-    · exact ⟨_, by rw [h1]; omega, ho1, hm.trans hm1, h1 ▸ lift_digit hmod h⟩
-    · exact ⟨_, by rw [h12]; omega, ho2, (hm.trans hm1).trans hm2, h12 ▸ lift_digit hmod h⟩
+    · refine ⟨_, by rw [h1]; omega, ho1, hm.trans hm1, h1 ▸ lift_digit hmod h, 3^j+e, ?_⟩
+      rw [turn_scale, hscale, pow_add, Nat.mul_assoc]
+    · refine ⟨_, by rw [h12]; omega, ho2, (hm.trans hm1).trans hm2,
+        h12 ▸ lift_digit hmod h, 3^j+(3^j+e), ?_⟩
+      rw [turn_scale, turn_scale, hscale, pow_add, pow_add, Nat.mul_assoc, Nat.mul_assoc]
 
 private theorem large_odd {x : ℕ} (hx : 0 < x) (B : ℕ) :
     ∃ y ≥ B, y % 2 = 1 ∧ Meet x y := by
@@ -107,7 +119,7 @@ theorem meets_every_address {x : ℕ} (hx : 0 < x) (a b r B : ℕ) :
   let m := 3^(p.1+b)
   have hm : 0 < m := Nat.pow_pos (by decide)
   obtain ⟨y,hy,ho,hxy⟩ := large_odd hx (p.2 + m*(B+1))
-  obtain ⟨z,hz,_,hyz,hr⟩ := prescribe_digits ho p.2 (p.1+b)
+  obtain ⟨z,hz,_,hyz,hr,_⟩ := prescribe_digits ho p.2 (p.1+b)
   have hle : p.2 ≤ z := by omega
   have hd : m ∣ z-p.2 := (Nat.modEq_iff_dvd' hle).mp hr.symm
   obtain ⟨q,hq⟩ := hd

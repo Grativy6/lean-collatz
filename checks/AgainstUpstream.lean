@@ -98,6 +98,50 @@ theorem from_eventual_marks (h : ∀ q > 0, ∃ a u w y e,
       CollatzMarks.Handoff.budget a w e) : type_of% CollatzConjecture.collatz_conjecture :=
   CollatzMarks.Handoff.collatz_iff_eventual_budget.mpr h
 
+/-- Neither direct nor delayed ancestry to any of the first 42 states
+can come from a smaller checkpoint. -/
+theorem earliest_meeting_lower_bound (i : ℕ) (hi : i < 42) (p : ℕ) (hl : p < 236201)
+    (hp : p%12=5) (j : ℕ) :
+    (CollatzConjecture.collatzStep^[i]) 236201 ≠ (CollatzConjecture.collatzStep^[j]) p :=
+  CollatzMarks.Reverse.first_possible_meeting.1 i hi p hl hp j
+
+theorem fourteen_odd_family (t : ℕ) :
+    (CollatzConjecture.collatzStep^[36]) (12411818153+25769803776*t) =
+      236201+4478976*(3160+6561*t) :=
+  (CollatzMarks.Reverse.direct_family t).2.2.1
+
+theorem direct_budget_iff (k : ℕ) :
+    (∃ p < 236201+4478976*k, p%12=5 ∧ ∃ j : ℕ,
+      (CollatzConjecture.collatzStep^[j]) p=236201+4478976*k ∧
+        CollatzMarks.Reverse.oddMoves p j ≤ 14) ↔ k%6561=3160 :=
+  CollatzMarks.Reverse.direct_iff k
+
+/-- The finite classification and the obstruction to a fixed budget address
+different questions. The second allows the reverse clock j to be unbounded. -/
+theorem arbitrary_reverse_cost (F R B : ℕ) :
+    ∃ n > B, n%4478976=236201 ∧ CollatzMarks.Meet n 1 ∧
+      (∃ p < n, p%12=5 ∧ ∃ j, (CollatzConjecture.collatzStep^[j]) p=n) ∧
+      ∀ i ≤ F, ∀ p < n, p%12=5 → ∀ j : ℕ,
+        (CollatzConjecture.collatzStep^[i]) n = (CollatzConjecture.collatzStep^[j]) p →
+          R < CollatzMarks.Reverse.oddMoves p j :=
+  CollatzMarks.Reverse.unbounded_reverse_depth (target:=1) (by decide) F R B
+
+/-- The exact-price result on the ordinary reference clock, expanded
+to show both quantifiers over time and the bound on the smaller source. -/
+theorem exact_window_price {C : ℕ} (hc : 10 ≤ C) (B : ℕ) :
+    ∃ k₀ stride i : ℕ, k₀ ≥ B ∧ 0 < stride ∧
+      (∃ t, (CollatzConjecture.collatzStep^[t]) (236201+4478976*k₀)=1) ∧
+      ∀ t : ℕ, let n := 236201+4478976*(k₀+stride*t)
+               ∃ y, n<y ∧ y%2=1 ∧ (CollatzConjecture.collatzStep^[i]) n=y ∧
+          (∀ a ≤ i, (CollatzConjecture.collatzStep^[a]) n ≠ 1 ∧
+            ∀ p < n, p%12=5 → ∀ j, (CollatzConjecture.collatzStep^[a]) n =
+              (CollatzConjecture.collatzStep^[j]) p → C ≤ CollatzMarks.Reverse.oddMoves p j) ∧
+          ∃ p<n, p%12=5 ∧ ∃ j, (CollatzConjecture.collatzStep^[j]) p=y ∧
+            CollatzMarks.Reverse.oddMoves p j = C := by
+  obtain ⟨k,d,i,hk,hd,comp,all⟩ :=
+    CollatzMarks.Reverse.exact_progression (target:=1) hc B (by decide)
+  exact ⟨k,d,i,hk,hd,comp.reachesOne_iff.mpr ⟨0,rfl⟩,all⟩
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := specimen
@@ -106,6 +150,7 @@ example : True := by
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := entire_period
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := single_address
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := from_eventual_marks
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := exact_window_price (Nat.le_refl 10) 0
   trivial
 
 open Lean Elab Command in
@@ -115,7 +160,9 @@ run_cmd do
   for claim in [``specimen, ``conditional, ``returns_seven, ``return_conditional,
       ``accepted_start, ``contradiction_start, ``from_no_counterexample,
       ``smaller_ancestor, ``later_return, ``from_addresses, ``entire_period, ``two_starts, ``single_address, ``finite_meeting_limit,
-      ``eight_six_handoff, ``higher_index_finish, ``from_eventual_marks] do
+      ``eight_six_handoff, ``higher_index_finish, ``from_eventual_marks,
+      ``earliest_meeting_lower_bound, ``fourteen_odd_family, ``direct_budget_iff,
+      ``arbitrary_reverse_cost, ``exact_window_price] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

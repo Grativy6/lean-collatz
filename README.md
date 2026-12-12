@@ -6,6 +6,8 @@ A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvi
 
 The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. New split proofs remove **623** homes for a least failing checkpoint, leaving **44,074** on the original period. The all-index obligation remains open.
 
+At **236,201** no smaller checkpoint ever reaches the start, yet one joins its orbit exactly 42 steps later. The [reverse-depth certificate](docs/REVERSE-DEPTH.md) classifies direct visits through fourteen odd updates and constructs entire families whose minimum meeting cost through a chosen time is any prescribed integer from ten upward.
+
 ## Follow one start
 
 At **21,859**, the first odd update gives 65,578. One halving leaves **32,789**. The next odd update gives **98,368**, and six halvings leave **1,537**. Those first two marks are `[1, 6]`.

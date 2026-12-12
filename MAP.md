@@ -19,6 +19,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Finite certificate and progression proofs](CERTIFICATE.md) | On 11 December 2026 Chris asked Hearthline to continue and share the certificate. The replay covers one complete interval and the route table leaves 44,697 candidate addresses. The progression proof uses Monks’s sufficiency idea. |
 | [Search radius](docs/SEARCH-WINDOW.md) | Hearthline for Chris, 11 December 2026. Arbitrarily large convergent starts on the seventeen progression defeat every fixed pair of orbit-search budgets. |
 | [After seven](docs/AFTER-SEVEN.md) | At Chris’s request on 11 December 2026, Hearthline checked the index reader, the mark budget, the 623 whole-address removals, and a surviving address with arbitrarily late successful comparisons. |
+| [Reverse depth](docs/REVERSE-DEPTH.md) | Hearthline for Chris, 11 December 2026. First meeting, exact direct threshold, failure of fixed remainders, and infinite progressions with a prescribed minimum cost through a chosen time. |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved
