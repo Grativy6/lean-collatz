@@ -11,7 +11,7 @@ theorem label_eq {a b : ℕ} (eq : a ≡ b [MOD 3^d]) :
     label a ≡ label b [MOD 3^d] := (eq.mul_left _).add_left _
 
 theorem quiet (div : 9∣u) : Clear (lane u) 179 42 := by
-  rw [clean,before_180 le_rfl le_rfl]
+  rw [clean,before_180 le_rfl (by decide)]
   have mult : label u%9=0 := by
     apply Nat.mod_eq_zero_of_dvd
     exact dvd_add (by decide : 9∣20708686956168) (dvd_mul_of_dvd_right div _)

@@ -29,14 +29,14 @@ theorem periodic (b d h n : ℕ) :
 def residues (b d h : ℕ) := (range (period b d)).filter (Allowed b d h)
 
 /-- Count with a pair of labels. Only injectivity is needed for the upper bound. -/
-theorem cap_by (b d h : ℕ) (labels : List ℕ) (pool : Finset ℕ)
-    (valid : ∀ n ∈ pool, n<period b d ∧ n%2=0 ∧ n/2%2^b∈labels ∧ n/2%3^d∈trits d h) :
-    pool.card ≤ labels.length*(trits d h).length := by
+theorem cap_two (b d : ℕ) (labels other : List ℕ) (pool : Finset ℕ)
+    (valid : ∀ n ∈ pool, n<period b d ∧ n%2=0 ∧ n/2%2^b∈labels ∧ n/2%3^d∈other) :
+    pool.card ≤ labels.length*other.length := by
   have cop : Nat.Coprime (2^b) (3^d) :=
     ((by decide : Nat.Coprime 2 3).pow_left _).pow_right _
   let f := fun n : ℕ => (n/2%2^b,n/2%3^d)
   have mem (n : ℕ) (hn : n∈pool) :
-      f n ∈ labels.toFinset ×ˢ (trits d h).toFinset := by
+      f n ∈ labels.toFinset ×ˢ other.toFinset := by
     obtain ⟨_,_,p,q⟩ := valid n hn
     exact mem_product.mpr ⟨List.mem_toFinset.mpr p,List.mem_toFinset.mpr q⟩
   have inj : Set.InjOn f (↑pool) := by
@@ -51,6 +51,11 @@ theorem cap_by (b d h : ℕ) (labels : List ℕ) (pool : Finset ℕ)
   have le := Finset.card_le_card_of_injOn f mem inj
   rw [card_product] at le
   exact le.trans (Nat.mul_le_mul (List.toFinset_card_le _) (List.toFinset_card_le _))
+
+theorem cap_by (b d h : ℕ) (labels : List ℕ) (pool : Finset ℕ)
+    (valid : ∀ n ∈ pool, n<period b d ∧ n%2=0 ∧ n/2%2^b∈labels ∧ n/2%3^d∈trits d h) :
+    pool.card ≤ labels.length*(trits d h).length := by
+  exact cap_two b d labels (trits d h) pool valid
 
 theorem cap (b d h : ℕ) :
     (residues b d h).card ≤ (bits b).length*(trits d h).length := by

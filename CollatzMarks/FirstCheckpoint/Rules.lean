@@ -57,7 +57,7 @@ theorem actual_five (even : u%2=0) : FiveHit (lane u) 180 1 :=
   ⟨_,(sender_size _).1,(sender_label u).mpr even,_,le_rfl,_,le_rfl,
     (through_180 _).1.trans (through_180 _).2.symm⟩
 
-theorem before_180 (time : T≤179) (cap : J≤42) :
+theorem before_180 (time : T≤179) (cap : J≤45) :
     AnyHit (lane u) T J ↔ earlyAny (label u) T J := by
   refine ⟨fun hit => ?_,fun rule => by rw [as_origin];exact sufficient rule⟩
   by_cases early : T≤1
@@ -75,15 +75,15 @@ theorem before_five (time : T≤179 ∨ u%2=1 ∧ T≤180) (cap : J≤42) :
     FiveHit (lane u) T J ↔ earlyFive (label u) T J := by
   refine ⟨fun hit => ?_,fun rule => by rw [as_origin];exact sufficient_five rule⟩
   by_cases early : T≤1
-  · rw [as_origin] at hit;exact necessary_five early cap hit
+  · rw [as_origin] at hit;exact necessary_five early (by omega) hit
   have yes : FiveHit (lane u) 1 J := by
     by_contra no
     rcases time with le|⟨odd,le⟩
-    · exact (marked_clean.mp (five_later cap (marked_clean.mpr no))) (hit.extend le le_rfl)
+    · exact (marked_clean.mp (five_later (by omega : J≤47) (marked_clean.mpr no))) (hit.extend le le_rfl)
     obtain ⟨q,rfl⟩ : ∃ q, u=2*q+1 := ⟨u/2,by omega⟩
-    exact (marked_clean.mp (odd_later cap (marked_clean.mpr no))) (hit.extend le le_rfl)
+    exact (marked_clean.mp (odd_later (by omega : J≤47) (marked_clean.mpr no))) (hit.extend le le_rfl)
   rw [as_origin] at yes
-  have h := necessary_five le_rfl cap yes
+  have h := necessary_five le_rfl (by omega) yes
   exact ⟨h.1,by omega,h.2.2⟩
 
 private theorem zero_price (time : T≤180) : ¬AnyHit (lane u) T 0 := by
@@ -96,7 +96,7 @@ private theorem zero_price (time : T≤180) : ¬AnyHit (lane u) T 0 := by
 theorem any_iff (time : T≤180) (cap : J≤42) :
     AnyHit (lane u) T J ↔ earlyAny (label u) T J ∨ (T=180 ∧ 1≤J) := by
   by_cases first : T≤179
-  · rw [before_180 first cap]
+  · rw [before_180 first (by omega : J≤45)]
     exact (or_iff_left (by omega)).symm
   have last : T=180 := by omega
   subst T

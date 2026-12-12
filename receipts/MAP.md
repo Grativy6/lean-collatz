@@ -6,6 +6,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [Extra time](../docs/EXTRA-TIME.md) | 12 December 2026, Hearthline for Chris. The 2,002-name audit, [receiving examples](../checks/ExtraTime.lean) and separate [large count](../checks/IncomingCensus.lean) passed locally. |
 | [Single-even branch](../docs/FIRST-CHECKPOINT.md) | 12 December 2026, Hearthline for Chris. [First checkpoint client](../checks/FirstCheckpoint.lean), the new modules and the 1,952-name axiom audit were checked locally. |
 | [Beyond the first meeting](../docs/AFTER-TURN.md) | 12 December 2026, Hearthline for Chris. [Ordinary examples](../checks/AfterTurnClient.lean) and 1,851 names in the audit. [Larger count](../checks/LaterCensus.lean) and [every nonnegative lead](../checks/ExactLead.lean) run separately. |
 | [Adjacent failures and window transfer](../docs/INTERVAL-MAP.md) | 12 December 2026, Hearthline for Chris. The 1,763-name audit and [ordinary client](../checks/IntervalClient.lean) cover the timing and prices. [Large kernel count](../checks/WindowCensus.lean) and [delay theorem](../checks/DelayedMinimum.lean) run separately. [Independent reader](../scripts/interval_map.py). |

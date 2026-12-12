@@ -22,15 +22,15 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
 
 private theorem later_all :
-    FirstCheckpoint.walk false (family 7) (family 7) 41 178 (step (family 7))=true := by decide +kernel
+    FirstCheckpoint.walk false (family 7) (family 7) 44 178 (step (family 7))=true := by decide +kernel
 private theorem later_five :
-    FirstCheckpoint.walk true (family 7) (bound (family 7)) 38 178 (step (family 7))=true := by decide +kernel
+    FirstCheckpoint.walk true (family 7) (bound (family 7)) 43 178 (step (family 7))=true := by decide +kernel
 private theorem later_odd :
-    FirstCheckpoint.walk true (oddSide 7) (bound (oddSide 7)) 38 179 (step (oddSide 7))=true := by decide +kernel
+    FirstCheckpoint.walk true (oddSide 7) (bound (oddSide 7)) 43 179 (step (oddSide 7))=true := by decide +kernel
 
 variable {J T u : ℕ}
 
-theorem all_later (cap : J≤42) (no : Clear (lane u) 1 J) : Clear (lane u) 179 J := by
+theorem all_later (cap : J≤45) (no : Clear (lane u) 1 J) : Clear (lane u) 179 J := by
   rw [as_line] at no ⊢
   let n := family 7
   have even : n.stride%2=0 := by decide
@@ -49,8 +49,8 @@ theorem all_later (cap : J≤42) (no : Clear (lane u) 1 J) : Clear (lane u) 179 
 
 private theorem through {n : Line} (res : n.start%4=3) (div : n.stride%4=0)
     (tested : first n (step n)=true)
-    (later : FirstCheckpoint.walk true n (bound n) 38 T (step n)=true)
-    (cap : J≤42) (no : MarkedClear (n.value u) 1 J) :
+    (later : FirstCheckpoint.walk true n (bound n) 43 T (step n)=true)
+    (cap : J≤47) (no : MarkedClear (n.value u) 1 J) :
     MarkedClear (n.value u) (T+1) J := by
   have even : n.stride%2=0 := by omega
   have cur : SafeAt true (bound n) (step n) u J := by
@@ -72,12 +72,12 @@ private theorem through {n : Line} (res : n.start%4=3) (div : n.stride%4=0)
     rw [Function.iterate_succ_apply,←read_step even] at h
     exact read_checkpoint res div safe (test rfl) lt resP lj (h.symm.trans (eq u))
 
-theorem five_later (cap : J≤42) (no : MarkedClear (lane u) 1 J) :
+theorem five_later (cap : J≤47) (no : MarkedClear (lane u) 1 J) :
     MarkedClear (lane u) 179 J := by
   rw [as_line] at no ⊢
   exact through (by decide) (by decide) (by decide +kernel) later_five cap no
 
-theorem odd_later (cap : J≤42) (no : MarkedClear (lane (2*u+1)) 1 J) :
+theorem odd_later (cap : J≤47) (no : MarkedClear (lane (2*u+1)) 1 J) :
     MarkedClear (lane (2*u+1)) 180 J := by
   rw [on_odd] at no ⊢
   exact through (by decide) (by decide) (by decide +kernel) later_odd cap no

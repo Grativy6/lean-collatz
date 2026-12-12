@@ -18,15 +18,18 @@ private theorem at_zero (u : ℕ) : AnyHit (origin (19683*u+13566)) 0 41 := by
       Function.iterate_zero_apply]
   unfold origin;ring
 
-private theorem at_one (u : ℕ) : AnyHit (origin (2187*u+976)) 1 37 := by
-  let p := 2^24*u+7487231
+def parent37 (u : ℕ) := 2^24*u+7487231
+
+theorem at_one (u : ℕ) :
+    parent37 u<origin (2187*u+976) ∧
+    (collatzStep^[1]) (origin (2187*u+976))=(collatzStep^[37]) (parent37 u) := by
   have seen := (shift (x:=7487231) (t:=37) (k:=15) (z:=3*origin 976+1)
     (by decide +kernel) (by decide +kernel) (2*u)).1
   have odd : ∀ q, collatzStep (origin q)=3*origin q+1 := by
     intro q;rw [collatzStep,if_neg (by rw [Nat.even_iff];norm_num [origin];omega)]
-  refine ⟨p,?_,1,le_rfl,37,le_rfl,?_⟩
-  · norm_num [p,origin];omega
-  rw [Function.iterate_one,odd,show p=7487231+2^(37-15)*(2*(2*u)) by unfold p;ring,seen]
+  constructor
+  · norm_num [parent37,origin];omega
+  rw [Function.iterate_one,odd,show parent37 u=7487231+2^(37-15)*(2*(2*u)) by unfold parent37;ring,seen]
   unfold origin;ring
 
 private theorem via42 {r p : ℕ} (low : p<origin r)
@@ -57,7 +60,8 @@ theorem sufficient (yes : earlyAny q T J) : AnyHit (origin q) T J := by
   · rw [show q=19683*(q/19683)+13566 by omega]
     exact (at_zero _).extend (Nat.zero_le _) le
   · rw [show q=2187*(q/2187)+976 by omega]
-    exact (at_one _).extend pos le
+    obtain ⟨small,hit⟩ := at_one (q/2187)
+    exact ⟨_,small,1,pos,37,le,hit⟩
   have ok := extra_hit mem (q/19683)
   rw [Nat.div_add_mod] at ok
   exact ok.extend pos le
@@ -70,10 +74,10 @@ theorem sufficient_five (yes : earlyFive q T J) : FiveHit (origin q) T J := by
   rw [show 19683*(3*u+2)+14098=59049*u+53464 by ring] at pair
   exact ⟨_,pair.1,by norm_num;omega,1,pos,42,cap,pair.2⟩
 
-theorem early_iff (time : T≤1) (cap : J≤42) :
+theorem early_iff (time : T≤1) (cap : J≤45) :
     AnyHit (origin q) T J ↔ earlyAny q T J := ⟨necessary time cap,sufficient⟩
 
-theorem early_five_iff (time : T≤1) (cap : J≤42) :
+theorem early_five_iff (time : T≤1) (cap : J≤43) :
     FiveHit (origin q) T J ↔ earlyFive q T J := ⟨necessary_five time cap,sufficient_five⟩
 
 end CollatzMarks.FirstCheckpoint

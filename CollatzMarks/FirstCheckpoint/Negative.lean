@@ -37,11 +37,11 @@ def earlyAny (q T J : ℕ) :=
 
 def earlyFive (q T J : ℕ) := q%59049=53464 ∧ 1≤T ∧ 42≤J
 
-theorem necessary (time : T≤1) (cap : J≤42) (yes : AnyHit (origin q) T J) :
+theorem necessary (time : T≤1) (cap : J≤45) (yes : AnyHit (origin q) T J) :
     earlyAny q T J := by
   by_cases zero : T=0
   · subst T
-    have a := places_plain (h:=41) (mt clean.mp (not_not.mpr (yes.extend le_rfl cap))) 9
+    have a := places_plain (h:=44) (mt clean.mp (not_not.mpr (yes.extend le_rfl cap))) 9
     rw [plain0] at a
     have tag : q%19683=13566 := List.mem_singleton.mp a
     refine .inl ⟨tag,?_⟩
@@ -66,21 +66,21 @@ theorem necessary (time : T≤1) (cap : J≤42) (yes : AnyHit (origin q) T J) :
     simp only [List.mem_cons,List.not_mem_nil,or_false] at a
     unfold earlyAny
     omega
-  have a := places_plain (h:=41) (mt clean.mp (not_not.mpr (yes.extend time cap))) 9
-  rw [plain42] at a
+  have a := places_plain (h:=44) (mt clean.mp (not_not.mpr (yes.extend time cap))) 9
+  rw [plain45] at a
   rw [show (3:ℕ)^9=19683 by decide] at a
   simp only [List.mem_cons,List.not_mem_nil,or_false] at a
   simp only [earlyAny,extra,List.mem_cons,List.not_mem_nil,or_false]
   omega
 
-theorem necessary_five (time : T≤1) (cap : J≤42) (yes : FiveHit (origin q) T J) :
+theorem necessary_five (time : T≤1) (cap : J≤43) (yes : FiveHit (origin q) T J) :
     earlyFive q T J := by
-  have a := places_marked (h:=38) (mt marked_clean.mp (not_not.mpr (yes.extend time cap))) 10
-  rw [marked42] at a
+  have a := places_marked (h:=39) (mt marked_clean.mp (not_not.mpr (yes.extend time cap))) 10
+  rw [marked43] at a
   refine ⟨List.mem_singleton.mp a,?_,?_⟩
   · by_contra! low
-    have no := places_marked (h:=38) (T:=0)
-      (mt marked_clean.mp (not_not.mpr (yes.extend (by omega) cap))) 0
+    have no := places_marked (h:=41) (T:=0)
+      (mt marked_clean.mp (not_not.mpr (yes.extend (by omega) (by omega)))) 0
     rw [marked0] at no;contradiction
   by_contra! low
   have no := places_marked (h:=37) (mt marked_clean.mp (not_not.mpr (yes.extend time (by omega)))) 0
