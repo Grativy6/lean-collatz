@@ -51,7 +51,7 @@ def main():
 
     if args.fetch_cache:
         imports = set()
-        for source in (ROOT / "CollatzMarks").glob("*.lean"):
+        for source in (ROOT / "CollatzMarks").rglob("*.lean"):
             for line in source.read_text(encoding="utf-8").splitlines():
                 if line.startswith("import Mathlib."):
                     imports.add(line.split()[1])

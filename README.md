@@ -2,6 +2,8 @@
 
 A Lean workbench for Christopher D. Pang’s idea of keeping the number of halvings after each odd Collatz step. **The unrestricted Collatz conjecture remains open.** This repository contains proofs about positive integer trajectories, a certificate for 21,859, and equivalent formulations of the remaining conjecture.
 
+[The meeting a clock can miss](docs/GROUPED-CLOCKS.md). Both paths from 7 and 44 meet in one step. The grouped record first shows a shared value at step nine. The exact inverse recovers all possible senders and the smallest eligible one. Try `python3 -B scripts/grouped_clock.py`.
+
 [Six ways to swap](docs/SIX-FAMILIES.md). Two senders share the same arrival, clock and swap count. A stronger static test removes 12,055 of the old candidates on a common grid of 839,808 q residues. Try `python3 -B scripts/wide_reader.py`.
 
 [Read a chain of swaps backwards](docs/READ-BACK.md). One destination can have two senders. Even after arbitrarily many swaps, one extra bit is enough if the count is known. Try `python3 -B scripts/swap_reader.py`.

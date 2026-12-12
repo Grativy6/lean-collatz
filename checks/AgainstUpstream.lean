@@ -333,8 +333,29 @@ theorem wide_transfer (depth : ℕ → ℕ) :
       ∃ j : ℕ, (CollatzConjecture.collatzStep^[j]) (18*q+13)=1 :=
   CollatzMarks.Wide.transfer depth
 
+theorem grouped_ordinary : (type_of% CollatzConjecture.collatz_conjecture) ↔
+    ∀ n : ℕ, 0<n → CollatzMarks.Cluster.reduce n=n →
+    ∃ k, (CollatzMarks.Cluster.nextRep^[k]) n=1 :=
+  CollatzMarks.Cluster.reduced_target
+
+theorem grouped_descent (depth : ℕ → ℕ) :
+    (type_of% Erdos1135.erdos_1135) ↔
+    ∀ q, CollatzMarks.Cluster.retained (depth q) q →
+      ∃ k, CollatzMarks.Cluster.best ((CollatzMarks.Cluster.jump^[k]) (27*q+20)) <
+        CollatzMarks.Exit.start q :=
+  CollatzMarks.Cluster.descent depth
+
+theorem grouped_terminal (depth extra : ℕ → ℕ) :
+    (type_of% CollatzConjecture.collatz_conjecture) ↔
+    ∀ k w, CollatzMarks.Receiver.Ticket depth extra k w → CollatzMarks.Front.direction k w :=
+  CollatzMarks.Receiver.terminal depth extra
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := grouped_ordinary
+  fail_if_success have : type_of% Erdos1135.erdos_1135 := grouped_descent (fun _ => 23)
+  fail_if_success have : type_of% CollatzConjecture.collatz_conjecture :=
+    grouped_terminal (fun _ => 23) (fun _ => 0)
   fail_if_success have : type_of% Erdos1135.erdos_1135 := wide_transfer (fun _ => 6)
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := directed_end (fun _ => 10)
   fail_if_success have : type_of% Erdos1135.erdos_1135 := arbitrary_clocks
@@ -373,7 +394,8 @@ run_cmd do
       ``period_of_minimum_count, ``finite_tail, ``same_pair_question, ``same_transfer,
       ``period_from_unit_tests, ``by_three, ``decoded_transfer, ``fixed_exit,
       ``count_preserves_question, ``period_from_joint, ``directed_end, ``start_test,
-      ``arbitrary_clocks, ``ten_digit_test, ``period_from_parent_tests, ``wide_transfer] do
+      ``arbitrary_clocks, ``ten_digit_test, ``period_from_parent_tests, ``wide_transfer,
+      ``grouped_ordinary, ``grouped_descent, ``grouped_terminal] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
