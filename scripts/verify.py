@@ -49,7 +49,8 @@ def main():
         raise SystemExit("Python replay differed from the supplied preflight receipt.")
     print("Finite Python preflight matches the supplied receipt.", flush=True)
 
-    for reader in ("short_return", "meeting_cost", "long_return", "fixed_meeting", "rise_price", "fixed_rise"):
+    for reader in ("short_return", "meeting_cost", "long_return", "fixed_meeting",
+                   "rise_price", "fixed_rise", "exit_budget"):
         subprocess.run([sys.executable, "-B", f"scripts/{reader}.py", "--check"],
                        cwd=ROOT, check=True)
 
@@ -68,7 +69,7 @@ def main():
     checker_env = {**os.environ, "LEAN_NUM_THREADS": "1"}
     subprocess.run(["lake", "env", "leanchecker", "--verbose", "CollatzMarks"],
                    cwd=ROOT, env=checker_env, check=True)
-    for client in ("Certificate", "AlternateClient", "RiseClient", "FixedRiseClient"):
+    for client in ("Certificate", "AlternateClient", "RiseClient", "FixedRiseClient", "ExitClient"):
         subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", f"checks/{client}.lean"],
                        cwd=ROOT, check=True)
     if args.upstream:
