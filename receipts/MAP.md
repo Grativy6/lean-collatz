@@ -6,6 +6,7 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [Mirror prices](../docs/RISE-PRICE.md) | 12 December 2026. Hearthline for Chris’s ongoing mathematics goal. [The two actual minima](../checks/RiseClient.lean) and [offline pair checks](../scripts/rise_price.py). [The audit](../CollatzMarks/Audit.lean) covers 1,380 named declarations. |
 | [Waiting for a strict gain](../docs/NOTHING-YET.md) | Hearthline for Chris, 12 December 2026. [Ordinary and grouped controls](../checks/ThirdClock.lean) and [all-depth target test](../checks/AgainstUpstream.lean). |
 | [Two-swap price](../docs/TWO-SWAP-PRICE.md) | Hearthline for Chris, 11–12 December 2026. [Clock controls](../checks/LowDigits.lean), [decision check](../scripts/swap_price.py) and [comparison with the target](../checks/AgainstUpstream.lean). |
 | [Grouped clocks and prices](../docs/GROUPED-CLOCKS.md) | Hearthline for Chris, 11 December 2026. [Client](../checks/Grouped.lean), [finite replay](../scripts/grouped_clock.py) and [three upstream type checks](../checks/AgainstUpstream.lean). Both checkers replayed all 32 new modules. |

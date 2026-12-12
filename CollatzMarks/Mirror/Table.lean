@@ -17,38 +17,60 @@ theorem double (a d : ℕ) :
     rw [Nat.succ_add,count,h,ih.2]
     simp [oddUpdate]
 
-theorem pad {a t h : ℕ} (hit : (minusStep^[t]) a=4) (ct : count a t=18)
-    (le : t≤18+h) :
-    ∃ b, (minusStep^[18+h]) b=4 ∧ count b (18+h)=18 := by
-  let d := 18+h-t
+theorem pad {a t h r : ℕ} (hit : (minusStep^[t]) a=4) (ct : count a t=r)
+    (le : t≤r+h) :
+    ∃ b, (minusStep^[r+h]) b=4 ∧ count b (r+h)=r := by
+  let d := r+h-t
   refine ⟨2^d*a,?_⟩
-  have eq : 18+h=d+t := (Nat.sub_add_cancel le).symm
+  have eq : r+h=d+t := (Nat.sub_add_cancel le).symm
   rw [eq,Nat.add_comm d,Function.iterate_add_apply,(double a d).1,Nat.add_comm t,
     (double a d).2]
   exact ⟨hit,ct⟩
 
-private def ruleOut : ℕ → Bool
+/-- Absence of a seed through n at a single padded clock. -/
+def noMirror (r h : ℕ) : ℕ → Bool
   | 0 => true
-  | b+1 => decide ((minusStep^[53]) (b+1)≠4 ∨ count (b+1) 53≠18) && ruleOut b
+  | b+1 => decide ((minusStep^[r+h]) (b+1)≠4 ∨ count (b+1) (r+h)≠r) && noMirror r h b
 
-private theorem correct {n : ℕ} (ok : ruleOut n=true) :
-    ∀ b≤n, (minusStep^[53]) b=4 → count b 53≠18 := by
+theorem noMirror_iff (r h n : ℕ) :
+    noMirror r h n=true ↔ ∀ b≤n, (minusStep^[r+h]) b=4 → count b (r+h)≠r := by
   induction n with
   | zero =>
-    intro b le
-    rw [show b=0 by omega]
-    decide +kernel
+    simp [noMirror,Function.iterate_fixed (by decide : minusStep 0=0)]
   | succ n ih =>
-    rw [ruleOut,Bool.and_eq_true,decide_eq_true_eq] at ok
-    intro b lo hit
-    by_cases e : b=n+1
-    · rw [e] at hit ⊢
-      exact ok.1.resolve_left (not_not.mpr hit)
-    exact ih ok.2 b (by omega) hit
+    rw [noMirror,Bool.and_eq_true,decide_eq_true_eq,ih]
+    constructor
+    · rintro ⟨new,rest⟩ b lo hit
+      by_cases e : b=n+1
+      · rw [e] at hit ⊢
+        exact new.resolve_left (not_not.mpr hit)
+      exact rest b (by omega) hit
+    · intro all
+      exact ⟨or_iff_not_imp_left.mpr (fun eq => all _ le_rfl (not_not.mp eq)),
+        fun b le => all b (by omega)⟩
+
+/-- At a fixed halving budget, padding lets the distortion bound
+give a single interval of seeds for all the shorter paths too. -/
+theorem noMirror_complete {r h n : ℕ}
+    (wide : (2*r+1)*(2^h*4)^6 < (3^r*(n+1))^6) :
+    noMirror r h n=true ↔ ∀ a t, (minusStep^[t]) a=4 → count a t=r → r+h<t := by
+  rw [noMirror_iff]
+  constructor
+  · intro clear a t hit ct
+    by_contra! short
+    obtain ⟨b,goal,cnt⟩ := pad hit ct short
+    have cap : b≤n := by
+      by_contra! large
+      have lim := distortion goal
+      rw [cnt,Nat.add_sub_cancel_left] at lim
+      exact wide.not_ge ((Nat.pow_le_pow_left (Nat.mul_le_mul_left _ large) 6).trans lim)
+    exact clear b cap goal cnt
+  · intro after b _ hit ct
+    exact (lt_irrefl _ (after b (r+h) hit ct))
 
 set_option maxRecDepth 6000 in
 set_option maxHeartbeats 2500000 in
-private theorem table : ruleOut 647=true := by decide +kernel
+private theorem table : noMirror 18 35 647=true := by decide +kernel
 
 theorem tiny {a t : ℕ} (hit : (minusStep^[t]) a=4) (ct : count a t=18) :
     4*a≤2^(t-18) := by
@@ -70,16 +92,8 @@ theorem tiny {a t : ℕ} (hit : (minusStep^[t]) a=4) (ct : count a t=18) :
 
 theorem min_time {a t : ℕ} (hit : (minusStep^[t]) a=4) (ct : count a t=18) :
     54≤t := by
-  by_contra! low
-  obtain ⟨b,goal,cnt⟩ := pad (h:=35) hit ct (by omega)
-  have le := distortion goal
-  rw [cnt] at le
-  have cap : b≤647 := by
-    by_contra! over
-    have h : (3^18*648)^6 ≤ (2*18+1)*(2^(18+35-18)*4)^6 :=
-      (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ over) 6).trans le
-    exact (by decide +kernel : ¬(3^18*648)^6 ≤ (2*18+1)*(2^(18+35-18)*4)^6) h
-  exact correct table b cap goal cnt
+  exact (noMirror_complete (r:=18) (h:=35) (n:=647) (by decide +kernel)).mp
+    table a t hit ct
 
 theorem attains : (minusStep^[54]) 727=4 ∧ count 727 54=18 := by decide +kernel
 

@@ -33,6 +33,7 @@ import CollatzMarks.HistoryPrice.Disclosure
 import CollatzMarks.APath.Frontier
 import CollatzMarks.ShortReturn.Control
 import CollatzMarks.Mirror.Screen
+import CollatzMarks.Mirror.Density
 import CollatzMarks.LongReturn.Screen
 import CollatzMarks.LongReturn.Demo
 import CollatzMarks.Alternates.OneMore

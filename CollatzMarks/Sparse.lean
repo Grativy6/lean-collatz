@@ -102,28 +102,29 @@ private theorem charge_nonneg (x : ℕ) : 0 ≤ charge x := by
   unfold charge
   apply div_nonneg <;> positivity
 
-private theorem band {n : ℕ} (fr : Function.Injective (walk n)) (r : ℕ)
-    {s : Finset ℕ} (onPath : Along n s)
-    (lo : ∀ x ∈ s, 8192^r ≤ x) (hi : ∀ x ∈ s, x < 8192^(r+1)) :
+private theorem band (r : ℕ) {s : Finset ℕ} (size : s.card ≤ 2*6561^(r+1))
+    (lo : ∀ x ∈ s, 8192^r ≤ x) :
     ∑ x ∈ s, charge x ≤ 4374*(6561/8192:ℚ)^r := by
   have per (x : ℕ) (hx : x∈s) : charge x ≤ 1/(3*(8192:ℚ)^r) := by
     rw [charge,one_div,one_div]
     apply inv_anti₀ (by positivity)
     exact mul_le_mul_of_nonneg_left (by exact_mod_cast lo x hx) (by norm_num)
-  have card : (s.card:ℚ) ≤ 2*(6561:ℚ)^(r+1) := by exact_mod_cast visits fr _ onPath hi
+  have card : (s.card:ℚ) ≤ 2*(6561:ℚ)^(r+1) := by exact_mod_cast size
   calc
     _ ≤ _ := sum_le_card_nsmul _ _ _ per
     _ = s.card*(1/(3*(8192:ℚ)^r)) := by rw [nsmul_eq_mul]
     _ ≤ 2*6561^(r+1)*(1/(3*(8192:ℚ)^r)) := mul_le_mul_of_nonneg_right card (by apply div_nonneg <;> positivity)
     _ = _ := by rw [pow_succ,div_pow];ring
 
-/-- This works with any finite selection of visited states in the tail,
-regardless of how often the path crosses a height boundary. -/
-theorem tail {n : ℕ} (fr : Function.Injective (walk n)) {s : Finset ℕ} (onPath : Along n s)
-    (r : ℕ) (lo : ∀ x ∈ s, 8192^r ≤ x) :
-    ∑ x ∈ s, charge x ≤ 22000*(6561/8192:ℚ)^r := by
-  obtain ⟨b,hb⟩ := s.finite_toSet.bddAbove
-  have aux (d : ℕ) (s : Finset ℕ) (r : ℕ) (onPath : Along n s)
+/-- A count on each height band suffices. This form also applies to a finite
+mirror path, where the orbit can repeat only after the last charged state. -/
+theorem tail_of_bands {S : Finset ℕ}
+    (packed : ∀ (s : Finset ℕ), s ⊆ S → ∀ i : ℕ, (∀ x ∈ s, 8192^i ≤ x) →
+      (∀ x ∈ s, x < 8192^(i+1)) → s.card ≤ 2*6561^(i+1))
+    (r : ℕ) (lo : ∀ x ∈ S, 8192^r ≤ x) :
+    ∑ x ∈ S, charge x ≤ 22000*(6561/8192:ℚ)^r := by
+  obtain ⟨b,hb⟩ := S.finite_toSet.bddAbove
+  have aux (d : ℕ) (s : Finset ℕ) (r : ℕ) (sub : s ⊆ S)
       (lo : ∀ x ∈ s, 8192^r ≤ x) (hi : ∀ x ∈ s, x < 8192^(r+d)) :
       ∑ x ∈ s, charge x ≤ 22000*(6561/8192:ℚ)^r := by
     induction d generalizing r s with
@@ -134,9 +135,10 @@ theorem tail {n : ℕ} (fr : Function.Injective (walk n)) {s : Finset ℕ} (onPa
       positivity
     | succ d ih =>
       let p (x : ℕ) := x < 8192^(r+1)
-      have bottom := band fr r (onPath.subset (filter_subset p s))
-        (fun x hx => lo x (mem_filter.mp hx).1) (fun _ hx => (mem_filter.mp hx).2)
-      have rest := ih _ (r+1) (onPath.subset (filter_subset (fun x => ¬p x) s))
+      have low (x : ℕ) (hx : x ∈ s.filter p) := lo x (mem_filter.mp hx).1
+      have bottom := band r (packed _ ((filter_subset p s).trans sub) r low
+        (fun _ hx => (mem_filter.mp hx).2)) low
+      have rest := ih _ (r+1) ((filter_subset (fun x => ¬p x) s).trans sub)
         (fun _ hx => le_of_not_gt (mem_filter.mp hx).2)
         (fun x hx => by rw [show r+1+d = r+d.succ by omega];exact hi x (mem_filter.mp hx).1)
       rw [←sum_filter_add_sum_filter_not s p charge]
@@ -144,10 +146,17 @@ theorem tail {n : ℕ} (fr : Function.Injective (walk n)) {s : Finset ℕ} (onPa
         _ ≤ _ := add_le_add bottom rest
         _ = (4374+22000*(6561/8192:ℚ))*(6561/8192:ℚ)^r := by rw [pow_succ];ring
         _ ≤ _ := mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
-  apply aux b s r onPath lo
+  apply aux b S r (by exact fun _ h => h) lo
   intro x hx
   exact (show x≤b from hb hx).trans_lt ((Nat.lt_pow_self (by decide : 1<8192)).trans_le
     (Nat.pow_le_pow_right (by decide) (Nat.le_add_left b r)))
+
+/-- This works with any finite selection of visited states in the tail,
+regardless of how often the path crosses a height boundary. -/
+theorem tail {n : ℕ} (fr : Function.Injective (walk n)) {s : Finset ℕ} (onPath : Along n s)
+    (r : ℕ) (lo : ∀ x ∈ s, 8192^r ≤ x) :
+    ∑ x ∈ s, charge x ≤ 22000*(6561/8192:ℚ)^r := by
+  exact tail_of_bands (fun _ sub _ _ hi => visits fr _ (onPath.subset sub) hi) r lo
 
 /-- Total upper multiplier from rounding on a collection of states. -/
 def correction (s : Finset ℕ) : ℚ := ∏ x ∈ s, (1+charge x)
