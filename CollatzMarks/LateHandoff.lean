@@ -76,7 +76,8 @@ theorem no_early_five_companion {q T i j p : ℕ} (h2 : 2^(T+1) ∣ 5+81*q)
     (show ∃ t, 4+81*q=4+81*3^(T+1)*t from ⟨v,by rw [hv]; ring⟩) hmod hi hj hme
   omega
 
-private theorem old_address {q : ℕ} (h2 : 512 ∣ 5+81*q) (h3 : 81 ∣ q) :
+/-- These binary and ternary conditions identify the original candidate address. -/
+theorem address_of_powers {q : ℕ} (h2 : 512 ∣ 5+81*q) (h3 : 81 ∣ q) :
     (5+108*q)%4478976=236201 := by
   obtain ⟨v,rfl⟩ := h3
   rw [Nat.dvd_iff_mod_eq_zero] at h2
@@ -131,7 +132,7 @@ theorem late_handoff {target : ℕ} (htarget : 0 < target) (T B : ℕ) :
   obtain ⟨hlt,hvisit,hend⟩ := run_handoff (three_after_seven q) hrun hR hcut hphase drop
   have hy := hword.end_odd
   have hmod := (run_return_phase hrun hR hcut).mpr hphase
-  refine ⟨q,by omega,old_address h2' h3',hmeet,?_,?_, R,y/81,by dsimp [R]; omega,by omega,hlt,hvisit.trans hend.symm⟩
+  refine ⟨q,by omega,address_of_powers h2' h3',hmeet,?_,?_, R,y/81,by dsimp [R]; omega,by omega,hlt,hvisit.trans hend.symm⟩
   · intro i hi hone
     have h5 : (collatzStep^[5]) 5 = 1 := by decide
     exact early (by decide : 5%12=5) (by omega) (by dsimp [U]; omega) (by dsimp [U]; omega) (hone.trans h5.symm)
@@ -248,7 +249,7 @@ theorem fixed_exit_still_waits (T B : ℕ) :
   have reach : (collatzStep^[24]) (5+108*q)=y := by
     rw [show 24=21+3 by decide,Function.iterate_add_apply,three_after_seven,
       show 21=3+18 by decide,Function.iterate_add_apply,hz,hy]
-  refine ⟨q,hq,old_address ha hb,hres,hmod,good,z,y,hones,htwo,reach,?_⟩
+  refine ⟨q,hq,address_of_powers ha hb,hres,hmod,good,z,y,hones,htwo,reach,?_⟩
   intro i hi e
   have high := pairs_above tail i (by dsimp [L]; omega)
   exact hl.trans_le (high.trans (Nat.le_mul_of_pos_left _ (Nat.two_pow_pos e)))

@@ -49,9 +49,13 @@ def main():
         raise SystemExit("Python replay differed from the supplied preflight receipt.")
     print("Finite Python preflight matches the supplied receipt.", flush=True)
 
+    for reader in ("short_return", "meeting_cost", "long_return", "fixed_meeting"):
+        subprocess.run([sys.executable, "-B", f"scripts/{reader}.py", "--check"],
+                       cwd=ROOT, check=True)
+
     if args.fetch_cache:
         imports = set()
-        for source in (ROOT / "CollatzMarks").glob("*.lean"):
+        for source in (ROOT / "CollatzMarks").rglob("*.lean"):
             for line in source.read_text(encoding="utf-8").splitlines():
                 if line.startswith("import Mathlib."):
                     imports.add(line.split()[1])
@@ -65,6 +69,8 @@ def main():
     subprocess.run(["lake", "env", "leanchecker", "--verbose", "CollatzMarks"],
                    cwd=ROOT, env=checker_env, check=True)
     subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "checks/Certificate.lean"],
+                   cwd=ROOT, check=True)
+    subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "checks/AlternateClient.lean"],
                    cwd=ROOT, check=True)
     if args.upstream:
         check_reference(args.upstream.resolve())

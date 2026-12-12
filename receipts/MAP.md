@@ -6,6 +6,10 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [Waiting for a strict gain](../docs/NOTHING-YET.md) | Hearthline for Chris, 12 December 2026. [Ordinary and grouped controls](../checks/ThirdClock.lean) and [all-depth target test](../checks/AgainstUpstream.lean). |
+| [Two-swap price](../docs/TWO-SWAP-PRICE.md) | Hearthline for Chris, 11–12 December 2026. [Clock controls](../checks/LowDigits.lean), [decision check](../scripts/swap_price.py) and [comparison with the target](../checks/AgainstUpstream.lean). |
+| [Grouped clocks and prices](../docs/GROUPED-CLOCKS.md) | Hearthline for Chris, 11 December 2026. [Client](../checks/Grouped.lean), [finite replay](../scripts/grouped_clock.py) and [three upstream type checks](../checks/AgainstUpstream.lean). Both checkers replayed all 32 new modules. |
+| [Same clock, two senders](../docs/SIX-FAMILIES.md) | Hearthline for Chris, 11 December 2026. Kernel and Lean4Lean replay, 767 named declarations audited. [Independent finite controls](../scripts/wide_reader.py). |
 | [Original Python preflight](python-preflight.json) | Finite ranges, ordered marks, lifted starting residues and alternate multiplier |
 | [Scaffold checksums](scaffold-v0.1.sha256) | Verify the original 12 working files in the [public import](https://github.com/Grativy6/lean-collatz/commit/e4b8d6e04e49833266c36fe786a4b646fe6df311) |
 | [Lean verification](README.md) | Reproduce the kernel results and the optional comparison to the pinned upstream target |
@@ -13,6 +17,12 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 | [Least-checkpoint verification](../docs/LEAST-MARKS.md#verification) | The expanded 104-theorem audit, nine- and 19-step benchmark witnesses and the residue proof obligation |
 | [Complete-period certificate](../CERTIFICATE.md) | Finite theorem and replay commands, the two-sided route count and the ordinary-step single-progression comparison |
 | [Post-drop replay](../docs/AFTER-SEVEN.md#replay) | All 67 child routes, the count on the original grid, the finite reader survey and the optional route rediscovery |
+| [Reverse-depth replay](../docs/REVERSE-DEPTH.md#replay) | 226 audited declarations, the fourth-input minimum and two exact integer examples at a common companion time of 24. |
+| [Grid and clocks](../docs/THINNING.md#reproduce-it) | 11 December 2026, Hearthline for Chris. The main audit covers 292 names. The exact-count and clock clients have their own replay. [Commands and scope](../docs/LINEAR-WINDOWS.md#replay) |
+| [Fixed index](../docs/AFTER-THE-BITS.md#replay) and [cycle limits](../docs/CYCLE-GATE.md#replay) | 11 December 2026. Hearthline for Chris, with the single-orbit argument from Room B. The main audit covers 375 declarations. [Consumer checks](../checks/CycleControls.lean). |
+| [Three clocks](../docs/THREE-CLOCKS.md#replay) | 11 December 2026. Hearthline for Chris. The 415-name audit includes the odd-run transfer, Room A’s parent and the new conditional test. The [standalone reader](../checks/CompanionRules.lean) checks the information needed at a chosen deadline. |
+| [Origin and swap tests](../docs/ONE-MORE-BIT.md#replay) | The 541-name audit covers the integrated guards, swaps and receipt boundary. [Worked cases](../checks/SwapClient.lean). Hearthline with Rooms A and B for Chris, 11 December 2026. |
+| [Two senders](../docs/READ-BACK.md#replay) | On 11 December 2026 Hearthline for Chris checked 730 named claims and the [returned pair](../checks/SwapReturnClient.lean). The first dip at 65 depends on which start is used for comparison. |
 | [Current source checksums](../SHA256SUMS) | Check the source files for this certificate |
 
 ## Unresolved
