@@ -350,8 +350,17 @@ theorem grouped_terminal (depth extra : ℕ → ℕ) :
     ∀ k w, CollatzMarks.Receiver.Ticket depth extra k w → CollatzMarks.Front.direction k w :=
   CollatzMarks.Receiver.terminal depth extra
 
+theorem price_reduction (depth : ℕ → ℕ) :
+    (type_of% Erdos1135.erdos_1135) ↔
+    ∀ q, CollatzMarks.Cluster.retained (depth q) q →
+      CollatzMarks.Receiver.answer (CollatzMarks.Exit.start q)=false →
+      ∃ k, CollatzMarks.Cluster.Repeated.pick
+        ((CollatzMarks.Cluster.jump^[k]) (27*q+20)) < CollatzMarks.Exit.start q :=
+  CollatzMarks.Receiver.remaining depth
+
 /-- Neither a single orbit nor the conditional implication alone inhabits the universal target. -/
 example : True := by
+  fail_if_success have : type_of% Erdos1135.erdos_1135 := price_reduction (fun _ => 131)
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture := grouped_ordinary
   fail_if_success have : type_of% Erdos1135.erdos_1135 := grouped_descent (fun _ => 23)
   fail_if_success have : type_of% CollatzConjecture.collatz_conjecture :=
@@ -395,7 +404,7 @@ run_cmd do
       ``period_from_unit_tests, ``by_three, ``decoded_transfer, ``fixed_exit,
       ``count_preserves_question, ``period_from_joint, ``directed_end, ``start_test,
       ``arbitrary_clocks, ``ten_digit_test, ``period_from_parent_tests, ``wide_transfer,
-      ``grouped_ordinary, ``grouped_descent, ``grouped_terminal] do
+      ``grouped_ordinary, ``grouped_descent, ``grouped_terminal, ``price_reduction] do
     let deps ← collectAxioms claim
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

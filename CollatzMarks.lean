@@ -29,3 +29,4 @@ import CollatzMarks.Offsets
 import CollatzMarks.NewTests
 import CollatzMarks.WideCount
 import CollatzMarks.Cluster.Cases
+import CollatzMarks.HistoryPrice.Disclosure
