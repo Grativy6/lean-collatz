@@ -47,3 +47,5 @@ import CollatzMarks.AfterTurn.Realize
 import CollatzMarks.FirstCheckpoint.Boundary
 import CollatzMarks.NextCheckpoint.Decision
 import CollatzMarks.NextCheckpoint.Grid
+import CollatzMarks.PairArrival.Change
+import CollatzMarks.PairArrival.Survivor

@@ -2,6 +2,10 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## What changes if we allow one extra odd move?
+
+[The paths from 14 and 15 meet at 40](docs/PAIR-ARRIVAL.md). On a whole family, one extra odd move can change the first contact time from 11 to 0 or 9. The first 5-modulo-12 contact stays at 12. [The filter](CollatzMarks/PairArrival/Survivor.lean) retains at least one label at every finite resolution.
+
 ## When two more steps help
 
 [The first new exception](docs/EXTRA-TIME.md) needs exactly 44 steps on the smaller path. A separate seven-digit test narrows the first failed pair to at most 5,881,925 labels per 1,146,617,856. The [kernel census](checks/IncomingCensus.lean) runs separately.
@@ -129,7 +133,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and ten arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [2,002 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs nine receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and eleven arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [2,078 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs ten receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 

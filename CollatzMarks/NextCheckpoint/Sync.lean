@@ -9,8 +9,11 @@ namespace CollatzMarks.Incoming
 open Reverse Thin
 open private profile_end from CollatzMarks.Window
 
-def Contact (n d : ℕ) := ∃ p>0, p<n ∧ ∃ i≤1, ∃ j,
+/-- Keep the comparison bound k fixed while changing the target n. -/
+def Before (k n d : ℕ) := ∃ p>0, p<k ∧ ∃ i≤1, ∃ j,
   (collatzStep^[i]) n=(collatzStep^[j]) p ∧ oddMoves p j≤d+i
+
+def Contact (n d : ℕ) := Before n n d
 
 theorem profile_bill (s p : ℕ) :
     oddMoves p (s+odds s p)=odds s p ∧
@@ -38,8 +41,8 @@ theorem turn (odd : n%2=1) :
   rw [shortcut,if_neg (by omega)]
   omega
 
-theorem compressed (odd : n%2=1) :
-    Contact n d ↔ ∃ p>0, p<n ∧ ∃ s, (shortcut^[s]) p=shortcut n ∧ odds s p≤d+1 := by
+theorem compress_before {k : ℕ} (odd : n%2=1) (le : k≤n) :
+    Before k n d ↔ ∃ p>0, p<k ∧ ∃ s, (shortcut^[s]) p=shortcut n ∧ odds s p≤d+1 := by
   obtain ⟨eq,high,res⟩ := turn odd
   have one : collatzStep n=3*n+1 := by rw [collatzStep,if_neg (by rw [Nat.even_iff];omega)]
   constructor
@@ -74,5 +77,9 @@ theorem compressed (odd : n%2=1) :
       rw [Nat.even_iff] at even
       exact ⟨p,pos,low,1,le_rfl,j,by rw [Function.iterate_one,one];omega,by omega⟩
     omega
+
+theorem compressed (odd : n%2=1) :
+    Contact n d ↔ ∃ p>0, p<n ∧ ∃ s, (shortcut^[s]) p=shortcut n ∧ odds s p≤d+1 :=
+  compress_before odd le_rfl
 
 end CollatzMarks.Incoming
