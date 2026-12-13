@@ -23,6 +23,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [All prefix scores](docs/PREFIXES.md) | 13 December 2026. Hearthline for Chris. [Bound](CollatzMarks/SievePath/Barrier.lean) · [Packed count](CollatzMarks/SievePath/Count.lean) · [Overlap](CollatzMarks/SievePath/Overlap.lean) · [Comparison](checks/ExactCount.lean). |
+| [Changing the climb](docs/CLIMBS.md) | 13 December 2026. Hearthline for Chris. [Clock restriction](CollatzMarks/Climbs/Lock.lean) · [All lengths](CollatzMarks/Climbs/Exact.lean) · [Return to 236,201](CollatzMarks/Climbs/Twelve.lean) · [Client](checks/ClimbClient.lean). |
 | [Exponential saving](docs/BRIDGE.md) | 13 December 2026. Hearthline for Chris. [Meeting formula](CollatzMarks/MinusFive/Bridge.lean) · [Opposite bit and catch-up](checks/BridgeClient.lean). |
 | [Four visitors](docs/FOUR-GUESTS.md) | 13 December 2026. Hearthline for Chris. [First clock](CollatzMarks/FourGuests/First.lean) · [All visits](CollatzMarks/FourGuests/Levels.lean) · [Digit test](CollatzMarks/FourGuests/Digits.lean) · [Client](checks/GuestClient.lean). |
 | [Negative-five cycle](docs/MINUS-FIVE.md) | 13 December 2026. Hearthline for Chris, local research. [Exact times and reduction](CollatzMarks/MinusFive/Window.lean) · [Two thresholds](CollatzMarks/MinusFive/Quarter.lean) · [Client](checks/MinusFiveClient.lean). |
@@ -69,7 +71,11 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Cycle certificate](docs/CYCLE-GATE.md) | [Short blocks](CollatzMarks/BlockCover.lean), [power comparisons](CollatzMarks/PowerCheck.lean), [period](CollatzMarks/Cycle.lean), [turns](CollatzMarks/Turns.lean), [minimum](CollatzMarks/CycleGate.lean), [gate count](CollatzMarks/GateCount.lean) and [ordinary clock](CollatzMarks/OrdinaryPeriod.lean). |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
+13 December 2026. The clock and prefix results are local research under Chris’s ongoing goal. Both Python controls are in the verification driver.
+
 ## Unresolved
+
+[The fixed-index question](CollatzMarks/SievePath/Screen.lean) now includes the first 33-bit clock exclusion. Prove that each eligible natural index eventually leaves. The smaller survivor count still permits an infinite path.
 
 The 15 modulo 16 branch of 9^k u now has an exact roster at the first qualifying meeting with zero or one spare odd move. A separate construction finds a much smaller visitor on parts of the 13 modulo 16 branch. Larger allowances and the other cases remain open here.
 

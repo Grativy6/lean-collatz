@@ -51,7 +51,7 @@ def main():
 
     for reader in ("short_return", "meeting_cost", "long_return", "fixed_meeting",
                    "rise_price", "fixed_rise", "exit_budget", "pair_map", "interval_map",
-                   "after_turn", "arrival", "mixed_hints", "child_grid"):
+                   "after_turn", "arrival", "mixed_hints", "child_grid", "read_climbs", "read_prefixes"):
         subprocess.run([sys.executable, "-B", f"scripts/{reader}.py", "--check"],
                        cwd=ROOT, check=True)
 
@@ -75,7 +75,8 @@ def main():
                    "ArrivalClient", "MixedClient", "RelayClient", "PhaseClient", "WordClient",
                    "JumpClient", "ChildExample", "QuarterClient", "SpectrumClient", "EntranceClient", "DepthClient",
                    "SecondClient", "HalvingClient", "SpareClient", "BeyondClient", "FiveExitClient",
-                   "ForkClient", "MinusFiveClient", "GuestClient", "BridgeClient"):
+                   "ForkClient", "MinusFiveClient", "GuestClient", "BridgeClient",
+                   "ClimbClient", "ExactCount"):
         subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", f"checks/{client}.lean"],
                        cwd=ROOT, check=True)
     if args.upstream:

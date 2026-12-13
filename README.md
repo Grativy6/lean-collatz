@@ -2,6 +2,12 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## What happened before the last tick?
+
+[Checking every prefix](docs/PREFIXES.md) keeps **4.522512%** of the cells allowed by the old final score on the same 352-bit refinement. Each of the 44,074 parent addresses still has surviving children. A separate pair of clocks resolves more children of 236,201. The pointwise obligation remains open.
+
+[Changing the visitor’s initial climb](docs/CLIMBS.md) turns a missed comparison into two successful lengths on one family. Another has eight lengths in three groups. Try `python3 -B scripts/read_climbs.py 23 4933` or `python3 -B scripts/read_prefixes.py --check`.
+
 ## When does a smaller path get in?
 
 [A visitor smaller by an exponential factor](docs/BRIDGE.md). For every k ≥ 2 there are arbitrarily large starts that meet a partner less than 1/2^(k+1) of their size. One bit can change the answer at the proposed clocks. A second family catches up eight ticks later.

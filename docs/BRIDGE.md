@@ -1,5 +1,7 @@
 # A smaller start by an exponential factor
 
+[Changing the initial climb](CLIMBS.md) now handles some of the opposite readings below and gives an exact test for the allowed clock lengths under stated conditions.
+
 For k ≥ 2 choose a positive u, and put
 
     n = 8^k u − 5
