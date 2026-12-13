@@ -74,7 +74,7 @@ def main():
                    "PairMapClient", "IntervalClient", "AfterTurnClient", "FirstCheckpoint",
                    "ArrivalClient", "MixedClient", "RelayClient", "PhaseClient", "WordClient",
                    "JumpClient", "ChildExample", "QuarterClient", "SpectrumClient", "EntranceClient", "DepthClient",
-                   "SecondClient", "HalvingClient", "SpareClient", "BeyondClient"):
+                   "SecondClient", "HalvingClient", "SpareClient", "BeyondClient", "FiveExitClient"):
         subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", f"checks/{client}.lean"],
                        cwd=ROOT, check=True)
     if args.upstream:

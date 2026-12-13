@@ -71,3 +71,4 @@ import CollatzMarks.Second.Together
 import CollatzMarks.Halving.Components
 import CollatzMarks.Spare.Trit
 import CollatzMarks.Beyond.Logarithm
+import CollatzMarks.FiveExit.Example

@@ -6,6 +6,8 @@
 
 [Arbitrarily late first meetings](docs/PAIRED-DELAY.md). For every k ≥ 0, arbitrarily large starts wait exactly 12k+41 steps for a qualifying visitor, even with a logarithmic allowance of extra odd moves. A smaller partner takes 12k+12 steps. [Try step 41](checks/BeyondClient.lean).
 
+[When the first partner misses](docs/EXIT-FIVE.md), the smaller path can catch up eight ticks later. At nine repeats one digit changes which branch gets there first. In the step-41 example left open earlier, the first qualifying arrival is at 71. The proposed partner joins at 171.
+
 ## One more halving
 
 [Counting smaller visitors](docs/VISITORS.md). Across five ternary labels on specified climbs the ninth extra odd move buys a unique arrival. The tenth can add a second visitor without changing the yes or no. See [the two-clock example](checks/SpareClient.lean).
@@ -189,7 +191,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,227 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs twenty-four receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,308 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs twenty-five receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
