@@ -1,9 +1,10 @@
 """Three first meetings after the same forward parity record.
 
-Walk the visitors directly. The exclusions use Allowance.Precision.
+Walk the visitors directly. The exclusions use Full158.Precision.
 Use --check to run an independent reverse search at the early cut.
 """
 from argparse import ArgumentParser
+from math import gcd, isqrt
 import json
 
 from first_158 import INDEX, VISIT
@@ -50,17 +51,113 @@ def case(length, r, lift=0):
         i, j, p = 3, 31, 351917033+1610612736*q
     elif r == 150:
         i, j, p = 19, 47, 994836521+1610612736*q
-    elif r == 129:
-        assert (32*t+3)%243 == 0
-        i, j, p = 415, 430, v
     else:
-        return dict(out, first_at_eleven=None, known_interval=[21, 415])
+        i, j, p = 415, 430, v
     x, b = walk(n, i)
     assert p < n and p%12 == 5 and walk(p, j) == (x, b+(6 if i==415 else 11))
     return dict(out, first_at_eleven=i, visitor=p, visitor_step=j)
 
 
+def options(m, z, d, h):
+    """Return actual starts witnessing each possible answer, or none.
+
+    A cell is a progression modulo G on the original start. Solve
+    the linear congruence for its first nonnegative lift. This differs
+    from the Lean reader's two separate compatibility tests.
+    """
+    if m <= 0 or not 0 <= z < m or not 0 <= d <= 11 or not 0 <= h <= 415:
+        raise ValueError("require m>0, 0<=z<m, 0<=allowance<=11, 0<=deadline<=415")
+    stride = 2**238
+    period = PERIOD*stride*243
+    common = gcd(period, m)
+    inverse = pow(period//common, -1, m//common)
+    result = {}
+    for arm in (INDEX-stride//2, INDEX):
+        for r in range(243):
+            t0 = arm+stride*((r-arm)*pow(stride, -1, 243)%243)
+            n0 = 852989+PERIOD*t0
+            delta, rem = divmod(z-n0, common)
+            if rem:
+                continue
+            lift = delta*inverse%(m//common)
+            t = t0+stride*243*lift
+            n = n0+period*lift
+            assert n%m == z and n == 852989+PERIOD*t and t%stride == arm and t%243 == r
+            i = None
+            if d == 11 and r in (53, 150):
+                i, j = (3, 31) if r == 53 else (19, 47)
+                p = (351917033 if r == 53 else 994836521)+1610612736*(t//243)
+            elif d >= 6 and arm == INDEX:
+                i, j, p = 415, 430, VISIT+6291456*t
+            yes = i is not None and i <= h
+            key = "yes" if yes else "no"
+            if key in result:
+                continue
+            info = dict(start=n, index=t, index_mod_243=r, binary_class=int(arm == INDEX))
+            if yes:
+                value, paid = walk(n, i)
+                y, fee = walk(p, j)
+                assert 0 < p < n and p%12 == 5 and value == y and fee <= paid+d
+                info.update(first=i, visitor=p, visitor_step=j)
+            else:
+                info.update(excluded_through=h)
+            result[key] = info
+            if len(result)==2:
+                return result
+    return result
+
+
+def windows():
+    """Replay all admissible mirror offsets using integer square roots."""
+    count = 0
+    for rises in range(156, 173):
+        for excess in range(11):
+            exponent = 156+2*excess-rises
+            if exponent < 0:
+                continue
+            for seed in range(5, isqrt(1 << exponent)+1, 2):
+                if seed%3 == 0:
+                    continue
+                v, odds = seed, 0
+                for _ in range(rises+excess):
+                    odds += v%2
+                    v = (3*v-1)//2 if v%2 else v//2
+                if v <= 1:
+                    continue
+                suffix = max(0, rises-odds)
+                x = (pow(3, -suffix, 2**78)-v)%2**78
+                seen = 0
+                for _ in range(78):
+                    seen += x%2
+                    x = (3*x+1)//2 if x%2 else x//2
+                assert seen != suffix
+                count += 1
+    print(count, "nontrivial mirror exclusions across rises 156 through 172.")
+
+
+def receipts():
+    for m,z,d,h,keys in (
+        (12, 0, 11, 415, set()), (12, 5, 11, 415, {"yes","no"}),
+        (531441, 516191, 11, 3, {"yes"}), (531441, 59, 11, 18, {"no"}),
+        (531441, 59, 11, 19, {"yes"}), (531441, 463703, 11, 414, {"no"}),
+        (531441, 463703, 11, 415, {"yes","no"}), (6561, 2246, 11, 20, {"no"}),
+        (1, 0, 0, 0, {"no"}), (1, 0, 10, 415, {"yes","no"})):
+        assert options(m,z,d,h).keys() == keys
+    # At full precision all cells have a definite answer.
+    m = 2**250*3**12
+    for r in range(243):
+        t = case(137, r)["index"]
+        for x in (t, t+2**237*243):
+            n = 852989+PERIOD*x
+            out = options(m,n%m,11,415)
+            yes = x==t or r in (53,150)
+            assert out.keys() == ({"yes"} if yes else {"no"})
+    print("10 partial readings and 486 full readings checked.")
+
+
 def checks():
+    windows()
+    receipts()
     # Concrete walks, with no fuel cutoff and no symbolic tree.
     total = 0
     for q in (0, 1, 2**137+17):
@@ -94,7 +191,7 @@ def checks():
     for length in (0, 137, 249, 250, 415, 1024, 4096):
         for lift in (0, 1, 137):
             rows = [case(length, r, lift) for r in (53, 150, 129, 137)]
-            assert [x["first_at_eleven"] for x in rows] == [3, 19, 415, None]
+            assert [x["first_at_eleven"] for x in rows] == [3, 19, 415, 415]
             values = [x["start"] for x in rows]
             for _ in range(length):
                 assert len({x%2 for x in values}) == 1
@@ -105,10 +202,20 @@ def checks():
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--read", nargs=4, type=int, metavar=("M", "Z", "ALLOWANCE", "DEADLINE"),
+                        help="an original start is Z modulo M on the declared 237-bit family")
     parser.add_argument("--length", type=int, default=137)
     args = parser.parse_args()
     if not __debug__:
         parser.error("the replay needs assertions enabled")
+    if args.read is not None:
+        try:
+            evidence = options(*args.read)
+        except ValueError as err:
+            parser.error(str(err))
+        status = "outside" if not evidence else "open" if len(evidence)==2 else next(iter(evidence))
+        print(json.dumps({"answer":status, "witnesses":evidence}, indent=2))
+        return
     if not 0 <= args.length <= 4096:
         parser.error("use a shared length between 0 and 4096")
     if args.check:

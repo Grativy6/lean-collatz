@@ -1,4 +1,4 @@
-import CollatzMarks.Allowance.Precision
+import CollatzMarks.Full158.Precision
 
 /-! Check the quantifiers from a separate import. -/
 namespace AllowanceClient
@@ -33,6 +33,30 @@ theorem control (t : ℕ) (row : t%2^238=First158.index) (tag : t%243=137) :
   rw [Allowance.through_twenty,tag,First158.charge row]
   decide
 
+theorem control_exact (t : ℕ) (row : t%2^238=First158.index) (tag : t%243=137) (h : ℕ) :
+    Side.By t 11 h ↔ 415 ≤ h := Full158.at_137 row tag h
+
+theorem complete_deadline (t d h : ℕ) (row : t%2^237=First158.index%2^237)
+    (price : d ≤ 11) (time : h ≤ 415) :
+    Side.By t d h ↔ (d=11 ∧ ((t%243=53 ∧ 3 ≤ h) ∨ (t%243=150 ∧ 19 ≤ h))) ∨
+      (h=415 ∧ 6 ≤ d ∧ t%2^238=First158.index) :=
+  Full158.complete row price time
+
+theorem selected_floor {r k t : ℕ} (pick : Side.selected r k t) (long : 156 ≤ r) (cap : k ≤ 5) :
+    ¬Side.By t (6+k) (20+2*r+78) := by
+  have seg := ClockGap.restrict pick (by unfold Side.width; omega : 78 ≤ Side.width r)
+  change ¬Side.By t (6+k) (ClockGap.whenAt r 78)
+  rw [Full158.fall_answers seg long (by omega : 6+k ≤ 11) le_rfl]
+  rintro ⟨cost,early⟩
+  have five : k=5 := by omega
+  have tag := pick.2
+  rw [five] at tag
+  change 243 ∣ 32*t+3 at tag
+  rcases early with h|h <;> omega
+
+theorem sharp (m : ℕ) :
+    Full158.Determines m 11 415 ↔ 2^250*3^12 ∣ m := Full158.exact_modulus m
+
 theorem two_questions (k : ℕ) :
     Allowance.EarlyDecides (3^137*2^249) ∧ ¬Allowance.Decides k (3^137*2^249) ∧
     ¬Allowance.EarlyDecides (2^250) ∧ Allowance.Decides k (2^250) := by
@@ -43,4 +67,8 @@ theorem two_questions (k : ℕ) :
 #print axioms AllowanceClient.all_three
 #print axioms AllowanceClient.control
 #print axioms AllowanceClient.two_questions
+#print axioms AllowanceClient.control_exact
+#print axioms AllowanceClient.complete_deadline
+#print axioms AllowanceClient.selected_floor
+#print axioms AllowanceClient.sharp
 end AllowanceClient

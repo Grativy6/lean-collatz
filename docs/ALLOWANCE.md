@@ -10,11 +10,11 @@ how many extra odd steps it may use at that meeting.
 | 53 | 415 | 3 | 31 |
 | 150 | 415 | 19 | 47 |
 | 129 | 415 | 415 | 430 |
-| 137 | 415 | Between 21 and 415 | A known visitor reaches the step-415 value at 430 |
+| 137 | 415 | 415 | 430 |
 
 These rows use the specific binary class below. The first three
 are the [three-clock theorem](../checks/AllowanceClient.lean).
-The fourth tests what can be reported when the earliest time is open.
+The [fourth row and every remaining residue](FULL-158.md) now have an exact first time on this binary class.
 [Run the comparison](../scripts/allowance.py) with plain Python.
 
 ```sh
@@ -121,7 +121,7 @@ just one bit for a yes-or-no question.
 
 ## Unresolved
 
-The 137 row has a witness and a lower bound. Its first time at
-eleven is open here. An arbitrary t outside the ternary condition may
-still have first time 415. These results leave the 44,070 parent
-addresses and the unrestricted Collatz question open.
+The [complete rule through eleven](FULL-158.md) removes the ternary
+restriction for that budget range. At higher allowances, a general
+answer without the tag remains open. The 44,070 parent addresses and
+the unrestricted Collatz question remain.

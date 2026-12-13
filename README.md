@@ -4,7 +4,9 @@
 
 ## What changes with five more odd moves?
 
-[Three starts can share any finite forward parity record](docs/ALLOWANCE.md). At allowance six their first meetings with smaller checkpoints are all at step 415. Raise the allowance to eleven and the answers become **3, 19 and 415**. For a fourth example, 137, the reader gives bounds. Try `python3 -B scripts/allowance.py --length 137` or open the [separate Lean client](checks/AllowanceClient.lean).
+[Three starts can share any finite forward parity record](docs/ALLOWANCE.md). At allowance six their first meetings with smaller checkpoints are all at step 415. Raise the allowance to eleven and the answers become **3, 19 and 415**. The [fourth row at 137](docs/FULL-158.md) is now exact too. It stays at 415. Try `python3 -B scripts/allowance.py --length 137` or open the [separate Lean client](checks/AllowanceClient.lean).
+
+To test a partial reading, run `python3 -B scripts/allowance.py --read 531441 463703 11 414`. Change only the final number to 415. The same reading now has two possible answers. The program returns an actual start for each.
 
 ## First at 415
 
