@@ -33,18 +33,18 @@ theorem high (row : Level t s (j+1) y) (tag : s ≤ 1) :
   rw [row,pow_succ,Nat.mul_assoc,Nat.mul_assoc]
   exact Nat.mul_lt_mul_of_pos_left size (by positivity)
 
-theorem large_no_quad (row : Level t s j y) (tag : s ≤ 1) (long : 28 ≤ j)
-    (lt : p < Side.home t) (mark : p%12=5) : ¬AtCost p (4*y) (j+19) := by
+theorem large_no_quad (row : Level t s j y) (tag : s ≤ 1) (long : 30 ≤ j)
+    (lt : p < Side.home t) (mark : p%12=5) : ¬AtCost p (4*y) (j+20) := by
   rintro ⟨b,hit,bill⟩
-  have tri : 3^28 ∣ y+1 := (pow_dvd_pow 3 long).trans (ternary row)
+  have tri : 3^30 ∣ y+1 := (pow_dvd_pow 3 long).trans (ternary row)
   have rem : (4*y)%3 ≠ 1 := by
-    have h : 3 ∣ y+1 := (pow_dvd_pow 3 (by decide : 1≤28)).trans tri
+    have h : 3 ∣ y+1 := (pow_dvd_pow 3 (by decide : 1≤30)).trans tri
     clear * - h; omega
   obtain ⟨i,len,go⟩ := AfterTurn.finish rem hit
   change i+odds i p=b at len
   have fee := (Incoming.profile_bill i p).1
   rw [len] at fee
-  have cap : odds i p ≤ j+14+5 := fee.symm.trans_le bill
+  have cap : odds i p ≤ j+14+6 := fee.symm.trans_le bill
   have e := Nat.add_sub_of_le (show odds i p ≤ i from count_le ..)
   have norm := (Side.scaled e).2
   rw [go] at norm
@@ -55,19 +55,19 @@ theorem large_no_quad (row : Level t s j y) (tag : s ≤ 1) (long : 28 ≤ j)
     ((pow_dvd_pow 2 (Nat.le_add_right ..)).trans (divides row))
   have gap : 8*p < 5*(Side.turn t+1) := by
     clear * - lt; unfold Side.home at lt; unfold Side.turn; omega
-  have cheap := expensive cap (by omega : s+5+11 ≤ j) rise gap grow
+  have cheap := expensive cap (by omega : s+6+11 ≤ j) rise gap grow
     (by rw [e]; exact norm :
       2^(odds i p+(i-odds i p))*(4*y+1) ≤ 3^odds i p*(p+2^(i-odds i p)))
-  have limit : i-odds i p ≤ 13 := (few_even cap cheap).trans (by omega)
-  have many : 27 ≤ odds i p := by
+  have limit : i-odds i p ≤ 14 := (few_even cap cheap).trans (by omega)
+  have many : 29 ≤ odds i p := by
     by_contra! low
     have small := too_low (by omega : odds i p ≤ j) cheap
     omega
   have paid := reverse_budget (by omega : p%3≠0) (by decide : 2≤4)
     (by rw [go,←Nat.mul_succ]; exact dvd_mul_of_dvd_right tri 4 :
-      3^(27+1) ∣ (shortcut^[i]) p+4) (by decide) many
+      3^(29+1) ∣ (shortcut^[i]) p+4) (by decide) many
   have upper := paid.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right
     (by decide : 0<2) (Nat.mul_le_mul_left 2 limit)))
-  exact (by decide : ¬25*2^27 ≤ 2^(2*13)*price 4) upper
+  exact (by decide : ¬25*2^29 ≤ 2^(2*14)*price 4) upper
 
 end CollatzMarks.Full158

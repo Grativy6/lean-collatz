@@ -121,8 +121,9 @@ def report(r, allowance, lift=0):
         result["excluded_through"] = max(result["excluded_through"],base+12)
     # The 78-halving transfer has no exceptions on the selected
     # rows. At eleven these indices all have residue 129 modulo 243.
-    if r >= 156 and allowance <= 11:
+    if r >= 156 and allowance <= 12:
         assert allowance < 11 or t%243 == 129
+        assert allowance < 12 or t%729 == 615
         result["excluded_through"] = max(result["excluded_through"],base+78)
     first = (r<=11 or r==158 or (allowance==6 and s<=12)
              or result["excluded_through"]+1==steps)
@@ -244,7 +245,7 @@ def checks():
         assert (higher["first_meeting"], higher["excluded_through"]) == (415, 414)
         assert higher["unique_checkpoint_at_requested_allowance"] == higher["checkpoint"]
     for r in (156, 157, 158, 159, 172, 173, 256):
-        for allowance in (6, 7, 10, 11):
+        for allowance in (6, 7, 10, 11, 12):
             assert report(r, allowance)["excluded_through"] >= 20+2*r+78
     tests = 0
     for r in [*range(3,28),37,44,137,158,256,512]:

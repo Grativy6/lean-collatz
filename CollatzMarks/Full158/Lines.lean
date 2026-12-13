@@ -49,17 +49,17 @@ theorem lines (row : Level t s j y) (div : 2^(j+s+a) ∣ Side.turn t+1)
   rw [Nat.mul_assoc _ _ q]
   omega
 
-def test (s j : ℕ) := Side.priceTree (startLine (j+s)) 48 (j+19)
+def test (s j : ℕ) := Side.priceTree (startLine (j+s)) 48 (j+20)
   (FirstCheckpoint.twice (FirstCheckpoint.twice (heightLine s j 0)))
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 12000000 in
 set_option Elab.async false in
-theorem small_table (b : Fin 27) :
+theorem small_table (b : Fin 29) :
     test 0 (b.val+1)=true ∧ test 1 (b.val+1)=true := by
   fin_cases b <;> as_aux_lemma => decide +kernel
 
-theorem side_base : Side.priceTree (startLine 3) 48 19 (heightLine 1 0 2)=true :=
+theorem side_base : Side.priceTree (startLine 3) 48 20 (heightLine 1 0 2)=true :=
   by decide +kernel
 
 end CollatzMarks.Full158

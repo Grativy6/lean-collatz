@@ -15,18 +15,18 @@ def passes (r h a : ℕ) :=
   decide (a < 5 ∨ a%2=0 ∨ a%3=0 ∨ z.2 ≤ 1 ∨ odds 78 (prior j z.2) ≠ j)
 
 def testRow (r : ℕ) :=
-  (List.range 11).all fun h =>
+  (List.range 12).all fun h =>
     (List.range (bound r h + 1)).all fun a => passes r h a
 
 set_option maxRecDepth 65536 in
-set_option maxHeartbeats 40000000 in
+set_option maxHeartbeats 80000000 in
 set_option Elab.async false in
-theorem rows (i : Fin 17) : testRow (156+i.val)=true := by
+theorem rows (i : Fin 19) : testRow (156+i.val)=true := by
   fin_cases i <;> as_aux_lemma => decide +kernel
 
 theorem radius (cost : 2^(3*r)*price a ≤ 2^(2*v+156))
-    (pos : 5 ≤ a) (large : 156 ≤ r) (small : v ≤ r+10) :
-    156 ≤ r ∧ r ≤ 172 ∧ r ≤ v ∧ a ≤ bound r (v-r) := by
+    (pos : 5 ≤ a) (large : 156 ≤ r) (small : v ≤ r+11) :
+    156 ≤ r ∧ r ≤ 174 ∧ r ≤ v ∧ a ≤ bound r (v-r) := by
   have lo : 2^4 ≤ price a :=
     (Nat.mul_le_mul (by omega : 4 ≤ a) (by omega : 4 ≤ a)).trans (at_least a)
   have floor := (Nat.mul_le_mul_left (2^(3*r)) lo).trans cost
@@ -41,7 +41,7 @@ theorem radius (cost : 2^(3*r)*price a ≤ 2^(2*v+156))
 theorem no_window (profile : mirror v a=(r-j,c)) (hit : 3^j*(x+c)=2^78*y+1)
     (count : odds 78 x=j) (live : 2 ≤ c) (low : c < modulus) (cap : j ≤ 78)
     (pos : 5 ≤ a) (odd : a%2=1) (unit : a%3≠0)
-    (cost : 2^(3*r)*price a ≤ 2^(2*v+156)) (large : 156 ≤ r) (small : v ≤ r+10) :
+    (cost : 2^(3*r)*price a ≤ 2^(2*v+156)) (large : 156 ≤ r) (small : v ≤ r+11) :
     False := by
   obtain ⟨_,top,len,size⟩ := radius cost pos large small
   have cert : testRow r=true := by

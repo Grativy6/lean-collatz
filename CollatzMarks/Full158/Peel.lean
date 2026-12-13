@@ -8,8 +8,8 @@ open Reverse Entrance
 variable {t y p s j b d : ℕ}
 
 theorem no_quad (row : Level t s (j+1) y) (tag : s ≤ 1)
-    (lt : p < Side.home t) (mark : p%12=5) : ¬AtCost p (4*y) (j+1+19) := by
-  by_cases big : 28 ≤ j+1
+    (lt : p < Side.home t) (mark : p%12=5) : ¬AtCost p (4*y) (j+1+20) := by
+  by_cases big : 30 ≤ j+1
   · exact large_no_quad row tag big lt mark
   have testOK : test s (j+1)=true := by
     have cert := small_table ⟨j,by omega⟩
@@ -23,7 +23,7 @@ theorem no_quad (row : Level t s (j+1) y) (tag : s ≤ 1)
   exact no
 
 theorem peel (row : Level t s (j+1) y) (tag : s ≤ 1) (lt : p < Side.home t)
-    (mark : p%12=5) (dle : d ≤ 11) (visit : AtCost p y (j+1+8+d)) :
+    (mark : p%12=5) (dle : d ≤ 12) (visit : AtCost p y (j+1+8+d)) :
     ∃ z, Level t s j z ∧ AtCost p z (j+8+d) := by
   have larger := lt.trans (high row tag)
   have tri : 3 ∣ y+1 := (pow_dvd_pow 3 (by omega : 1 ≤ j+1)).trans (ternary row)
@@ -54,7 +54,7 @@ theorem peel (row : Level t s (j+1) y) (tag : s ≤ 1) (lt : p < Side.home t)
           show j+s+1=j+1+s by omega,row,pow_succ',Nat.mul_assoc]
 
 theorem down (row : Level t s j y) (tag : s ≤ 1) (lt : p < Side.home t)
-    (mark : p%12=5) (dle : d ≤ 11) (visit : AtCost p y (j+8+d)) :
+    (mark : p%12=5) (dle : d ≤ 12) (visit : AtCost p y (j+8+d)) :
     ∃ z, Level t s 0 z ∧ AtCost p z (8+d) := by
   induction j generalizing y with
   | zero => exact ⟨y,row,visit⟩

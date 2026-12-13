@@ -122,6 +122,7 @@ just one bit for a yes-or-no question.
 ## Unresolved
 
 The [complete rule through eleven](FULL-158.md) removes the ternary
-restriction for that budget range. At higher allowances, a general
+restriction for that budget range. [Twelve](TWELVE.md) needs one
+more ternary digit. At higher allowances, a general
 answer without the tag remains open. The 44,070 parent addresses and
 the unrestricted Collatz question remain.

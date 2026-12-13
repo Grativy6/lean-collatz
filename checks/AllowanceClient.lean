@@ -1,4 +1,4 @@
-import CollatzMarks.Full158.Precision
+import CollatzMarks.Full158.Exact
 
 /-! Check the quantifiers from a separate import. -/
 namespace AllowanceClient
@@ -57,6 +57,35 @@ theorem selected_floor {r k t : ℕ} (pick : Side.selected r k t) (long : 156 �
 theorem sharp (m : ℕ) :
     Full158.Determines m 11 415 ↔ 2^250*3^12 ∣ m := Full158.exact_modulus m
 
+theorem direct (t : ℕ) : Side.By t 12 0 ↔ t%729=706 := by
+  rw [Full158.direct_iff le_rfl]; simp
+
+theorem exact_cut (t : ℕ) (tag : t%729=706) : ¬LeastFailingReturn (Side.home t) :=
+  Full158.excludes_706 tag
+
+theorem excluded (t : ℕ) (hit : Full158.qualifies (t%729)) :
+    ¬LeastFailingReturn (Side.home t) := Full158.excluded hit
+
+theorem control_twelve (t : ℕ) (row : t%2^238=First158.index) (tag : t%243=137) (h : ℕ) :
+    Side.By t 12 h ↔ 415 ≤ h := Full158.stable137 row tag h
+
+theorem selected_twelve {r t : ℕ} (pick : Side.selected r 6 t) (long : 156 ≤ r) :
+    ¬Side.By t 12 (20+2*r+78) := by
+  have seg := ClockGap.restrict pick (by unfold Side.width; omega : 78 ≤ Side.width r)
+  have tag := pick.2
+  change 729 ∣ 32*t+3 at tag
+  have exactTag : t%729=615 := by omega
+  intro yes
+  have hit := (Full158.fall12 seg long le_rfl).mp yes
+  rw [exactTag] at hit
+  exact (by unfold Full158.early12; simp [Full158.at3,Full158.at19] :
+    ¬Full158.early12 615 (ClockGap.whenAt r 78)) hit
+
+theorem first_direct :
+    6240032681 < 6325167101 ∧ 6240032681%12=5 ∧
+    (collatzStep^[31]) 6240032681=6325167101 ∧ Reverse.oddMoves 6240032681 31=12 :=
+  Full158.forward 0
+
 theorem two_questions (k : ℕ) :
     Allowance.EarlyDecides (3^137*2^249) ∧ ¬Allowance.Decides k (3^137*2^249) ∧
     ¬Allowance.EarlyDecides (2^250) ∧ Allowance.Decides k (2^250) := by
@@ -71,4 +100,8 @@ theorem two_questions (k : ℕ) :
 #print axioms AllowanceClient.complete_deadline
 #print axioms AllowanceClient.selected_floor
 #print axioms AllowanceClient.sharp
+#print axioms AllowanceClient.selected_twelve
+#print axioms AllowanceClient.first_direct
+#print axioms AllowanceClient.excluded
+#print axioms AllowanceClient.control_twelve
 end AllowanceClient

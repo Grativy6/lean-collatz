@@ -15,7 +15,7 @@ theorem tight (long : 156 ≤ r) (unit : p%3≠0) (live : 2≤c)
     (reach : 3^j*((shortcut^[t]) p+c)=2^78*y+1)
     (small : c<modulus) (div : 3^(r+1)∣2^78*y+1)
     (hit : (shortcut^[78]) ((shortcut^[t]) p)=y)
-    (cost : odds t p+j+e=t+78) (cap : e≤88)
+    (cost : odds t p+j+e=t+78) (cap : e≤89)
     (shortage : odds t p+j ≤ r → r+2*e<odds t p+j+156) : False := by
   have bound : j≤78 := split ▸ (show odds 78 ((shortcut^[t]) p)≤78 from count_le ..)
   have lo : odds t p≤t := count_le ..
@@ -42,7 +42,7 @@ theorem tight (long : 156 ≤ r) (unit : p%3≠0) (live : 2≤c)
     (by clear * - exactSteps len cap; omega)
 
 theorem reduce (long : 156 ≤ r) (unit : p%3≠0) (hit : (shortcut^[t]) p=y)
-    (div : 3^(r+1)∣2^78*y+1) (cost : odds t p+e=t) (cap : e≤88)
+    (div : 3^(r+1)∣2^78*y+1) (cost : odds t p+e=t) (cap : e≤89)
     (cheap : 4*((2^odds t p*3^r)*2^e)<3*(2^(r+78)*3^odds t p)) :
     ∃ i, ((shortcut^[i]) p=2^78*y ∧ odds i p=odds t p) ∨
       (3*((shortcut^[i]) p)+2=2^78*y ∧ odds i p+1=odds t p) := by

@@ -48,7 +48,7 @@ halving. The resulting value y satisfies
 
 The [transfer theorem](../CollatzMarks/Full158/Transfer.lean)
 works for any such r, with no additional ternary condition. At
-allowances through eleven, **the same visitor** could meet by
+allowances through twelve, **the same visitor** could meet by
 the top of this climb if and only if it could meet by tick 20.
 
 For a positive rise level the endpoint is 2 modulo 3 and larger
@@ -59,10 +59,10 @@ predecessor would require reaching four times the endpoint.
 
 [Short levels](../CollatzMarks/Full158/Lines.lean) check that
 second possibility on affine lines, covering all higher digits
-at once. At [level 28 and above](../CollatzMarks/Full158/Rise.lean)
-the scale of the crossing allows at most thirteen even shortcut
+at once. At [level 30 and above](../CollatzMarks/Full158/Rise.lean)
+the scale of the crossing allows at most fourteen even shortcut
 inputs. The backward divisibility forces a price of at least
-25 times 2^27, exceeding the available 16 times 2^26. So the
+25 times 2^29, exceeding the available 16 times 2^28. So the
 [preceding rise](../CollatzMarks/Full158/Peel.lean) is forced.
 The same calculation handles the side entrance with one more
 halving, whose base case is excluded separately.
@@ -72,17 +72,17 @@ halving, whose base case is excluded separately.
 Assume the indicated consecutive halvings are present after the
 rise. The [fall theorem](../CollatzMarks/Full158/Fall.lean)
 extends the transfer through **78 halvings whenever r ≥ 156**.
-The old 78-input price bound and the [ten-input allowance](../CollatzMarks/Full158/Width.lean)
+The old 78-input price bound and the [eleven-input allowance](../CollatzMarks/Full158/Width.lean)
 bound the length of the mirror. A nontrivial entrance would need
 a mirror of length r+e and starting offset a, with
 
-    0 ≤ e ≤ 10,    5 ≤ a,    a² ≤ 2^(156+2e−r).
+    0 ≤ e ≤ 11,    5 ≤ a,    a² ≤ 2^(156+2e−r).
 
-For r above 172 the inequalities are incompatible. For r from
-156 through 172 the [checked table](../CollatzMarks/Full158/Window.lean)
+For r above 174 the inequalities are incompatible. For r from
+156 through 174 the [checked table](../CollatzMarks/Full158/Window.lean)
 rules out the remaining offsets using the forced last 78 input
 parities. For other fall lengths the [growing bound](../CollatzMarks/Full158/Horizon.lean)
-applies at even s with 3s+18 ≤ r.
+applies for allowances through eleven at even s with 3s+18 ≤ r.
 
 At r = 158 the 78th halving is ordinary tick 414. On the next tick
 an odd endpoint would require a visit to the previous value. On
@@ -94,7 +94,8 @@ extra odd steps. This gives the table above.
 The number sent is the original start **n(t) modulo m**. For a positive
 modulus, consider every t in the 237-bit family sending that same
 remainder. The [reader](../CollatzMarks/Full158/Reader.lean) checks
-the two binary arms and 243 ternary residues independently. Every
+the two binary arms and 729 ternary residues. Through allowance
+eleven the ternary part reduces to just 243 classes. Every
 [compatible combination](../CollatzMarks/Full158/Fibres.lean) is
 realized by arbitrarily large starts. The four outputs distinguish
 a forced yes, a forced no, both answers and no compatible start.
@@ -120,6 +121,7 @@ positive visitors. The lower bounds use the Lean proofs.
 
 ## Unresolved
 
-At allowance twelve, the incoming search has a larger budget.
-The table above stops at eleven. It leaves the 44,070 parent
+[Allowance twelve](TWELVE.md) adds seventeen early classes and
+keeps the first time of the 137 row at 415. The table for thirteen
+remains open, as do the 44,070 parent
 addresses and the unrestricted Collatz conjecture open.

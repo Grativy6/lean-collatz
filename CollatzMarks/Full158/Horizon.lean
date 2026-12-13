@@ -11,9 +11,9 @@ theorem varying (seg : segmentAt r s t) (long : 3*s+18 ≤ r) (even : Even s)
     (dl : d ≤ 11) (lt : p < Side.home t) (mark : p%12=5) :
     Seen p (Side.home t) d (whenAt r s) ↔ Seen p (Side.home t) d 20 := by
   by_cases zero : s=0
-  · subst s; exact climb seg.1 lt mark dl
+  · subst s; exact climb seg.1 lt mark (by omega : d ≤ 12)
   have steps : 2 ≤ s := by obtain ⟨m,hm⟩ := even; omega
-  apply transfer seg (by omega) even _ dl lt mark
+  apply transfer seg (by omega) even _ (by omega : d ≤ 12) lt mark
   intro b go cost
   have dst := (fall_at seg).1
   have rise : 2^r ≤ Side.turn t+1 := Nat.le_of_dvd (Nat.succ_pos _) seg.1
@@ -22,7 +22,7 @@ theorem varying (seg : segmentAt r s t) (long : 3*s+18 ≤ r) (even : Even s)
   unfold Inherited
   rw [dst]
   exact routes (k:=5) (by omega) (by omega : 3*s+2*5+8 ≤ r) steps
-    go (First158.top_div seg.1 dst) cost rise gap (height_bound seg.1 dst)
+    go (First158.top_div seg.1 dst) (by omega : Thin.odds b p ≤ r+14+5) rise gap (height_bound seg.1 dst)
 
 def early (t d h : ℕ) :=
   d=11 ∧ ((t%243=53 ∧ 3 ≤ h) ∨ (t%243=150 ∧ 19 ≤ h))
@@ -44,7 +44,7 @@ theorem classification {n : ℕ} (dl : d ≤ 11)
 theorem rise_answers (rise : 2^r ∣ Side.turn t+1) (dl : d ≤ 11) (le : h ≤ 20+2*r) :
     Side.By t d h ↔ early t d h :=
   classification dl
-    (fun _ lt mark => (climb rise lt mark dl).mp) le
+    (fun _ lt mark => (climb rise lt mark (by omega : d ≤ 12)).mp) le
 
 theorem growing_answers (seg : segmentAt r s t) (long : 3*s+18 ≤ r) (even : Even s)
     (dl : d ≤ 11) (le : h ≤ whenAt r s) :
@@ -56,6 +56,6 @@ theorem fall_answers (seg : segmentAt r 78 t) (long : 156 ≤ r)
     (dl : d ≤ 11) (le : h ≤ whenAt r 78) :
     Side.By t d h ↔ early t d h :=
   classification dl
-    (fun _ lt mark => (through_78 seg long dl lt mark).mp) le
+    (fun _ lt mark => (through_78 seg long (by omega : d ≤ 12) lt mark).mp) le
 
 end CollatzMarks.Full158

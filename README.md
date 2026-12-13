@@ -2,6 +2,10 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## What if the original clock stays at zero?
+
+[One more odd move](docs/TWELVE.md) admits **17 additional index residues** through tick 20. One arrival happens at the starting line. The smaller checkpoint 6,240,032,681 reaches 6,325,167,101 in 31 ordinary steps. Its whole progression is verified. Try `python3 -B scripts/allowance.py --read 531441 487760 12 0`, then replace 531441 with 1594323.
+
 ## What changes with five more odd moves?
 
 [Three starts can share any finite forward parity record](docs/ALLOWANCE.md). At allowance six their first meetings with smaller checkpoints are all at step 415. Raise the allowance to eleven and the answers become **3, 19 and 415**. The [fourth row at 137](docs/FULL-158.md) is now exact too. It stays at 415. Try `python3 -B scripts/allowance.py --length 137` or open the [separate Lean client](checks/AllowanceClient.lean).

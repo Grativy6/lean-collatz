@@ -1,14 +1,14 @@
 import CollatzMarks.Full158.Peel
 
 /-! No new smaller checkpoint can join anywhere along the rise
-with up to eleven extra odd updates. Preserve the visitor and its
+with up to twelve extra odd updates. Preserve the visitor and its
 allowance when returning to ordinary step twenty. -/
 namespace CollatzMarks.Full158
 open Thin Reverse Entrance
 variable {t d r p y j : ℕ}
 
 theorem top (rise : 2^r ∣ Side.turn t+1) (lt : p < Side.home t)
-    (mark : p%12=5) (dl : d ≤ 11) (hit : AtCost p (Side.high r t) (r+8+d)) :
+    (mark : p%12=5) (dl : d ≤ 12) (hit : AtCost p (Side.high r t) (r+8+d)) :
     Seen p (Side.home t) d 20 := by
   have row : Level t 0 r (Side.high r t) := Side.height rise
   obtain ⟨z,base,visit⟩ := down row (by decide) lt mark dl hit
@@ -17,7 +17,7 @@ theorem top (rise : 2^r ∣ Side.turn t+1) (lt : p < Side.home t)
   exact visit
 
 theorem side (rise : 2^r ∣ Side.turn t+1) (long : 3 ≤ r) (lt : p < Side.home t)
-    (mark : p%12=5) (dl : d ≤ 11) (eq : 3*y+2=Side.high r t) :
+    (mark : p%12=5) (dl : d ≤ 12) (eq : 3*y+2=Side.high r t) :
     ¬AtCost p y (r+7+d) := by
   intro hit
   obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r≠0)
@@ -35,7 +35,7 @@ theorem side (rise : 2^r ∣ Side.turn t+1) (long : 3 ≤ r) (lt : p < Side.home
   exact Side.priceTree_ok side_base lt mark ⟨i,h,by omega⟩
 
 theorem climb (rise : 2^r ∣ Side.turn t+1) (lt : p < Side.home t)
-    (mark : p%12=5) (dl : d ≤ 11) :
+    (mark : p%12=5) (dl : d ≤ 12) :
     Seen p (Side.home t) d (20+2*r) ↔ Seen p (Side.home t) d 20 := by
   refine ⟨?_,fun h => h.extend (by omega)⟩
   rw [at_last,(Side.price_point rise).2,Nat.add_comm 8]
@@ -46,7 +46,7 @@ theorem through_rise (rise : 2^r ∣ Side.turn t+1) (dl : d ≤ 11) :
   have eq : Side.By t d (20+2*r) ↔ Side.By t d 20 := by
     constructor
     · rintro ⟨q,small,mark,hit⟩
-      exact ⟨q,small,mark,(climb rise small mark dl).mp hit⟩
+      exact ⟨q,small,mark,(climb rise small mark (by omega : d ≤ 12)).mp hit⟩
     exact ClockGap.by_later (by omega)
   rw [eq,Allowance.early dl le_rfl]
   simp

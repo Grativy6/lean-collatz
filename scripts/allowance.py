@@ -1,6 +1,6 @@
 """Three first meetings after the same forward parity record.
 
-Walk the visitors directly. The exclusions use Full158.Precision.
+Walk the visitors directly. The exclusions use Full158.Exact.
 Use --check to run an independent reverse search at the early cut.
 """
 from argparse import ArgumentParser
@@ -11,20 +11,20 @@ from first_158 import INDEX, VISIT
 from side_step import PERIOD, walk
 
 
-def entrances(n, step=19):
-    """All marked visitors at one actual value, within eleven extra odds.
+def entrances(n, step=19, budget=11):
+    """All marked visitors at one actual value, within the specified budget.
 
     With h odd moves left the attainable value is below 2*n*(3/2)^h.
     Halvings are free. Any multiple of three is unreachable from a mark.
     """
     y, a = walk(n, step)
     stack = [(y, 0, 0)]
-    limit = [2*n*3**j for j in range(a+12)]
+    limit = [2*n*3**j for j in range(a+budget+1)]
     visits, hits = 0, []
     while stack:
         x, j, h = stack.pop()
         visits += 1
-        left = a+11-h
+        left = a+budget-h
         if x%3 == 0 or (x << left) >= limit[left]:
             continue
         if x < n and x%12 == 5:
@@ -34,6 +34,35 @@ def entrances(n, step=19):
         if left and x%6 == 4:
             stack.append((x//3, j+1, h+1))
     return visits, hits
+
+
+# Each entry stores original time, visitor time and first visitor.
+# The extra 17 progressions are proved in Full158.{Join,Direct,Twelve}.
+EXTRA = {
+    114: (19, 50, 1008302969), 123: (19, 50, 1087839401),
+    204: (19, 49, 901833641), 260: (3, 34, 2298560633),
+    269: (3, 34, 2378097065), 285: (19, 50, 2519495165),
+    342: (3, 34, 3023225897), 350: (3, 33, 1546962473),
+    360: (19, 50, 3182298761), 431: (3, 34, 3809752829),
+    474: (19, 50, 4189760225), 506: (3, 34, 4472556425),
+    524: (19, 50, 4631629289), 561: (19, 50, 4958612393),
+    620: (3, 34, 5480017889), 670: (3, 34, 5921886953),
+    706: (0, 31, 6240032681),
+}
+
+
+def first(t, d):
+    """Return a witness, or None if excluded through the certified deadline."""
+    q, r = divmod(t, 729)
+    if d == 12 and r in EXTRA:
+        i, j, base = EXTRA[r]
+        return i, j, base+3*2**(j-i)*q
+    if d >= 11 and r%243 in (53, 150):
+        a, j, base = (3, 31, 351917033) if r%243 == 53 else (19, 47, 994836521)
+        return a, j, base+1610612736*(t//243)
+    if d >= 6 and t%2**238 == INDEX:
+        return 415, 430, VISIT+6291456*t
+    return None
 
 
 def case(length, r, lift=0):
@@ -47,12 +76,12 @@ def case(length, r, lift=0):
     y, a = walk(n, 415)
     assert v < n and v%12 == 5 and a == 166 and walk(v, 430) == (y, 172)
     out = dict(index=t, residue=r, start=n, first_at_six=415, visitor_at_six=v)
-    if r == 53:
-        i, j, p = 3, 31, 351917033+1610612736*q
-    elif r == 150:
-        i, j, p = 19, 47, 994836521+1610612736*q
-    else:
-        i, j, p = 415, 430, v
+    i, j, p = first(t, 11)
+    i12, j12, p12 = first(t, 12)
+    value12, bill12 = walk(n, i12)
+    common12, fee12 = walk(p12, j12)
+    assert p12 < n and p12%12 == 5 and value12 == common12 and fee12 <= bill12+12
+    out.update(first_at_twelve=i12, visitor_at_twelve=p12, visitor_steps_at_twelve=j12)
     x, b = walk(n, i)
     assert p < n and p%12 == 5 and walk(p, j) == (x, b+(6 if i==415 else 11))
     return dict(out, first_at_eleven=i, visitor=p, visitor_step=j)
@@ -65,36 +94,32 @@ def options(m, z, d, h):
     the linear congruence for its first nonnegative lift. This differs
     from the Lean reader's two separate compatibility tests.
     """
-    if m <= 0 or not 0 <= z < m or not 0 <= d <= 11 or not 0 <= h <= 415:
-        raise ValueError("require m>0, 0<=z<m, 0<=allowance<=11, 0<=deadline<=415")
+    if m <= 0 or not 0 <= z < m or not 0 <= d <= 12 or not 0 <= h <= 415:
+        raise ValueError("require m>0, 0<=z<m, 0<=allowance<=12, 0<=deadline<=415")
     stride = 2**238
-    period = PERIOD*stride*243
+    period = PERIOD*stride*729
     common = gcd(period, m)
     inverse = pow(period//common, -1, m//common)
     result = {}
     for arm in (INDEX-stride//2, INDEX):
-        for r in range(243):
-            t0 = arm+stride*((r-arm)*pow(stride, -1, 243)%243)
+        for r in range(729):
+            t0 = arm+stride*((r-arm)*pow(stride, -1, 729)%729)
             n0 = 852989+PERIOD*t0
             delta, rem = divmod(z-n0, common)
             if rem:
                 continue
             lift = delta*inverse%(m//common)
-            t = t0+stride*243*lift
+            t = t0+stride*729*lift
             n = n0+period*lift
-            assert n%m == z and n == 852989+PERIOD*t and t%stride == arm and t%243 == r
-            i = None
-            if d == 11 and r in (53, 150):
-                i, j = (3, 31) if r == 53 else (19, 47)
-                p = (351917033 if r == 53 else 994836521)+1610612736*(t//243)
-            elif d >= 6 and arm == INDEX:
-                i, j, p = 415, 430, VISIT+6291456*t
-            yes = i is not None and i <= h
+            assert n%m == z and n == 852989+PERIOD*t and t%stride == arm and t%729 == r
+            witness = first(t, d)
+            yes = witness is not None and witness[0] <= h
             key = "yes" if yes else "no"
             if key in result:
                 continue
-            info = dict(start=n, index=t, index_mod_243=r, binary_class=int(arm == INDEX))
+            info = dict(start=n, index=t, index_mod_729=r, binary_class=int(arm == INDEX))
             if yes:
+                i, j, p = witness
                 value, paid = walk(n, i)
                 y, fee = walk(p, j)
                 assert 0 < p < n and p%12 == 5 and value == y and fee <= paid+d
@@ -110,8 +135,8 @@ def options(m, z, d, h):
 def windows():
     """Replay all admissible mirror offsets using integer square roots."""
     count = 0
-    for rises in range(156, 173):
-        for excess in range(11):
+    for rises in range(156, 175):
+        for excess in range(12):
             exponent = 156+2*excess-rises
             if exponent < 0:
                 continue
@@ -132,7 +157,7 @@ def windows():
                     x = (3*x+1)//2 if x%2 else x//2
                 assert seen != suffix
                 count += 1
-    print(count, "nontrivial mirror exclusions across rises 156 through 172.")
+    print(count, "nontrivial mirror exclusions across rises 156 through 174.")
 
 
 def receipts():
@@ -141,6 +166,7 @@ def receipts():
         (531441, 516191, 11, 3, {"yes"}), (531441, 59, 11, 18, {"no"}),
         (531441, 59, 11, 19, {"yes"}), (531441, 463703, 11, 414, {"no"}),
         (531441, 463703, 11, 415, {"yes","no"}), (6561, 2246, 11, 20, {"no"}),
+        (531441, 487760, 12, 0, {"yes","no"}), (1594323, 487760, 12, 0, {"yes"}),
         (1, 0, 0, 0, {"no"}), (1, 0, 10, 415, {"yes","no"})):
         assert options(m,z,d,h).keys() == keys
     # At full precision all cells have a definite answer.
@@ -152,10 +178,33 @@ def receipts():
             out = options(m,n%m,11,415)
             yes = x==t or r in (53,150)
             assert out.keys() == ({"yes"} if yes else {"no"})
-    print("10 partial readings and 486 full readings checked.")
+    print("12 partial readings and 486 full readings checked.")
+
+
+def additional():
+    count = 0
+    for q in (0, 1, 137):
+        for r in range(729):
+            t = 729*q+r
+            n = 852989+PERIOD*t
+            _, hits = entrances(n, 19, 12)
+            if r not in EXTRA and r%243 not in (53, 150):
+                assert not hits
+                continue
+            i, j, p = first(t, 12)
+            value, used = walk(n, i)
+            assert p < n and p%12 == 5
+            assert walk(p, j) == (value, used+(12 if r in EXTRA else 11))
+            assert (p, j+19-i, 20 if r in EXTRA else 19) in hits
+            if i:
+                assert not entrances(n, i-1, 12)[1]
+            count += 1
+    assert count == 69 and len(EXTRA)==17
+    print("2,187 starts at twelve. 23 early residues per sweep, including 17 new ones.")
 
 
 def checks():
+    additional()
     windows()
     receipts()
     # Concrete walks, with no fuel cutoff and no symbolic tree.

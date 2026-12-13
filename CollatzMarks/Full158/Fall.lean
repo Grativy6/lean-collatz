@@ -11,7 +11,7 @@ def Inherited (p : ℕ) (r t : ℕ) (i : ℕ) :=
   ∃ m, ((shortcut^[m]) p=Side.high r t ∧ odds m p=odds i p) ∨
     (3*((shortcut^[m]) p)+2=Side.high r t ∧ odds m p+1=odds i p)
 
-theorem back (rise : 2^r ∣ Side.turn t+1) (long : 3 ≤ r) (dl : d ≤ 11)
+theorem back (rise : 2^r ∣ Side.turn t+1) (long : 3 ≤ r) (dl : d ≤ 12)
     (lt : p < Side.home t) (mark : p%12=5)
     (cap : odds i p ≤ 8+r+d) (old : Inherited p r t i) :
     Seen p (Side.home t) d 20 := by
@@ -30,24 +30,24 @@ theorem height_bound (path : 2^r ∣ Side.turn t+1)
 theorem pull (path : 2^r ∣ Side.turn t+1) (long : 156 ≤ r)
     (dst : Side.high r t = 2^78*v)
     (lt : p < Side.home t) (mark : p%12=5)
-    (hit : (shortcut^[i]) p=v) (cost : odds i p ≤ r+19) : Inherited p r t i := by
+    (hit : (shortcut^[i]) p=v) (cost : odds i p ≤ r+20) : Inherited p r t i := by
   have e := Nat.add_sub_of_le (show odds i p ≤ i from count_le ..)
   have norm := (Side.scaled e).2
   rw [hit] at norm
   have rise : 2^r ≤ Side.turn t+1 := Nat.le_of_dvd (Nat.succ_pos _) path
   have gap : 8*p < 5*(Side.turn t+1) := by
     clear * - lt; unfold Side.home at lt; unfold Side.turn; omega
-  have cheap := expensive (k:=5) cost (by omega : 78+5+11 ≤ r) rise gap (height_bound path dst)
+  have cheap := expensive (k:=6) cost (by omega : 78+6+11 ≤ r) rise gap (height_bound path dst)
     (by rw [e]; exact norm :
       2^(odds i p+(i-odds i p))*(v+1) ≤ 3^odds i p*(p+2^(i-odds i p)))
   unfold Inherited
   rw [dst]
-  exact reduce long (by omega) hit (First158.top_div path dst) e (ten cost cheap) cheap
+  exact reduce long (by omega) hit (First158.top_div path dst) e (eleven cost cheap) cheap
 
 theorem transfer (seg : segmentAt r s t) (long : 3 ≤ r) (even : Even s)
     (keep : ∀ b, (shortcut^[b]) p=(collatzStep^[whenAt r s]) (Side.home t) →
-        odds b p ≤ r+19 → Inherited p r t b)
-    (dl : d ≤ 11) (lt : p < Side.home t) (mark : p%12=5) :
+        odds b p ≤ 8+r+d → Inherited p r t b)
+    (dl : d ≤ 12) (lt : p < Side.home t) (mark : p%12=5) :
     Seen p (Side.home t) d (whenAt r s) ↔ Seen p (Side.home t) d 20 := by
   refine ⟨?_, fun yes => yes.extend (by unfold whenAt; omega)⟩
   obtain ⟨dst,cost⟩ := fall_at seg
@@ -69,8 +69,8 @@ theorem transfer (seg : segmentAt r s t) (long : 3 ≤ r) (even : Even s)
   exact back seg.1 long dl lt mark le (keep b hit (by omega))
 
 theorem through_78 (seg : segmentAt r 78 t) (long : 156 ≤ r)
-    (dl : d ≤ 11) (lt : p < Side.home t) (mark : p%12=5) :
+    (dl : d ≤ 12) (lt : p < Side.home t) (mark : p%12=5) :
     Seen p (Side.home t) d (whenAt r 78) ↔ Seen p (Side.home t) d 20 :=
-  transfer seg (by omega) (by decide) (fun _ => pull seg.1 long (fall_at seg).1 lt mark) dl lt mark
+  transfer seg (by omega) (by decide) (fun _ hit cap => pull seg.1 long (fall_at seg).1 lt mark hit (by omega)) dl lt mark
 
 end CollatzMarks.Full158
