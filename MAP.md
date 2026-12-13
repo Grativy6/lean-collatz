@@ -83,7 +83,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Cycle certificate](docs/CYCLE-GATE.md) | [Short blocks](CollatzMarks/BlockCover.lean), [power comparisons](CollatzMarks/PowerCheck.lean), [period](CollatzMarks/Cycle.lean), [turns](CollatzMarks/Turns.lean), [minimum](CollatzMarks/CycleGate.lean), [gate count](CollatzMarks/GateCount.lean) and [ordinary clock](CollatzMarks/OrdinaryPeriod.lean). |
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
-13 December 2026. The clock and prefix results are local research under Chris’s ongoing goal. Both Python controls are in the verification driver.
+13 December 2026. Hearthline for Chris Pang. The [direct](scripts/direct_spectrum.py) and [moving](scripts/moving_cut.py) readers are included in the verification driver. The [standalone clock examples](https://github.com/Grativy6/lean-peaches/tree/main/examples/clocks) give a second way to explore the questions.
 
 ## Unresolved
 

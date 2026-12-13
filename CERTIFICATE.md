@@ -26,6 +26,14 @@ The interval covers exactly one period of this workbench's residue table. Indepe
 
 ## What holds beyond the interval
 
+[Four complete progressions](docs/WHOLE-ADDRESSES.md) reduce the earlier count of 44,074 parent addresses to **44,070**. Split each into 729 ternary refinements. The [direct test](docs/DIRECT-SPECTRUM.md) and the [first three target steps](docs/MOVING-CUT.md) together exclude 882,239 of 32,127,030 refined classes as possible least failing checkpoints. Every parent still has surviving refinements. The finite bound above is unchanged.
+
+For a short replay, compare the opposite answers from the same partial reading.
+
+```sh
+python3 -B scripts/moving_cut.py --remainder 6653
+```
+
 The [subsequent handoff certificate](docs/AFTER-SEVEN.md) keeps this finite bound and refines the least-failure count to **44,074**. It includes a reader that returns an actual smaller seventeen index and verifies the two meeting times.
 
 Two starts twelve apart give a small example. Both `321 + 512q` and `309 + 512q` reach **`17 + 27q` in twelve ordinary steps**, for every natural `q`. More generally, each of 77 certified routes joins an entire family to smaller checkpoints. Together they remove **112,330** of the previous **157,027** possible addresses of the smallest failing checkpoint. The remaining **44,697** are residue classes modulo 4,478,976, each with infinitely many members. The finite certificate settles their first positive representatives. [Route semantics](CollatzMarks/Route.lean) · [Witnesses and checked count](CollatzMarks/RouteData.lean) · [Reproduce the search](scripts/find_routes.py)
