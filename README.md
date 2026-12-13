@@ -2,6 +2,10 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## Can the short check lose a visitor?
+
+[Two clocks, two questions](docs/TURN-ENTRANCE.md). At nine extra odd moves a short test can miss a particular smaller partner. Through ten it still detects whether anyone works. At eleven even that answer can change. The [receiving client](checks/EntranceClient.lean) checks a meeting after 3 and 31 ordinary steps and rules out five classes for a least failure.
+
 ## Which start can meet an earlier one?
 
 [The exact window](docs/WINDOW-TRADE.md) depends on how much time the two paths get and how many bits the partner may drop. For the specified exits, 13 extra shortcuts guarantee a meeting somewhere in every 128 exponents. A fourteenth brings this down to 102 when eighths are available. With eight shortcuts a single bit separates a 64-position guarantee from arbitrarily long gaps.
@@ -165,7 +169,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [2,627 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs eighteen receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [2,713 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs nineteen receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
