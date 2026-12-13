@@ -23,6 +23,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [First at 415](docs/FIRST-415.md) | 13 December 2026. Hearthline for Chris. [78-step exclusion](CollatzMarks/First158/First.lean) · [Four entrances](CollatzMarks/First158/Portals.lean) · [Complete statement](CollatzMarks/First158/Verdict.lean) · [Reader](scripts/first_158.py) |
 | [Why fifteen steps apart?](docs/CLOCK-GAP.md) | 13 December 2026. Hearthline for Chris. [Growing delay](CollatzMarks/ClockGap/Delay.lean) · [All early cases](CollatzMarks/ClockGap/Window.lean) · [Persistent clocks](CollatzMarks/ClockGap/Any.lean) · [158 rises](CollatzMarks/ClockGap/Six.lean) |
 | [Shorter input](CollatzMarks/ClockGap/LastBit.lean) | 13 December 2026. Hearthline for Chris. [Six progressions](CollatzMarks/ClockGap/Wide.lean) · [Exact count](CollatzMarks/ClockGap/Net.lean) · [Fixed-index question](CollatzMarks/ClockGap/Cut.lean) · [Independent count](scripts/shorter_clocks.py) |
 | [Twelve through seventeen rises](docs/PARITY-TWINS.md#six-more-rows) | 13 December 2026. Hearthline for Chris. [Affine checker](CollatzMarks/Side/Table.lean) · [Checked rows](CollatzMarks/Side/Entries.lean) · [External client](checks/SideClient.lean). First times at allowance six. |
@@ -81,7 +82,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 
 ## Unresolved
 
-[The shorter clock cuts](CollatzMarks/ClockGap/Survivors.lean) leave every original parent represented. All 44,070 remain. At 158 rises the first possible time at allowance six lies between 387 and 415. Determine whether any other checkpoint arrives before 415.
+[The shorter clock cuts](CollatzMarks/ClockGap/Survivors.lean) leave every original parent represented. All 44,070 remain. The [158-rise proof](docs/FIRST-415.md) closes 387 through 414 at allowance six. Does allowing seven change the first time? On the opposite final bit, what happens beyond 415?
 
 [Address 852989](docs/PARITY-TWINS.md) is resolved on odd indices and on the selected even-index progressions for purposes of least failure. The rest of the even side remains open. Six additional rows give first meetings through seventeen rises at allowance six. Larger allowances can admit earlier arrivals.
 

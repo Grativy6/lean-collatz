@@ -135,9 +135,10 @@ corner. Even without a visitor time limit, its first meeting is at
 415 for allowances 6 through 239. The [return argument](../CollatzMarks/ClockGap/Loop.lean)
 uses the long halving block still ahead. Coming back to the meeting
 value would require more odd updates than the budget permits.
-For **any** smaller checkpoint at allowance six, the current interval
-is **387 through 415 inclusive**. The lower bound 387 applies to
-the original clock. The 9257 route supplies the upper bound.
+The original proof put the first time with **any** smaller checkpoint
+at allowance six between 387 and 415 inclusive. The [later
+exclusion and uniqueness proof](FIRST-415.md) closes that gap.
+The first time is **415** and the only possible visitor arrives at 430.
 
 ## How much of the start matters?
 
@@ -146,8 +147,8 @@ bits of t. Its 415/430 meeting requires only **238**. Given the
 first 237 low bits of that class, the next bit decides whether
 this clock alignment begins at 415. All 240 higher bits previously
 specified can vary freely. This shorter proof gives a smaller partner
-on a much wider progression. The first-time bounds above retain
-their own hypotheses.
+on a much wider progression. The new minimum and uniqueness result at allowance six
+also applies across the 238-bit class.
 [Last bit](../CollatzMarks/ClockGap/LastBit.lean) ·
 [External client](../checks/ClockGapClient.lean)
 
