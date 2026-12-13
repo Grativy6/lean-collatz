@@ -23,6 +23,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [Which visitor meets the target?](docs/NEIGHBOR.md) | 13 December 2026. Hearthline for Chris. [Two clocks](CollatzMarks/Neighbor/Clocks.lean) · [32 more plans](CollatzMarks/Neighbor/Plans.lean) · [Count](CollatzMarks/Neighbor/Final.lean) · [Client](checks/NeighborClient.lean). The common-rule question for the thirteen indices at 231,413 is settled. |
 | [The seventh tick](docs/SEVENTH.md) | 13 December 2026. Hearthline for Chris. [Routes](CollatzMarks/Seventh/Seventh.lean) · [Population](CollatzMarks/Seventh/Census.lean) · [Fourteen survivors](CollatzMarks/Seventh/Fourteen.lean) · [Extra price](CollatzMarks/Seventh/Extra.lean) · [Client](checks/SeventhClient.lean). |
 | [First visits at five and six](docs/FIFTH-SIXTH.md) | 13 December 2026. Hearthline for Chris. [Classification](CollatzMarks/Fifth/Read.lean) · [Counts](CollatzMarks/Fifth/Count.lean) · [Sharp modulus](CollatzMarks/Fifth/Sharp.lean) · [Prior route](CollatzMarks/Fifth/Earlier.lean) · [Client](checks/FifthClient.lean). |
 | [Tick four](docs/FOURTH-TICK.md) | 13 December 2026. Hearthline for Chris. [Tree reduction](CollatzMarks/Fourth/Short.lean) · [Census](CollatzMarks/Fourth/Census.lean) · [Changed readings](CollatzMarks/Fourth/Records.lean) · [Client](checks/FourthClient.lean). 648,630 new exclusions. |
@@ -92,7 +93,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 
 ## Unresolved
 
-[The seventh tick](CollatzMarks/Seventh/Exit.lean) leaves 30,588,173 classes at price twelve. The extra test at 231,413 excludes one more whole refinement. The first unanswered question there is whether all thirteen remaining refinements can be cleared by a common rule. At 361, deciding whether price fourteen suffices takes less information than recovering the exact minimum.
+[Adaptive meetings](CollatzMarks/Neighbor/Exit.lean) leave 42,636 parents and 29,600,332 refinements. Every remaining parent has a survivor at each fixed depth. Which other families have smaller checkpoints on every possible exit? For the former 231,413 question see [the two clock formulas](docs/NEIGHBOR.md).
 
 [Six ticks](CollatzMarks/Fifth/Exit.lean) leave 30,595,970 refinements, with the same 33,663 parents touched. The seventh tick already matters to one earlier exclusion. Which of its routes are new on the live grid?
 

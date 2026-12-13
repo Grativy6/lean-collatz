@@ -2,6 +2,10 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## Let the meeting time depend on the start
+
+[Two smaller visitors](docs/NEIGHBOR.md) settle the entire 231,413 family. Together with 32 more routes, they exclude 1,434 whole classes of potential least failures. Try `python3 -B scripts/neighbor.py --target 231413` to replay the meeting at 370,696. [Lean client](checks/NeighborClient.lean)
+
 ## What changes at seven?
 
 [The seventh tick](docs/SEVENTH.md) rules out 7,797 more refined classes under the twelve-extra-odd-move limit. Only fourteen refinements remain at address 231,413. One of those clears completely at price fourteen. Try `python3 -B scripts/seventh_tick.py --target 4541441` or [inspect the Lean client](checks/SeventhClient.lean).

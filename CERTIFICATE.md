@@ -34,6 +34,8 @@ The [next two ticks](docs/FIFTH-SIXTH.md) exclude another 191 refinements for a 
 
 The [seventh tick](docs/SEVENTH.md) adds 7,797 at price twelve. At 231,413 a further refinement clears at price fourteen, leaving 30,588,172 on the original grid after this targeted extension. [The coverage statement](CollatzMarks/Seventh/Exit.lean) keeps the finer partial exclusions too.
 
+[Adaptive meetings](docs/NEIGHBOR.md) exclude 1,434 whole parents. The combined test leaves **42,636 parents** with **29,600,332 refinements**. [The overlap proof](CollatzMarks/Neighbor/Final.lean) subtracts the one refinement already cleared at price fourteen. The deadline can now depend on the input. [The remaining condition](CollatzMarks/Neighbor/Exit.lean) still quantifies over every index in a surviving progression.
+
 For a short replay, compare the opposite answers from the same partial reading.
 
 ```sh
