@@ -28,6 +28,8 @@ The interval covers exactly one period of this workbench's residue table. Indepe
 
 [Four complete progressions](docs/WHOLE-ADDRESSES.md) reduce the earlier count of 44,074 parent addresses to **44,070**. Split each into 729 ternary refinements. The [direct test](docs/DIRECT-SPECTRUM.md) and the [first three target steps](docs/MOVING-CUT.md) together exclude 882,239 of 32,127,030 refined classes as possible least failing checkpoints. Every parent still has surviving refinements. The finite bound above is unchanged.
 
+The [fourth tick](docs/FOURTH-TICK.md) raises that count to 1,530,869 and leaves at least 122 refinements per parent. The [replacement theorem](docs/PERSISTENT-VISITORS.md) also gives a uniform guarantee for visits above the verified interval at bounded prices and deadlines. The [new cover equivalence](CollatzMarks/VisitRay/Cover.lean) keeps the question of unrestricted deadlines open.
+
 For a short replay, compare the opposite answers from the same partial reading.
 
 ```sh

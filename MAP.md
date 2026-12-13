@@ -23,6 +23,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [Tick four](docs/FOURTH-TICK.md) | 13 December 2026. Hearthline for Chris. [Tree reduction](CollatzMarks/Fourth/Short.lean) · [Census](CollatzMarks/Fourth/Census.lean) · [Changed readings](CollatzMarks/Fourth/Records.lean) · [Client](checks/FourthClient.lean). 648,630 new exclusions. |
+| [Persistent visitors](docs/PERSISTENT-VISITORS.md) | 13 December 2026. Hearthline for Chris. [Replacement](CollatzMarks/VisitRay/Replacement.lean) · [Margin](CollatzMarks/VisitRay/Floor.lean) · [17](CollatzMarks/VisitRay/Seventeen.lean) · [Cover](CollatzMarks/VisitRay/Cover.lean). |
 | [The sixth tick](docs/VISIT-RAYS.md) | 13 December 2026. Hearthline for Chris. [Uniform period](CollatzMarks/VisitRay/Period.lean) · [Exception](CollatzMarks/VisitRay/Exception.lean) · [Client](checks/SixTicks.lean). Zero allowance first defeats every positive modulus at tick six. |
 | [First three target steps](docs/MOVING-CUT.md) | 13 December 2026. Hearthline for Chris. [Moving visits](CollatzMarks/MovingCut/Three.lean) · [Counts](CollatzMarks/MovingCut/Census.lean) · [Precision](CollatzMarks/MovingCut/Modulus.lean) · [Fixed inputs](CollatzMarks/MovingCut/Exit.lean) · [Reader](scripts/moving_cut.py) |
 | [Direct visits across the grid](docs/DIRECT-SPECTRUM.md) | 13 December 2026. Hearthline for Chris. [Grid](CollatzMarks/Across/Grid.lean) · [Any binary prefix](CollatzMarks/Across/Opposite.lean) · [Three minima](CollatzMarks/Across/Three.lean) · [Remaining target](CollatzMarks/Across/Exit.lean) · [Reader](scripts/direct_spectrum.py) |
@@ -87,6 +89,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 13 December 2026. Hearthline for Chris Pang. The [direct](scripts/direct_spectrum.py) and [moving](scripts/moving_cut.py) readers are included in the verification driver. The [standalone clock examples](https://github.com/Grativy6/lean-peaches/tree/main/examples/clocks) give a second way to explore the questions.
 
 ## Unresolved
+
+[Tick four](CollatzMarks/Fourth/Exit.lean) leaves 30,596,161 classes. A proof that every fixed index eventually exits would resolve the ordinary conjecture. Can later deadlines remove a whole parent? Does the visitor replacement argument extend beyond the established margins?
 
 [Three target ticks](CollatzMarks/MovingCut/Exit.lean) leave 31,244,791 of 32,127,030 classes. Each parent retains a survivor at every finite binary depth. Determine what further movement can exclude without imposing a visitor-clock cap.
 

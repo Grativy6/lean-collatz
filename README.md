@@ -2,6 +2,12 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## What does the fourth tick buy?
+
+[One more target tick](docs/FOURTH-TICK.md) excludes **648,630 more** possible least-failure classes at twelve extra odd moves. It leaves 30,596,161 of 32,127,030 refinements. All 44,070 parents still have survivors. Try `python3 -B scripts/fourth_cut.py --target 4495481`.
+
+[Two routes from 5 to 1](docs/PERSISTENT-VISITORS.md) give opposite results when lifted alongside 17. Above the verified floor, a successful visitor can always be replaced by one that stays smaller throughout the matched progression for deadlines through 610 and allowances through 305.
+
 ## When can one small exception spoil every modulus?
 
 [The sixth tick](docs/VISIT-RAYS.md) is the first such deadline with zero extra odd moves. For checkpoints above 5 the modulus 128 suffices. Include 5 itself and no positive modulus suffices. The general proof gives eventual periodicity for every fixed deadline and allowance.
