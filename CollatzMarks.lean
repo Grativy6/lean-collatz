@@ -77,3 +77,4 @@ import CollatzMarks.FourGuests.Minimum
 import CollatzMarks.SievePath.Screen
 import CollatzMarks.ClockGap.Survivors
 import CollatzMarks.MovingCut.Exit
+import CollatzMarks.VisitRay.Exception

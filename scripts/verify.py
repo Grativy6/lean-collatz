@@ -79,7 +79,8 @@ def main():
                    "SecondClient", "HalvingClient", "SpareClient", "BeyondClient", "FiveExitClient",
                    "ForkClient", "MinusFiveClient", "GuestClient", "BridgeClient",
                    "ClimbClient", "ExactCount", "LocalFloorClient", "HorizonClient", "SideClient",
-                   "ClockGapClient", "First158Client", "AllowanceClient", "DirectSpectrum", "MovingCutClient"):
+                   "ClockGapClient", "First158Client", "AllowanceClient", "DirectSpectrum", "MovingCutClient",
+                   "SixTicks"):
         subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", f"checks/{client}.lean"],
                        cwd=ROOT, check=True)
     if args.upstream:
