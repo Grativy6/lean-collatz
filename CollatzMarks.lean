@@ -70,3 +70,4 @@ import CollatzMarks.Mixed.OnlySplit
 import CollatzMarks.Second.Together
 import CollatzMarks.Halving.Components
 import CollatzMarks.Spare.Trit
+import CollatzMarks.Beyond.Logarithm
