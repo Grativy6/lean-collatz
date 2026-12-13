@@ -2,6 +2,74 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## Two clocks, 29 steps apart
+
+[Arbitrarily late first meetings](docs/PAIRED-DELAY.md). For every k ≥ 0, arbitrarily large starts wait exactly 12k+41 steps for a qualifying visitor, even with a logarithmic allowance of extra odd moves. A smaller partner takes 12k+12 steps. [Try step 41](checks/BeyondClient.lean).
+
+## One more halving
+
+[Counting smaller visitors](docs/VISITORS.md). Across five ternary labels on specified climbs the ninth extra odd move buys a unique arrival. The tenth can add a second visitor without changing the yes or no. See [the two-clock example](checks/SpareClient.lean).
+
+[Two starts agree on eleven bits and nine trits](docs/HALVING.md). One gets a smaller visitor on the twentieth tick. The other does not. A single bit from the second peak settles that question across an infinite family. Reading from the original start can require arbitrarily many low bits.
+
+## After the first turn
+
+[The second climb](docs/SECOND-RISE.md) gives fourteen ternary labels where continuing can recover a missed visitor at twelve extra odd moves. One more route already had a successful answer. The [receiving client](checks/SecondClient.lean) tests a concrete pair that agrees on all twelve trits.
+
+[Steps 94, 95 and 96](docs/STEP-95.md). For 27 + 2^59 · 3^d the first qualifying visitor arrives at 95 for all sufficiently large d, even allowing the integer base-three logarithm of the start plus any fixed number of extra odd moves. The first drop is at 96.
+
+## One exception in 531,441
+
+[The twelfth extra odd move](docs/TWELFTH.md) changes what a receiver needs. At exactly one twelve-trit reading, 506,529, a single binary digit decides whether a smaller visitor can get in before the clock runs out. [Check the two actual starts](checks/DepthClient.lean).
+
+## Can the short check lose a visitor?
+
+[Two clocks, two questions](docs/TURN-ENTRANCE.md). At nine extra odd moves a short test can miss a particular smaller partner. Through ten it still detects whether anyone works. At eleven even that answer can change. The [receiving client](checks/EntranceClient.lean) checks a meeting after 3 and 31 ordinary steps and rules out five classes for a least failure.
+
+## Which start can meet an earlier one?
+
+[The exact window](docs/WINDOW-TRADE.md) depends on how much time the two paths get and how many bits the partner may drop. For the specified exits, 13 extra shortcuts guarantee a meeting somewhere in every 128 exponents. A fourteenth brings this down to 102 when eighths are available. With eight shortcuts a single bit separates a 64-position guarantee from arbitrarily long gaps.
+
+## An unbounded family of quarter returns
+
+Fix any positive odd u. Among every 128 consecutive nonnegative exponents d, some start 2^(d+2) · u − 1 meets its own integer quarter. [See the proof](docs/QUARTER-RETURN.md) or run `python3 -B scripts/replay_children.py --example`. A second argument and five paired tests lower the [current first-pair bound](checks/QuarterCensus.lean) to 9,346,063 labels per period of 2,293,235,712.
+
+## Which child is still open?
+
+[One more binary digit](docs/CHILD-GRID.md) removes 818,676 child labels. The first child table gives an upper bound of 9,347,178 addresses per period of 2,293,235,712. Whenever precisely one side remains, the binary row tells us which side. [Try the small example](checks/ChildExample.lean) with `python3 -B scripts/replay_children.py --example`.
+
+## Two classes or a million and one?
+
+For every start 262,144q + 244,735 a smaller partner exists. [Which digit helps?](docs/WHICH-DIGIT.md) proves that the original four moves can cover all residue classes of q exactly for even moduli. A new move covers the whole family at once. It lowers the [first-pair bound](docs/MIXED-CELLS.md) by 1,117 labels.
+
+## Can a single route serve the whole family?
+
+[Three targets suffice](docs/THREE-TARGETS.md) for the original four-letter language. One switch always suffices when a word exists. No word works on 4q + 3, although 3 itself reaches 1 in seven ordinary steps.
+
+## Which switch can stay?
+
+[Two routes from 897](docs/CLOCK-ORDER.md) have the same totals but require different choices. Every finite chain of live switches and shortcut meetings reduces to at most one switch. Within one band, the maximum running clock difference picks a valid site. If a switch is necessary at the recorded times, this site is unique.
+
+## A two-step handoff
+
+Every 262,144q + 19,455 has a smaller partner even though no fixed pair of search deadlines always finds one. [Joining observations](docs/RELAY.md) saves two steps per path and gives a second certificate. The [combined filter](docs/MIXED-CELLS.md) leaves at most 5,082,927 labels per 1,146,617,856.
+
+## A guaranteed meeting with no fixed deadline
+
+Every start of the form 32,768q + 26,367 meets a smaller start. No fixed pair of search deadlines always finds one there. [The time formulas and proof](docs/MIXED-CELLS.md) also describe the starting point of the combined filter.
+
+## What changes if we allow one extra odd move?
+
+[The paths from 14 and 15 meet at 40](docs/PAIR-ARRIVAL.md). On a whole family, one extra odd move can change the first contact time from 11 to 0 or 9. The first 5-modulo-12 contact stays at 12. [The filter](CollatzMarks/PairArrival/Survivor.lean) retains at least one label at every finite resolution.
+
+## When two more steps help
+
+[The first new exception](docs/EXTRA-TIME.md) needs exactly 44 steps on the smaller path. A separate seven-digit test narrows the first failed pair to at most 5,881,925 labels per 1,146,617,856. The [kernel census](checks/IncomingCensus.lean) runs separately.
+
+## What happens when the step-34 test misses?
+
+The second worked example finds a smaller 5-modulo-12 checkpoint at 180, one step before its own first drop. [An exact decision rule](docs/FIRST-CHECKPOINT.md) describes all earlier exceptions on a progression through that start.
+
 ## A smaller partner at step 34, a drop at step 42
 
 A trajectory can join a smaller start's path any prescribed number of ordinary steps before its own first drop. [The example, proof and refined count](docs/AFTER-TURN.md) show why the choice of clock matters.
@@ -121,7 +189,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and ten arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [1,851 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs eight receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,227 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs twenty-four receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 

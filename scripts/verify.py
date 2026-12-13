@@ -50,7 +50,8 @@ def main():
     print("Finite Python preflight matches the supplied receipt.", flush=True)
 
     for reader in ("short_return", "meeting_cost", "long_return", "fixed_meeting",
-                   "rise_price", "fixed_rise", "exit_budget", "pair_map", "interval_map", "after_turn"):
+                   "rise_price", "fixed_rise", "exit_budget", "pair_map", "interval_map",
+                   "after_turn", "arrival", "mixed_hints", "child_grid"):
         subprocess.run([sys.executable, "-B", f"scripts/{reader}.py", "--check"],
                        cwd=ROOT, check=True)
 
@@ -70,7 +71,10 @@ def main():
     subprocess.run(["lake", "env", "leanchecker", "--verbose", "CollatzMarks"],
                    cwd=ROOT, env=checker_env, check=True)
     for client in ("Certificate", "AlternateClient", "RiseClient", "FixedRiseClient", "ExitClient",
-                   "PairMapClient", "IntervalClient", "AfterTurnClient"):
+                   "PairMapClient", "IntervalClient", "AfterTurnClient", "FirstCheckpoint",
+                   "ArrivalClient", "MixedClient", "RelayClient", "PhaseClient", "WordClient",
+                   "JumpClient", "ChildExample", "QuarterClient", "SpectrumClient", "EntranceClient", "DepthClient",
+                   "SecondClient", "HalvingClient", "SpareClient", "BeyondClient"):
         subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", f"checks/{client}.lean"],
                        cwd=ROOT, check=True)
     if args.upstream:

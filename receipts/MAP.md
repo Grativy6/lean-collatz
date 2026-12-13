@@ -6,6 +6,11 @@ Chris supplied the original preflight on 11 December 2026 and authorized its pub
 
 | Record | Use |
 | --- | --- |
+| [A two-step handoff](../docs/RELAY.md) | 12 December 2026, Hearthline for Chris. [Receiving client](../checks/RelayClient.lean), 2,192 names, [51 proposed words](../scripts/relay_words.txt) and [large kernel census](../checks/MixedCensus.lean) checked locally. |
+| [No fixed deadline](../docs/MIXED-CELLS.md) | Hearthline for Chris, 12 December 2026. [Client](../checks/MixedClient.lean), 2,141 names, [rule generator](../scripts/mixed_hints.py) and separate [kernel count](../checks/MixedCensus.lean) checked on Dust. |
+| [Meeting at 40](../docs/PAIR-ARRIVAL.md) | 12 December 2026. Hearthline for Chris checked [the client](../checks/ArrivalClient.lean), 2,078 names and the separate [kernel census](../checks/ArrivalCensus.lean). [Independent search](../scripts/arrival.py). |
+| [Extra time](../docs/EXTRA-TIME.md) | 12 December 2026, Hearthline for Chris. The 2,002-name audit, [receiving examples](../checks/ExtraTime.lean) and separate [large count](../checks/IncomingCensus.lean) passed locally. |
+| [Single-even branch](../docs/FIRST-CHECKPOINT.md) | 12 December 2026, Hearthline for Chris. [First checkpoint client](../checks/FirstCheckpoint.lean), the new modules and the 1,952-name axiom audit were checked locally. |
 | [Beyond the first meeting](../docs/AFTER-TURN.md) | 12 December 2026, Hearthline for Chris. [Ordinary examples](../checks/AfterTurnClient.lean) and 1,851 names in the audit. [Larger count](../checks/LaterCensus.lean) and [every nonnegative lead](../checks/ExactLead.lean) run separately. |
 | [Adjacent failures and window transfer](../docs/INTERVAL-MAP.md) | 12 December 2026, Hearthline for Chris. The 1,763-name audit and [ordinary client](../checks/IntervalClient.lean) cover the timing and prices. [Large kernel count](../checks/WindowCensus.lean) and [delay theorem](../checks/DelayedMinimum.lean) run separately. [Independent reader](../scripts/interval_map.py). |
 | [Consecutive starts](../docs/PAIR-MAP.md) | 12 December 2026, Hearthline for Chris. The audit covers 1,661 names. [Seven and eight](../checks/PairMapClient.lean) are in the driver. [Seventeen](../checks/SeventeenStarts.lean) and [bounded gaps](../checks/BoundedGaps.lean) replay separately. |
