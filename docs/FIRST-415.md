@@ -132,6 +132,7 @@ examples. The Lean proof supplies the universal quantifiers.
 ## Unresolved
 
 The result fixes the first time on the positive arm at allowance six.
-It does not determine the first time there for a larger allowance,
-or prove that every member of address 852989 reaches a smaller
-checkpoint. The 44,070-address count remains unchanged.
+The [extension to larger allowances](ALLOWANCE.md) gives an exact
+time when the ternary condition holds and shows why it matters.
+The remaining members of address 852989 still need a general
+argument. The 44,070-address count remains unchanged.

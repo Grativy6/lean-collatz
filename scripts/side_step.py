@@ -119,11 +119,14 @@ def report(r, allowance, lift=0):
     # six extra rows for rises 12 through 17 are included in it.
     if allowance == 6 and s > 12:
         result["excluded_through"] = max(result["excluded_through"],base+12)
-    first = (r<=11 or (allowance==6 and (s<=12 or r==158))
+    first = (r<=11 or r==158 or (allowance==6 and s<=12)
              or result["excluded_through"]+1==steps)
     if r==158:
         assert (steps, time, used, paid) == (415, 430, 166, 172)
+        # The generator already enforces the ternary tag for this budget.
+        assert (32*t+3) % 3**(allowance-6) == 0
         result["unique_checkpoint_at_allowance_six"] = p
+        result["unique_checkpoint_at_requested_allowance"] = p
     if s<=12 or r==158:
         result["least_allowance_at_witness"] = 6 if gap==s else 0
     assert result["excluded_through"] < steps
@@ -231,8 +234,10 @@ def checks():
     assert (case["first_meeting"],case["excluded_through"],
             case["witnessed_at"],case["checkpoint_steps"]) == (415,414,415,430)
     assert (case["least_allowance_at_witness"], case["unique_checkpoint_at_allowance_six"]) == (6,case["checkpoint"])
-    higher = report(158,7)
-    assert higher["first_meeting"] is None and higher["witnessed_at"]==415
+    for allowance in (7, 11, 137, 415):
+        higher = report(158, allowance)
+        assert (higher["first_meeting"], higher["excluded_through"]) == (415, 414)
+        assert higher["unique_checkpoint_at_requested_allowance"] == higher["checkpoint"]
     tests = 0
     for r in [*range(3,28),37,44,137,158,256,512]:
         for a in (6,7,10,25,137):

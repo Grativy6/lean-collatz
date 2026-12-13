@@ -53,7 +53,7 @@ def main():
                    "rise_price", "fixed_rise", "exit_budget", "pair_map", "interval_map",
                    "after_turn", "arrival", "mixed_hints", "child_grid", "read_climbs", "read_prefixes",
                    "whole_addresses", "phase_floor", "clock_intersection", "side_step",
-                   "shorter_clocks", "first_158"):
+                   "shorter_clocks", "first_158", "allowance"):
         subprocess.run([sys.executable, "-B", f"scripts/{reader}.py", "--check"],
                        cwd=ROOT, check=True)
 
@@ -79,7 +79,7 @@ def main():
                    "SecondClient", "HalvingClient", "SpareClient", "BeyondClient", "FiveExitClient",
                    "ForkClient", "MinusFiveClient", "GuestClient", "BridgeClient",
                    "ClimbClient", "ExactCount", "LocalFloorClient", "HorizonClient", "SideClient",
-                   "ClockGapClient", "First158Client"):
+                   "ClockGapClient", "First158Client", "AllowanceClient"):
         subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", f"checks/{client}.lean"],
                        cwd=ROOT, check=True)
     if args.upstream:

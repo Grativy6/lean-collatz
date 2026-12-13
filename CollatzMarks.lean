@@ -76,4 +76,4 @@ import CollatzMarks.MinusFive.Bridge
 import CollatzMarks.FourGuests.Minimum
 import CollatzMarks.SievePath.Screen
 import CollatzMarks.ClockGap.Survivors
-import CollatzMarks.First158.Verdict
+import CollatzMarks.Allowance.Precision
