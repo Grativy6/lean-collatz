@@ -23,8 +23,9 @@ theorem equal_after_eight (q : ℕ) (tag : q%64=46) :
   rw [show 8=7+1 by decide,oddMoves,y,x,oddUpdate,if_neg (by omega)]
 
 theorem scene (chain : Chain n (pairs k) x) (high : 9≤k) (tag : x%2048=1477) :
-    Scene n k x (18*(x/2048)+13) 9 :=
-  ⟨chain,.inr (.inr (.inl ⟨rfl,high⟩)),by norm_num;omega,.inl (by omega)⟩
+    Scene n k x (18*(x/2048)+13) ⟨9,2,71,233,4,9⟩ :=
+  ⟨chain,high,by omega,by norm_num [code];omega,
+    .inl (by omega),by decide +kernel⟩
 
 theorem reach (chain : Chain n (pairs k) x) (tag : x%2048=1477) :
     (collatzStep^[12*k+12]) n=18*(x/2048)+13 ∧

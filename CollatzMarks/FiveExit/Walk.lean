@@ -5,12 +5,12 @@ shortcut after x. Keep its ordinary odd count when prepending
 steps. All remaining paths obey one estimate. -/
 namespace CollatzMarks.FiveExit
 open Reverse Thin
-variable {l p x y z a h u v : ℕ}
+variable {t : Cut} {p x y z a h u v : ℕ}
 
-def Known (p x a : ℕ) := ∃ j, 2*(collatzStep^[j]) p=3*x+1 ∧ oddMoves p j<a
+def Known (t : Cut) (p x a : ℕ) := ∃ j, 2*(collatzStep^[j]) p=3*x+1 ∧ oddMoves p j+t.turns≤a+1
 
-theorem Known.back (yes : Known (shortcut p) x a) :
-    Known p x (a+oddUpdate p) := by
+theorem Known.back (yes : Known t (shortcut p) x a) :
+    Known t p x (a+oddUpdate p) := by
   obtain ⟨i,eq,price⟩ := yes
   obtain ⟨fee,go⟩ := Incoming.profile_bill 1 p
   have first : odds 1 p=oddUpdate p := by simp [odds,shortcutProfile]
@@ -20,8 +20,8 @@ theorem Known.back (yes : Known (shortcut p) x a) :
   · rw [Nat.add_comm,Function.iterate_add_apply,go,eq]
   rw [oddMoves_add,go,fee];omega
 
-theorem Good.back (yes : Good l u (shortcut p) a h)
-    (step : 3^(oddUpdate p)*v=2*u) : Good l v p (a+oddUpdate p) (h+1) := by
+theorem Good.back (yes : Good t u (shortcut p) a h)
+    (step : 3^(oddUpdate p)*v=2*u) : Good t v p (a+oddUpdate p) (h+1) := by
   obtain ⟨live,price⟩ := yes
   by_cases par : p%2=0
   · rw [oddUpdate,if_pos par,pow_zero,one_mul] at step
@@ -47,26 +47,30 @@ theorem Good.back (yes : Good l u (shortcut p) a h)
     _ ≤ _ := Nat.mul_le_mul_left _ price
     _ = _ := by ring
 
-theorem audit (allowed : Allowed l) (exit : 2*2^l*z=9*x+19) (long : l≤h)
-    (hit : (shortcut^[h]) p=z) (tag : 115*2^l*z=3^(odds h p)*u+71) :
-    Good l (2^(h-l)*u) p (odds h p) h ∨ Known p x (odds h p) := by
+theorem audit (allowed : t.tree t.width 0 0 0=true)
+    (exit : 2*(115*2^t.width*z)=3^t.turns*Beyond.code x+2*t.offset)
+    (long : t.width≤h)
+    (hit : (shortcut^[h]) p=z) (tag : 115*2^t.width*z=3^(odds h p)*u+t.offset) :
+    Good t (2^(h-t.width)*u) p (odds h p) h ∨ Known t p x (odds h p) := by
   induction h,long using Nat.le_induction generalizing p u with
   | base =>
     rw [←hit] at tag
     rw [Nat.sub_self,pow_zero,one_mul]
     rcases entry allowed tag with ok|⟨one,eq⟩
     · exact .inl ok
-    rw [one,hit,eq] at tag
-    rw [Nat.mul_assoc 115] at tag
-    rw [Nat.mul_assoc 2] at exit
-    exact .inr ⟨0,by rw [Function.iterate_zero_apply];omega,by rw [one,oddMoves];decide⟩
+    rw [hit,eq] at tag
+    rw [tag,←one,pow_succ,Nat.mul_add 2,←Nat.mul_assoc, Nat.mul_comm 2 (3^_),Nat.mul_assoc,
+      Nat.mul_assoc, Nat.add_left_inj] at exit
+    have same := Nat.eq_of_mul_eq_mul_left (by positivity : 0<3^(odds t.width p)) exit
+    unfold Beyond.code at same
+    exact .inr ⟨0,by rw [Function.iterate_zero_apply];omega,by rw [oddMoves];omega⟩
   | succ h li ih =>
     have price : odds (h+1) p=odds h (shortcut p)+oddUpdate p := rfl
     rw [Function.iterate_succ_apply] at hit
     rw [price,pow_add,Nat.mul_assoc (3^_)] at tag
     rw [price]
     rcases ih hit tag with ok|seen
-    · exact .inl (ok.back (by rw [show h+1-l=h-l+1 by omega,pow_succ'];ring))
+    · exact .inl (ok.back (by rw [show h+1-t.width=h-t.width+1 by omega,pow_succ'];ring))
     exact .inr seen.back
 
 end CollatzMarks.FiveExit

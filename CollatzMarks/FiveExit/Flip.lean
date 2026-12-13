@@ -10,8 +10,9 @@ variable {n k x d : ℕ}
 theorem waiting (chain : Chain n (pairs k) x) (high : 9≤k)
     (tag : x%1024=453) (band : Band n n d 8 8) :
     Clear n d (12*k+11) := by
-  have g : Scene n k x (2^(5-4)*last x) 8 :=
-    ⟨chain,.inr (.inr (.inr (.inl ⟨rfl,high⟩))),by unfold last;omega,.inr (by unfold last;omega)⟩
+  have g : Scene n k x (2^(5-4)*last x) ⟨8,2,71,465,8,9⟩ :=
+    ⟨chain,high,by omega,by norm_num [code,last];omega,
+      .inr (by unfold last;omega),by decide +kernel⟩
   obtain ⟨go,fee⟩ := near chain tag (by decide : 4≤5)
   rw [clear_iff,show 12*k+11=12*k+7+4 by omega,go,fee]
   exact g.denied band
@@ -39,9 +40,9 @@ theorem nine (chain : Chain n (pairs 9) x) (tag : x%2048=453)
 theorem ten (chain : Chain n (pairs k) x) (high : 10≤k) (tag : x%2048=453)
     (band : Band n n d 8 8) : Clear n d (12*k+13) := by
   have low : x%1024=453 := by omega
-  have g : Scene n k x (last x/2) 10 :=
-    ⟨chain,.inr (.inr (.inr (.inr ⟨rfl,high⟩))),by unfold last;omega,
-      .inr (by unfold last;omega)⟩
+  have g : Scene n k x (last x/2) ⟨10,2,71,156,4,10⟩ :=
+    ⟨chain,high,by omega,by norm_num [code,last];omega,
+      .inr (by unfold last;omega),by decide +kernel⟩
   obtain ⟨go,fee⟩ := near chain low (by decide : 5≤5)
   rw [show 2^(5-5)=1 by decide,one_mul] at go
   have even : last x%2=0 := by unfold last;omega

@@ -2,6 +2,12 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## When does a smaller path get in?
+
+[The negative-five cycle](docs/MINUS-FIVE.md) gives an exact rule for every n = 8^k u − 5 with k positive and u odd. With no extra odd moves the first meeting is at 5k through nine repeats. After that a different entrance can work at 5k+2. From 22 repeats onward every such start is still clear at that deadline. The visitor has its own unrestricted clock.
+
+[The next three ticks on the 453 branch](docs/FORK.md) distinguish two first-meeting times and a miss. At fourteen repeats a smaller visitor takes three ticks to do what takes just one at thirteen.
+
 ## Two clocks, 29 steps apart
 
 [Arbitrarily late first meetings](docs/PAIRED-DELAY.md). For every k ≥ 0, arbitrarily large starts wait exactly 12k+41 steps for a qualifying visitor, even with a logarithmic allowance of extra odd moves. A smaller partner takes 12k+12 steps. [Try step 41](checks/BeyondClient.lean).

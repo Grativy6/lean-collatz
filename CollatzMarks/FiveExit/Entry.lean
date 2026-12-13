@@ -1,87 +1,109 @@
 import CollatzMarks.FiveExit.Cost
 
-/-! At the indicated depth of the reverse search the denominator is integral.
-One exceptional cycle leads back to a known earlier contact.
-The finite test keeps that case separate from the estimate. -/
+/-! Inspect the compatible incoming words, sharing their final segments.
+At remaining depth l the current point y satisfies
+
+    3^a * (115 * 2^l * y) + e = 3^(a + earlier odds) * u + offset.
+
+Undoing a halving leaves e alone. An odd predecessor adds one term
+to e and must pass one more ternary congruence. -/
 namespace CollatzMarks.FiveExit
 open Thin
-open private profile_shift profile_end from CollatzMarks.Window
-variable {l y u v h a q : ℕ}
+open private odds_next from CollatzMarks.Thin
 
-def credit (l : ℕ) := if l=8 then 466 else if l=9 then 233 else if l=10 then 160 else 216
-def Allowed (l : ℕ) := l=4 ∨ l=6 ∨ l=9 ∨ l=8 ∨ l=10
+structure Cut where
+  width : ℕ
+  turns : ℕ
+  offset : ℕ
+  credit : ℕ
+  margin : ℕ
+  base : ℕ
 
-def Good (l u y a h : ℕ) :=
-  cost u y≠0 ∧ 144^a*cost u y≤credit l*2^h*49^a
+variable {t : Cut} {l p h j u a e b : ℕ}
 
-instance : Decidable (Good l u y a h) := by unfold Good;infer_instance
+def Good (t : Cut) (u p a h : ℕ) :=
+  cost u p≠0 ∧ 144^a*cost u p≤t.credit*2^h*49^a
 
-private def test (l r : ℕ) :=
-  let (a,z) := shortcutProfile l r
-  let b := 115*2^l*z-71
-  let g := b/3^a
-  decide ((z=0 ∧ a=0 ∧ r=0) ∨
-    (0<z ∧ (3^a∣b → Good l g r a l ∨ (a=1 ∧ g=115*r+283))))
+def Cut.tree (t : Cut) : ℕ → ℕ → ℕ → ℕ → Bool
+  | 0,h,a,e =>
+    let v := charge (e/3^a) (t.offset/3^a)
+    decide ((v≠0 ∧ 144^a*v≤t.credit*2^h*49^a) ∨
+      (a+1=t.turns ∧ e=t.offset+3^a*283))
+  | l+1,h,a,e =>
+    let b := e+3^a*(115*2^l)
+    decide (2*3^a≤t.margin*2^h) && t.tree l (h+1) a e &&
+      (b%3^(a+1) != t.offset%3^(a+1) || t.tree l (h+1) (a+1) b)
 
-set_option maxHeartbeats 2000000 in
-set_option maxRecDepth 6000 in
-private theorem checked :
-    ∀ l∈[4,6,9,8,10], ∀ r∈List.range (2^l), test l r=true := by decide +kernel
+private theorem trit (eq : 3^a*p+b=3^(a+j)*u+t.offset) :
+    b%3^a=t.offset%3^a := by
+  rw [pow_add,Nat.mul_assoc] at eq
+  have same := congrArg (· % 3^a) eq
+  simpa only [Nat.add_mod,Nat.mul_mod_right,zero_add,Nat.mod_mod] using same
 
-theorem cost_shift (u y k : ℕ) : cost (u+115*k) (y+k)=cost u y := by
-  unfold cost
+theorem Cut.follow (ok : t.tree l h a e=true) (le : j≤l)
+    (eq : 3^a*(115*2^l*((shortcut^[j]) p))+e=3^(a+odds j p)*u+t.offset) :
+    ∃ b, t.tree (l-j) (h+j) (a+odds j p) b=true ∧
+      3^(a+odds j p)*(115*2^(l-j)*p)+b=3^(a+odds j p)*u+t.offset := by
+  induction j generalizing l h a e with
+  | zero =>
+    exact ⟨e,ok,eq⟩
+  | succ j ih =>
+    obtain ⟨l,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : l≠0)
+    rw [Cut.tree] at ok
+    simp only [Bool.and_eq_true,Bool.or_eq_true,bne_iff_ne] at ok
+    rw [odds_next,Function.iterate_succ_apply'] at eq
+    rw [odds_next]
+    let y := (shortcut^[j]) p
+    by_cases even : y%2=0
+    · have step : 2*shortcut y=y := by rw [shortcut,if_pos even];omega
+      rw [oddUpdate,if_pos even,add_zero,pow_succ 2,←Nat.mul_assoc 115,Nat.mul_assoc (115*2^l),step] at eq
+      rw [oddUpdate,if_pos even,add_zero,Nat.succ_sub_succ_eq_sub,←Nat.add_assoc,
+        Nat.add_right_comm h j]
+      exact ih ok.1.2 (by omega) eq
+    have step : 2*shortcut y=3*y+1 := by rw [shortcut,if_neg even];omega
+    let b := e+3^a*(115*2^l)
+    have next : 3^(a+1)*(115*2^l*((shortcut^[j]) p))+b =
+        3^(a+1+odds j p)*u+t.offset := by
+      rw [oddUpdate,if_neg even,←Nat.add_assoc,Nat.add_right_comm a (odds j p)] at eq
+      rw [←eq,pow_succ 2,←Nat.mul_assoc 115,Nat.mul_assoc (115*2^l),step]
+      unfold b y
+      rw [pow_succ]
+      ring
+    have take := ok.2.resolve_left (not_not.mpr (trit next))
+    rw [oddUpdate,if_neg even,Nat.succ_sub_succ_eq_sub,←Nat.add_assoc h,
+      Nat.add_right_comm h j,←Nat.add_assoc a,Nat.add_right_comm a (odds j p)]
+    exact ih take (by omega) next
+
+theorem entry (ok : t.tree t.width 0 0 0=true)
+    (eq : 115*2^t.width*((shortcut^[t.width]) p)=3^(odds t.width p)*u+t.offset) :
+    Good t u p (odds t.width p) t.width ∨
+      (odds t.width p+1=t.turns ∧ u=115*p+283) := by
+  obtain ⟨b,leaf,rel⟩ := Cut.follow ok (le_refl t.width) (p:=p) (u:=u) (by simpa using eq)
+  simp only [Nat.sub_self,Nat.zero_add,pow_zero,mul_one,Cut.tree,decide_eq_true_eq] at leaf rel
+  let a := odds t.width p
+  have sum : 115*p+b/3^a=u+t.offset/3^a := by
+    have h := congrArg (· / 3^a) rel
+    rw [Nat.mul_add_div (by positivity : 0<3^a),Nat.mul_add_div (by positivity : 0<3^a)] at h
+    exact h
+  have same : cost u p=charge (b/3^a) (t.offset/3^a) := by
+    unfold cost
+    rw [←charge_shift u _ (t.offset/3^a),←charge_shift (b/3^a) (t.offset/3^a) (115*p),
+      Nat.add_comm (b/_),Nat.add_comm (t.offset/_),sum]
+  rcases leaf with yes|⟨old,back⟩
+  · left;unfold Good;rw [same];exact yes
+  right
+  refine ⟨old,Nat.eq_of_mul_eq_mul_left (by positivity : 0<3^a) ?_⟩
+  rw [back] at rel
   rw [Nat.mul_add]
-  by_cases low : u≤115*y
-  · rw [if_pos low,if_pos (by omega : u+115*k≤115*y+115*k),Nat.add_sub_add_right]
-  rw [if_neg low,if_neg (by omega : ¬u+115*k≤115*y+115*k),Nat.add_sub_add_right]
+  unfold a
+  omega
 
-private theorem apply_test {r z : ℕ} (ok : Allowed l) (small : r<2^l) (prof : shortcutProfile l r=(a,z))
-    (eq : 115*2^l*(3^a*q+z)=3^a*u+71) :
-    Good l u (2^l*q+r) a l ∨ (a=1 ∧ u=115*(2^l*q+r)+283) := by
-  have check := checked l (by simpa [Allowed] using ok) _ (List.mem_range.mpr small)
-  unfold test at check
-  rw [prof] at check
-  simp only [decide_eq_true_eq] at check
-  rcases check with ⟨rfl,rfl,rfl⟩|⟨pos,rule⟩
-  · left
-    have neg : 115*(2^l*q+0)-u=71 := by
-      rw [pow_zero,one_mul,one_mul,add_zero] at eq
-      rw [add_zero,←Nat.mul_assoc,eq];omega
-    rw [Good,cost,if_pos (by omega),neg]
-    rcases ok with rfl|rfl|rfl|rfl|rfl <;> decide
-  let B := 115*2^l*z-71
-  have add : 3^a*(115*(2^l*q))+B=3^a*u := by
-    rw [show 3^a*(115*(2^l*q))=115*2^l*(3^a*q) by ring]
-    rw [Nat.mul_add (115*2^l)] at eq
-    have : 115≤115*2^l*z := (Nat.le_mul_of_pos_right _ (Nat.two_pow_pos l)).trans
-      (Nat.le_mul_of_pos_right _ pos)
-    unfold B;omega
-  have div : 3^a∣B := (Nat.dvd_add_right (dvd_mul_right (3^a) _)).mp
-    (by rw [add];exact dvd_mul_right ..)
-  have read := rule div
-  let g := B/3^a
-  have actual : u=g+115*(2^l*q) := by
-    apply Nat.eq_of_mul_eq_mul_left (by positivity : 0<3^a)
-    rw [Nat.mul_add,Nat.mul_div_cancel' div,←add,Nat.add_comm]
-  change Good l g r a l ∨ a=1 ∧ g=115*r+283 at read
-  rcases read with yes|⟨one,back⟩
-  · left
-    rw [actual,Nat.add_comm (2^l*q),Good,cost_shift]
-    exact yes
-  exact .inr ⟨one,by omega⟩
-
-theorem entry (ok : Allowed l) (eq : 115*2^l*((shortcut^[l]) y)=3^(odds l y)*u+71) :
-    Good l u y (odds l y) l ∨ (odds l y=1 ∧ u=115*y+283) := by
-  obtain ⟨a,z,prof⟩ : ∃ a z, shortcutProfile l (y%2^l)=(a,z) :=
-    ⟨_,_,rfl⟩
-  have base : 2^l*(y/2^l)+y%2^l=y := Nat.div_add_mod ..
-  have desc : shortcutProfile l y=(a,3^a*(y/2^l)+z) := by
-    conv_lhs => rw [←base]
-    rw [profile_shift,prof]
-  rw [←profile_end,odds,desc] at eq
-  rw [odds,desc]
-  have h := apply_test ok (Nat.mod_lt y (Nat.two_pow_pos l)) prof
-    (q:=y/2^l) (u:=u) eq
-  rwa [base] at h
+theorem short_rate (ok : t.tree t.width 0 0 0=true)
+    (le : h<t.width) (eq : 115*2^t.width*((shortcut^[h]) p)=3^(odds h p)*u+t.offset) :
+    2*3^(odds h p)≤t.margin*2^h := by
+  obtain ⟨b,node,_⟩ := Cut.follow ok le.le (p:=p) (u:=u) (by simpa using eq)
+  rw [show t.width-h=t.width-h-1+1 by omega,Cut.tree] at node
+  simp only [Nat.zero_add,Bool.and_eq_true,decide_eq_true_eq] at node
+  exact node.1.1
 
 end CollatzMarks.FiveExit

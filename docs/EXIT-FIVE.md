@@ -83,8 +83,8 @@ is integral. There is then a signed difference e between this
 reference and 115 times the current candidate. When an inverse edge
 is available it updates e to either 2e or (2e+115)/3.
 
-* [The entry check](../CollatzMarks/FiveExit/Entry.lean) inspects
-  the initial residue. The exceptional case would already join the
+* [The entry check](../CollatzMarks/FiveExit/Entry.lean) follows
+  only the ternary-compatible branches. The exceptional case would already join the
   original just after the repeated blocks. The earlier protected
   interval excludes that contact.
 * [The integer table](../CollatzMarks/FiveExit/Rule.lean) bounds the
@@ -107,5 +107,4 @@ To regenerate the table from the repository root, run
 At k ≥ 9 the first 7k+10 binary digits of n can agree in both
 cases, even with the same ternary label. One more bit resolves the
 indicated deadline. The opposite reading occurs above every floor
-and in every positive orbit component. The later branch remains open
-when k ≥ 10. [Exact reduction](../CollatzMarks/FiveExit/Digit.lean)
+and in every positive orbit component. For k ≥ 10 the [next three ticks](FORK.md) now have a complete answer. [Exact reduction](../CollatzMarks/FiveExit/Digit.lean)

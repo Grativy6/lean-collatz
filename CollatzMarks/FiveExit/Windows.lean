@@ -38,16 +38,18 @@ theorem near (chain : Chain n (pairs k) x) (tag : x%1024=453)
 
 theorem early_clear (chain : Chain n (pairs k) x) (high : 3≤k) (tag : x%1024=453)
     (band : Band n n d 8 8) : Clear n d (12*k+7) := by
-  have aux : Scene n k x (2^(5-0)*last x) 4 :=
-    ⟨chain,.inl ⟨rfl,high⟩,by unfold last;omega,.inr (by unfold last;omega)⟩
+  have aux : Scene n k x (2^(5-0)*last x) ⟨4,2,71,122,3,3⟩ :=
+    ⟨chain,high,by omega,by norm_num [code,last];omega,
+      .inr (by unfold last;omega),by decide +kernel⟩
   have facts := near chain tag (by decide : 0≤5)
   rw [clear_iff,facts.1,facts.2]
   exact aux.denied band
 
 theorem middle_clear (chain : Chain n (pairs k) x) (high : 5≤k)
     (tag : x%1024=453) (band : Band n n d 8 8) : Clear n d (12*k+9) := by
-  have aux : Scene n k x (2^(5-2)*last x) 6 :=
-    ⟨chain,.inr (.inl ⟨rfl,high⟩),by unfold last;omega,.inr (by unfold last;omega)⟩
+  have aux : Scene n k x (2^(5-2)*last x) ⟨6,2,71,56,3,5⟩ :=
+    ⟨chain,high,by omega,by norm_num [code,last];omega,
+      .inr (by unfold last;omega),by decide +kernel⟩
   have facts := near chain tag (by decide : 2≤5)
   rw [clear_iff,show 12*k+9=12*k+7+2 by omega,facts.1,facts.2]
   exact aux.denied band

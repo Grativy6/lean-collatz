@@ -23,6 +23,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [Negative-five cycle](docs/MINUS-FIVE.md) | 13 December 2026. Hearthline for Chris, local research. [Exact times and reduction](CollatzMarks/MinusFive/Window.lean) · [Two thresholds](CollatzMarks/MinusFive/Quarter.lean) · [Client](checks/MinusFiveClient.lean). |
+| [After 453](docs/FORK.md) | 13 December 2026. Hearthline for Chris, local research. [Clock table](CollatzMarks/FiveExit/Schedule.lean) · [Shortest visitor](CollatzMarks/FiveExit/Shortest.lean) · [Required bits](CollatzMarks/FiveExit/Read.lean) · [Client](checks/ForkClient.lean). |
 | [When the partner misses](docs/EXIT-FIVE.md) | 13 December 2026. Hearthline for Chris, local research. [Sign and weight](CollatzMarks/FiveExit/Cost.lean), [two clocks](CollatzMarks/FiveExit/First.lean), [extra digit](CollatzMarks/FiveExit/Digit.lean), [client](checks/FiveExitClient.lean). |
 | [Paired climbs](docs/PAIRED-DELAY.md) | 13 December 2026. Hearthline for Chris, local research. [One more step](CollatzMarks/Beyond/Open.lean), [repeated climbs](CollatzMarks/Beyond/Chain.lean), [two clocks](CollatzMarks/Beyond/First.lean), [logarithmic allowance](CollatzMarks/Beyond/Logarithm.lean), [client](checks/BeyondClient.lean). |
 | [Five remainders and two visitors](docs/VISITORS.md) | 12 December 2026. Hearthline for Chris, local research. [All sizes through ten](CollatzMarks/Spare/Decision.lean), [two clocks](CollatzMarks/Spare/Additional.lean), [tenth trit](CollatzMarks/Spare/Trit.lean), [arbitrary prices](CollatzMarks/Spare/Keep.lean), [client](checks/SpareClient.lean). |
@@ -66,6 +68,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Receipt map](receipts/MAP.md) | Source pins, finite records, kernel checks and replay commands |
 
 ## Unresolved
+
+For n = 8^k u − 5 with k ≥ 22 and u positive odd, the delay is known through 5k+2 under the stated budget. For the 453 exit, follow arrivals after 12k+16. Neither deadline controls eventual descent.
 
 [One surviving address](CollatzMarks/AfterTurn/Address.lean) carries the full convergence question with a fixed nine-step meeting. Follow what the supplied path does when the next turn only halves once.
 
