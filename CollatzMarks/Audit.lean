@@ -3,14 +3,9 @@ import Lean.Util.CollectAxioms
 
 /-! Reproducible transitive axiom check for the public certificate. -/
 
-open Lean Elab Command in
-run_cmd do
-  let env ← getEnv
-  for upstream in [`CollatzConjecture.collatz_conjecture, `Erdos1135.erdos_1135] do
-    if env.contains upstream then
-      throwError "The independent build unexpectedly imported {upstream}."
-  let permitted := [``propext, ``Classical.choice, ``Quot.sound]
-  let claims := [
+-- Keep each list literal small enough for the code generator. The audit traverses all of them.
+private def claims1 : List Lean.Name :=
+  [
     ``CollatzMarks.one_cycle, ``CollatzMarks.collatz_of_descent,
     ``CollatzMarks.lift_cut, ``CollatzMarks.defect_transport,
     ``CollatzMarks.History.affine, ``CollatzMarks.history_of_affine,
@@ -460,7 +455,10 @@ run_cmd do
     ``CollatzMarks.Guards.equivalent,
     ``CollatzMarks.Guards.same_code,
     ``CollatzMarks.Guards.large_count,
-    ``CollatzMarks.Guards.rate,
+    ``CollatzMarks.Guards.rate]
+
+private def claims2 : List Lean.Name :=
+  [
     ``CollatzMarks.Guards.high_score,
     ``CollatzMarks.Guards.exact_mass,
     ``CollatzMarks.Guards.expensive,
@@ -910,7 +908,10 @@ run_cmd do
     ``CollatzMarks.Cluster.least_pos,
     ``CollatzMarks.Cluster.smaller,
     ``CollatzMarks.Cluster.preserve,
-    ``CollatzMarks.Cluster.twice,
+    ``CollatzMarks.Cluster.twice]
+
+private def claims3 : List Lean.Name :=
+  [
     ``CollatzMarks.Cluster.meet,
     ``CollatzMarks.Cluster.criterion,
     ``CollatzMarks.Cluster.rep_iff,
@@ -1360,7 +1361,10 @@ run_cmd do
     ``CollatzMarks.Mirror.At53.row,
     ``CollatzMarks.Mirror.At53.row_iff,
     ``CollatzMarks.Mirror.At53.periodic,
-    ``CollatzMarks.Mirror.At53.more,
+    ``CollatzMarks.Mirror.At53.more]
+
+private def claims4 : List Lean.Name :=
+  [
     ``CollatzMarks.Mirror.At53.lift_more,
     ``CollatzMarks.Mirror.At53.Extra,
     ``CollatzMarks.Mirror.At53.extra_iff,
@@ -1810,7 +1814,10 @@ run_cmd do
     ``CollatzMarks.FirstCheckpoint.bit,
     ``CollatzMarks.FirstCheckpoint.choose,
     ``CollatzMarks.FirstCheckpoint.depth_any,
-    ``CollatzMarks.FirstCheckpoint.depth_five,
+    ``CollatzMarks.FirstCheckpoint.depth_five]
+
+private def claims5 : List Lean.Name :=
+  [
     ``CollatzMarks.IntervalMap.cap_two,
     ``CollatzMarks.FirstCheckpoint.parent37,
     ``CollatzMarks.FirstCheckpoint.at_one,
@@ -2260,7 +2267,10 @@ run_cmd do
     ``CollatzMarks.Entrance.column,
     ``CollatzMarks.Entrance.test,
     ``CollatzMarks.Entrance.arrive,
-    ``CollatzMarks.Entrance.column_eq,
+    ``CollatzMarks.Entrance.column_eq]
+
+private def claims6 : List Lean.Name :=
+  [
     ``CollatzMarks.Entrance.horizon,
     ``CollatzMarks.Entrance.readAt,
     ``CollatzMarks.Entrance.read_iff,
@@ -2281,6 +2291,34 @@ run_cmd do
     ``CollatzMarks.Entrance.necessary,
     ``CollatzMarks.Entrance.every_rise,
     ``CollatzMarks.Entrance.seven,
+    ``CollatzMarks.Entrance.third_price,
+    ``CollatzMarks.Entrance.forced_fifth,
+    ``CollatzMarks.Entrance.one_more,
+    ``CollatzMarks.Entrance.comparison,
+    ``CollatzMarks.Entrance.unique_split,
+    ``CollatzMarks.Entrance.cutoff_four,
+    ``CollatzMarks.Entrance.clip,
+    ``CollatzMarks.Entrance.clipped,
+    ``CollatzMarks.Entrance.all_rises,
+    ``CollatzMarks.Entrance.all_budgets,
+    ``CollatzMarks.Entrance.Pruned.search,
+    ``CollatzMarks.Entrance.Pruned.agree,
+    ``CollatzMarks.Entrance.Pruned.check,
+    ``CollatzMarks.Entrance.Pruned.check_eq,
+    ``CollatzMarks.Entrance.depth,
+    ``CollatzMarks.Entrance.read_depth,
+    ``CollatzMarks.Entrance.twelve,
+    ``CollatzMarks.Entrance.twelve_iff,
+    ``CollatzMarks.Entrance.same_twelve,
+    ``CollatzMarks.Entrance.cases_twelve,
+    ``CollatzMarks.Entrance.split_twelve,
+    ``CollatzMarks.Entrance.Reads,
+    ``CollatzMarks.Entrance.exact_twelve_modulus,
+    ``CollatzMarks.Entrance.sideVisitor,
+    ``CollatzMarks.Entrance.at_five,
+    ``CollatzMarks.Entrance.no_four,
+    ``CollatzMarks.Entrance.fee_twelve,
+    ``CollatzMarks.Entrance.fifth_excludes,
     ``CollatzMarks.Spectrum.unequal_clocks,
     ``CollatzMarks.Spectrum.unique_phase,
     ``CollatzMarks.Spectrum.no_phase,
@@ -2687,7 +2725,10 @@ run_cmd do
     ``CollatzMarks.Alternates.tight,
     ``CollatzMarks.Alternates.right_trit,
     ``CollatzMarks.Alternates.save_iff,
-    ``CollatzMarks.Alternates.included,
+    ``CollatzMarks.Alternates.included]
+
+private def claims7 : List Lean.Name :=
+  [
     ``CollatzMarks.Alternates.counts,
     ``CollatzMarks.Alternates.classify,
     ``CollatzMarks.Alternates.boundary,
@@ -2695,6 +2736,15 @@ run_cmd do
     ``CollatzMarks.Alternates.one_more,
     ``CollatzMarks.Alternates.within74,
     ``CollatzMarks.Alternates.nonunit_control]
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for upstream in [`CollatzConjecture.collatz_conjecture, `Erdos1135.erdos_1135] do
+    if env.contains upstream then
+      throwError "The independent build unexpectedly imported {upstream}."
+  let permitted := [``propext, ``Classical.choice, ``Quot.sound]
+  let claims := claims1 ++ claims2 ++ claims3 ++ claims4 ++ claims5 ++ claims6 ++ claims7
   for claim in claims do
     let dependencies ← collectAxioms claim
     for ax in dependencies do
