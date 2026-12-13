@@ -4,6 +4,8 @@
 
 ## One more halving
 
+[Counting smaller visitors](docs/VISITORS.md). Across five ternary labels on specified climbs the ninth extra odd move buys a unique arrival. The tenth can add a second visitor without changing the yes or no. See [the two-clock example](checks/SpareClient.lean).
+
 [Two starts agree on eleven bits and nine trits](docs/HALVING.md). One gets a smaller visitor on the twentieth tick. The other does not. A single bit from the second peak settles that question across an infinite family. Reading from the original start can require arbitrarily many low bits.
 
 ## After the first turn
@@ -183,7 +185,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [2,957 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs twenty-two receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,082 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs twenty-three receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 

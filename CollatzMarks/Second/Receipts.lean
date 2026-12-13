@@ -34,13 +34,18 @@ def Row.covers (L w e t i : ℕ) (row : Row) := decide (
 
 instance (e t L : ℕ) : Decidable (Form e t L) := by unfold Form;infer_instance
 
-def valid (L w : ℕ) (rows : List Row) :=
+/-- Check a block of odd prices with zero or one unpaired halving.
+The caller supplies the admissible clocks for its own width. -/
+def validFrom (lo span : ℕ) (ask : ℕ → ℕ → Bool) (L w : ℕ) (rows : List Row) :=
   rows.all (Row.ok L w) &&
-  (List.range 6).all (fun j =>
-    let e := 11+j/2
+  (List.range (2*span)).all (fun j =>
+    let e := lo+j/2
     let t := e+j%2
-    !decide (Form e t L) || (List.range (e+1)).all (fun i =>
+    !(ask e t) || (List.range (e+1)).all (fun i =>
       rows.any (Row.covers L w e t i)))
+
+def valid (L w : ℕ) (rows : List Row) :=
+  validFrom 11 3 (fun e t => decide (Form e t L)) L w rows
 
 set_option maxRecDepth 6000 in
 theorem checked :
@@ -64,21 +69,19 @@ theorem Row.route (ok : z.ok L w=true) (hit : z.matches n d=true) :
   rw [←Nat.mul_assoc]
   exact (Nat.add_lt_add_of_le_of_lt (Nat.mul_le_mul_right q slope) lt).trans_eq eq
 
-private theorem select (table : valid L w rows=true) (shape : Form e t L)
-    (cap : e≤13) (le : i ≤ e) :
+private theorem select {lo span : ℕ} {ask : ℕ → ℕ → Bool}
+    (table : validFrom lo span ask L w rows=true) (shape : ask e t=true)
+    (fee : lo≤e) (cap : e<lo+span) (time : t=e ∨ t=e+1) (le : i ≤ e) :
     ∃ z∈rows, z.covers L w e t i=true := by
-  have lo : 11≤e := by unfold Form at shape;omega
-  have h : t=e ∨ t=e+1 := by unfold Form at shape;omega
-  let j := (e-11)*2+(t-e)
-  rw [valid,Bool.and_eq_true] at table
-  have entry := List.all_eq_true.mp table.2 j
-    (List.mem_range.mpr (by unfold j;omega))
-  have eq : 11+j/2=e := by unfold j;omega
+  let j := (e-lo)*2+(t-e)
+  rw [validFrom,Bool.and_eq_true] at table
+  have entry := List.all_eq_true.mp table.2 j (List.mem_range.mpr (by unfold j;omega))
+  have eq : lo+j/2=e := by unfold j;omega
   have clock : e+j%2=t := by unfold j;omega
-  simp only [eq,clock,decide_eq_true shape,Bool.not_true,Bool.false_or] at entry
+  simp only [eq,clock,shape,Bool.not_true,Bool.false_or] at entry
   exact List.any_eq_true.mp (List.all_eq_true.mp entry i (List.mem_range.mpr (by omega)))
 
-private theorem decode (shape : L=64 ∨ L=128) (ok : z.ok L w=true)
+private theorem decode (unit : Nat.Coprime 3 L) (ok : z.ok L w=true)
     (code : z.covers L w e t i=true) (small : e≤d)
     (eq : 2^t*(L*(n+1)+w+1)=3^e*(p+1)+offset e t i) :
     z.matches n d=true := by
@@ -92,10 +95,22 @@ private theorem decode (shape : L=64 ∨ L=128) (ok : z.ok L w=true)
   rw [affine,affine z.tag] at rel
   have cop : Nat.Coprime (3^z.fee) (2^t*L) :=
     Nat.Coprime.mul_right (((by decide : Nat.Coprime 3 2).pow_left _).pow_right _)
-      ((show Nat.Coprime 3 L by rcases shape with rfl|rfl <;> decide).pow_left _)
+      (unit.pow_left _)
   have same : n%3^z.fee=z.tag%3^z.fee :=
     (rel.add_right_cancel' _).cancel_left_of_coprime cop
   exact ⟨code.1.trans small,same.trans (Nat.mod_eq_of_lt ok.2.2.1)⟩
+
+theorem tagged {lo span : ℕ} {ask : ℕ → ℕ → Bool}
+    (table : validFrom lo span ask L w rows=true) (unit : Nat.Coprime 3 L)
+    (shape : ask e t=true) (fee : lo≤e) (cap : e<lo+span)
+    (time : t=e ∨ t=e+1) (price : e≤d)
+    (go : (shortcut^[t]) p=L*(n+1)+w) (bill : odds t p=e) :
+    rows.any (Row.matches n d)=true := by
+  obtain ⟨i,le,eq⟩ := address bill time
+  rw [go] at eq
+  obtain ⟨z,mem,code⟩ := select table shape fee cap time le
+  rw [validFrom,Bool.and_eq_true] at table
+  exact List.any_eq_true.mpr ⟨z,mem,decode unit (List.all_eq_true.mp table.1 z mem) code price eq⟩
 
 theorem sender_iff (table : valid L w rows=true) (many : L=64 ∨ L=128)
     (odd : w%2=1) (high : 7≤n) (cap : d≤13) :
@@ -104,14 +119,12 @@ theorem sender_iff (table : valid L w rows=true) (many : L=64 ∨ L=128)
   · rintro ⟨p,hp,lt,j,hit,price⟩
     have out : (L*(n+1)+w)%2=1 := by rcases many with rfl|rfl <;> omega
     obtain ⟨t,_,go,bill,form⟩ := access lt high many (Nat.le_add_right ..) out hit (price.trans cap)
-    obtain ⟨i,le,eq⟩ := address bill (by unfold Form at form;omega)
-    rw [go] at eq
-    obtain ⟨z,mem,code⟩ := select table form (price.trans cap) le
-    rw [valid,Bool.and_eq_true] at table
-    exact List.any_eq_true.mpr ⟨z,mem,decode many (List.all_eq_true.mp table.1 z mem) code price eq⟩
+    exact tagged (show validFrom 11 3 (fun e t => decide (Form e t L)) L w rows=true from table)
+      (by rcases many with rfl|rfl <;> decide) (decide_eq_true form)
+      (by unfold Form at form;omega) (by omega) (by unfold Form at form;omega) price go bill
   intro yes
   obtain ⟨z,mem,hit⟩ := List.any_eq_true.mp yes
-  rw [valid,Bool.and_eq_true] at table
+  rw [valid,validFrom,Bool.and_eq_true] at table
   exact Row.route (List.all_eq_true.mp table.1 z mem) hit
 
 end CollatzMarks.Second
