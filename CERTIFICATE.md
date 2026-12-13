@@ -32,6 +32,8 @@ The [fourth tick](docs/FOURTH-TICK.md) raises that count to 1,530,869 and leaves
 
 The [next two ticks](docs/FIFTH-SIXTH.md) exclude another 191 refinements for a total of 1,531,060. They leave all 44,070 parents represented. The [revised coverage criterion](CollatzMarks/Fifth/Exit.lean) retains the ordinary target and the earlier binary filters.
 
+The [seventh tick](docs/SEVENTH.md) adds 7,797 at price twelve. At 231,413 a further refinement clears at price fourteen, leaving 30,588,172 on the original grid after this targeted extension. [The coverage statement](CollatzMarks/Seventh/Exit.lean) keeps the finer partial exclusions too.
+
 For a short replay, compare the opposite answers from the same partial reading.
 
 ```sh
