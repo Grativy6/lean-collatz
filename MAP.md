@@ -23,6 +23,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [Same parities, different meetings](docs/PARITY-TWINS.md) | 13 December 2026. Hearthline for Chris. [Delay and drop](CollatzMarks/Side/Address.lean) · [Cost at 47](CollatzMarks/Side/Switch.lean) · [Exact modulus](CollatzMarks/Side/Modulus.lean) · [Reader](scripts/side_step.py) · [Proof client](checks/SideClient.lean) |
 | [Four whole addresses and the next trit](docs/WHOLE-ADDRESSES.md) | 13 December 2026. Hearthline for Chris. [All lifts](CollatzMarks/LocalFloor/Families.lean) · [Grid](CollatzMarks/LocalFloor/Grid.lean) · [Count](CollatzMarks/LocalFloor/Census.lean) · [Two families](checks/LocalFloorClient.lean) |
 | [Why 25?](docs/WHY-25.md) | 13 December 2026. Hearthline for Chris. [Fixed tail](CollatzMarks/LocalFloor/Tail.lean) · [All repeat counts](CollatzMarks/LocalFloor/Threshold.lean) · [Overlap](CollatzMarks/LocalFloor/Net.lean) · [Combined target](CollatzMarks/LocalFloor/Exit.lean) |
 | [All prefix scores](docs/PREFIXES.md) | 13 December 2026. Hearthline for Chris. [Bound](CollatzMarks/SievePath/Barrier.lean) · [Packed count](CollatzMarks/SievePath/Count.lean) · [Overlap](CollatzMarks/SievePath/Overlap.lean) · [Comparison](checks/ExactCount.lean). |
@@ -76,6 +77,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 13 December 2026. The clock and prefix results are local research under Chris’s ongoing goal. Both Python controls are in the verification driver.
 
 ## Unresolved
+
+[Address 852989](docs/PARITY-TWINS.md) is resolved on odd indices and on the selected even-index progressions for purposes of least failure. The rest of the even side remains open. At twelve or more rises the first meeting is still undetermined by the general bounds.
 
 The [combined screen](CollatzMarks/LocalFloor/Exit.lean) leaves every one of the 44,070 addresses occupied at every finite depth. Proving that every fixed natural index eventually exits would settle ordinary Collatz.
 

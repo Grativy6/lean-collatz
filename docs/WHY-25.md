@@ -88,6 +88,8 @@ lake build CollatzMarks.LocalFloor.Exit
 lake env lean -DwarningAsError=true checks/HorizonClient.lean
 ```
 
+[The next investigation](PARITY-TWINS.md) studies 852989. It tests whether any finite forward parity record fixes the first time a smaller checkpoint can enter.
+
 ## Unresolved
 
 All 44,070 addresses still have a surviving refinement at every
