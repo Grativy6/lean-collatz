@@ -8,6 +8,8 @@
 
 On the even-index half of 852,989 there are also arbitrarily long delays followed by a guaranteed smaller checkpoint. [Try the step-47 example](checks/SideClient.lean) with `python3 -B scripts/side_step.py --rises 11`.
 
+At a fixed allowance of six, [the next six exact times](docs/PARITY-TWINS.md#six-more-rows) move both ways. Fourteen rises give a first meeting at 59. Fifteen give one at 57.
+
 ## Four whole addresses
 
 [Every lift has a smaller partner](docs/WHOLE-ADDRESSES.md) on four more arithmetic progressions, leaving **44,070** candidate addresses modulo 4,478,976. Try `python3 -B scripts/whole_addresses.py 614299865` for one meeting.
@@ -221,7 +223,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and nineteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,880 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs thirty-four receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and nineteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,904 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs thirty-four receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 

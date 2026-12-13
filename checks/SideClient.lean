@@ -1,4 +1,4 @@
-import CollatzMarks.Side.Modulus
+import CollatzMarks.Side.Entries
 
 /-! Read the delayed checkpoint, the step-47 replacement, and the
 two different first meetings using only the exported statements. -/
@@ -42,6 +42,18 @@ theorem twin_times :
   rw [Carry.same_iff,Carry.same_iff,twelve,other le_rfl]
   decide +kernel
 
+theorem later_rows {t h : ℕ} :
+    (selected 12 0 t → (By t 6 h ↔ 51≤h)) ∧
+    (selected 13 0 t → (By t 6 h ↔ 57≤h)) ∧
+    (selected 14 0 t → (By t 6 h ↔ 59≤h)) ∧
+    (selected 15 0 t → (By t 6 h ↔ 57≤h)) ∧
+    (selected 16 0 t → (By t 6 h ↔ 63≤h)) ∧
+    (selected 17 0 t → (By t 6 h ↔ 61≤h)) :=
+  ⟨Table.Row.first Table.checked12, Table.Row.first Table.checked13,
+   Table.Row.first Table.checked14, Table.Row.first Table.checked15,
+   Table.Row.first Table.checked16, Table.Row.first Table.checked17⟩
+
+#print axioms SideClient.later_rows
 #print axioms SideClient.budget_137
 #print axioms SideClient.crossing
 #print axioms SideClient.twin_times

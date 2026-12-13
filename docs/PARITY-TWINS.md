@@ -81,7 +81,7 @@ a [smaller checkpoint](../CollatzMarks/Side/Landing.lean).
 | ---: | --- |
 | 3 through 10 | First meeting at 20 + 2r + 5. One ordinary step suffices for the partner. |
 | 11 | First meeting at 47. The one-step partner is larger than the start. A smaller partner takes 62 ordinary steps. |
-| 12 and above | No meeting through 20 + 2r + 4. A smaller checkpoint occurs by 22 + 4r. These results leave the exact first time open. |
+| 12 and above | No meeting through 20 + 2r + 4. A smaller checkpoint occurs by 22 + 4r. See the sharper table at allowance six below. |
 
 At r = 3, step 27 has a one-move visitor congruent to **1** modulo
 12. Counting it as a checkpoint would change the question. At r = 11,
@@ -125,6 +125,40 @@ values 2,780, 25,028 and 75,086. The [local bits](../CollatzMarks/Side/Boundary.
 exclude two of them. The [slope comparison](../CollatzMarks/Side/Projection.lean)
 at 25,028 returns the original start itself.
 
+## Six more rows
+
+At allowance six the first meeting can move **earlier** with a
+longer initial rise. The smaller partner may take more ordinary
+steps than the original. Each row covers every lift of the selected
+index class.
+
+| Rises | First original step | Partner steps | Original odd moves | Partner odd moves |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 51 | 7 | 20 | 3 |
+| 13 | 57 | 1 | 21 | 1 |
+| 14 | 59 | 1 | 22 | 1 |
+| 15 | 57 | 72 | 23 | 29 |
+| 16 | 63 | 1 | 24 | 1 |
+| 17 | 61 | 76 | 25 | 31 |
+
+The [affine checker](../CollatzMarks/Side/Table.lean) follows
+both paths through their penultimate values. A final odd step on
+the partner's clock joins a halving on the original clock. The
+reverse cost tree excludes every earlier point in each row.
+[The six certificates](../CollatzMarks/Side/Entries.lean) are
+reduced in Lean. The [client](../checks/SideClient.lean) applies
+the result to every member of the original congruence.
+
+With a larger allowance the same pair still meets. The program
+prints the witnessed time and leaves the minimum open for that
+request. Try the same start at lift zero with allowances six and
+seven.
+
+```sh
+python3 -B scripts/side_step.py --rises 15 --allow 6
+python3 -B scripts/side_step.py --rises 15 --allow 7
+```
+
 ## Replay
 
 ```sh
@@ -132,7 +166,7 @@ python3 -B scripts/side_step.py --rises 3 --allow 137
 python3 -B scripts/side_step.py --rises 11
 python3 -B scripts/side_step.py --rises 12
 python3 -B scripts/side_step.py --check
-lake build CollatzMarks.Side.Modulus
+lake build CollatzMarks.Side.Entries
 lake env lean -DwarningAsError=true checks/SideClient.lean
 ```
 

@@ -52,12 +52,20 @@ def report(r, allowance, lift=0):
         probe = (top-2)//6
         assert 0 < probe < n and probe%12 == 1 and ordinary(probe) == at(n,27)
         result["unmarked_at_27"] = probe
-    if r > 11:
+    if r > 17:
         result["first_meeting"] = None
         return result
-    p, time = (direct,1) if r <= 10 else (9257+2**16*(q//729),62)
-    steps = 25+2*r
+    # Extra rows are certified at allowance six. The same witness
+    # still fits larger allowances. An earlier one may fit then too.
+    steps = 25+2*r if r <= 11 else {12:51,13:57,14:59,15:57,16:63,17:61}[r]
     y, used = walk(n, steps)
+    if r in (11,15,17):
+        p = 9257+2**16*(q//729)
+        time = {11:62,15:72,17:76}[r]
+    elif r == 12:
+        p, time = (16*y-37)//27, 7
+    else:
+        p, time = (y-1)//3, 1
     arrival, paid = walk(p, time)
     assert 0 < p < n and p%12 == 5 and y == arrival
     assert paid-used <= allowance
@@ -65,7 +73,11 @@ def report(r, allowance, lift=0):
         assert (paid,used) == (25,19)
         assert walk(p,28) == (75086+729*q,12)
         assert walk(p,61) == (direct,24)
-    result.update(first_meeting=steps, checkpoint=p, checkpoint_steps=time,
+    first = r <= 11 or allowance == 6
+    if first:
+        result["excluded_through"] = steps-1
+    result.update(first_meeting=steps if first else None, witnessed_at=steps,
+                  checkpoint=p, checkpoint_steps=time,
                   common_value=y, start_odd=used, checkpoint_odd=paid)
     return result
 
@@ -119,6 +131,14 @@ def checks():
         visited += reverse_check(n,at(n,24+2*r),8+r+6)
         if r == 11:
             visited += reverse_check(n,at(n,47),19+5)
+    for r in range(12,18):
+        for lift in (0,1,137):
+            row = report(r,6,lift)
+            n, j = row["start"], row["first_meeting"]
+            assert j == (51,57,59,57,63,61)[r-12]
+            visited += reverse_check(n,at(n,j-1),8+r+6)
+            relaxed = report(r,7,lift)
+            assert relaxed["first_meeting"] is None and relaxed["witnessed_at"] == j
     print("Inverse nodes on the small examples", visited)
     tests = 0
     for r in [*range(3,21),37,137]:
