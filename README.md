@@ -2,6 +2,10 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## What changes at five and six?
+
+[The fifth and sixth ticks](docs/FIFTH-SIXTH.md) add 135 and 56 exclusions on the same refined grid. On the surviving binary branches only one progression first meets at six. Try `python3 -B scripts/six_step.py --target 14949545` or [read the client](checks/FifthClient.lean) for the exception outside those branches.
+
 ## What does the fourth tick buy?
 
 [One more target tick](docs/FOURTH-TICK.md) excludes **648,630 more** possible least-failure classes at twelve extra odd moves. It leaves 30,596,161 of 32,127,030 refinements. All 44,070 parents still have survivors. Try `python3 -B scripts/fourth_cut.py --target 4495481`.

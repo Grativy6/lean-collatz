@@ -30,6 +30,8 @@ The interval covers exactly one period of this workbench's residue table. Indepe
 
 The [fourth tick](docs/FOURTH-TICK.md) raises that count to 1,530,869 and leaves at least 122 refinements per parent. The [replacement theorem](docs/PERSISTENT-VISITORS.md) also gives a uniform guarantee for visits above the verified interval at bounded prices and deadlines. The [new cover equivalence](CollatzMarks/VisitRay/Cover.lean) keeps the question of unrestricted deadlines open.
 
+The [next two ticks](docs/FIFTH-SIXTH.md) exclude another 191 refinements for a total of 1,531,060. They leave all 44,070 parents represented. The [revised coverage criterion](CollatzMarks/Fifth/Exit.lean) retains the ordinary target and the earlier binary filters.
+
 For a short replay, compare the opposite answers from the same partial reading.
 
 ```sh
