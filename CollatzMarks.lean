@@ -75,4 +75,4 @@ import CollatzMarks.FiveExit.Read
 import CollatzMarks.MinusFive.Bridge
 import CollatzMarks.FourGuests.Minimum
 import CollatzMarks.SievePath.Screen
-import CollatzMarks.Side.Entries
+import CollatzMarks.ClockGap.Survivors

@@ -125,6 +125,8 @@ values 2,780, 25,028 and 75,086. The [local bits](../CollatzMarks/Side/Boundary.
 exclude two of them. The [slope comparison](../CollatzMarks/Side/Projection.lean)
 at 25,028 returns the original start itself.
 
+The [later investigation](CLOCK-GAP.md) classifies the first twelve halvings for all selected rise lengths at allowance six. It also proves why the 9257 partner takes fifteen extra ordinary steps.
+
 ## Six more rows
 
 At allowance six the first meeting can move **earlier** with a

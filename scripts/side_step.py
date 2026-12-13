@@ -31,6 +31,30 @@ def walk(x, steps):
     return x, count
 
 
+def alignment(r):
+    """Return the first synchronized halving for the 9257 line, or None.
+
+    One final odd move remains unpaired. A negative difference cannot
+    recover, so stop before allowing a subtraction to wrap.
+    """
+    amount = r-3
+    power = 3**amount
+    z = 21*power - 2**r
+    for i in range(3*r+2):
+        if amount == 0 and z == 1:
+            return i-r if i>r else None
+        if z <= 0:
+            return None
+        if z%2:
+            if amount == 0:
+                return None
+            z -= power
+            power //= 3
+            amount -= 1
+        z //= 2
+    return None
+
+
 def report(r, allowance, lift=0):
     t = index(r, allowance, lift)
     n = 852989+PERIOD*t
@@ -46,26 +70,44 @@ def report(r, allowance, lift=0):
     assert direct%12 == 5 and ordinary(direct) == top//32
     assert (direct < n) == (r <= 10)
     result = dict(rises=r, allowance=allowance, lift=lift, even_index=2*t, start=n,
-                  excluded_through=24+2*r, landing_step=22+4*r, landing=end,
+                  landing_step=22+4*r, landing=end,
                   direct=direct, direct_smaller=direct<n)
     if r == 3:
         probe = (top-2)//6
         assert 0 < probe < n and probe%12 == 1 and ordinary(probe) == at(n,27)
         result["unmarked_at_27"] = probe
-    if r > 17:
-        result["first_meeting"] = None
-        return result
-    # Extra rows are certified at allowance six. The same witness
-    # still fits larger allowances. An earlier one may fit then too.
-    steps = 25+2*r if r <= 11 else {12:51,13:57,14:59,15:57,16:63,17:61}[r]
-    y, used = walk(n, steps)
-    if r in (11,15,17):
-        p = 9257+2**16*(q//729)
-        time = {11:62,15:72,17:76}[r]
+    base = 20+2*r
+    excluded = max(4, 2*((r-8-2*(allowance-6))//6))
+    result["excluded_through"] = base+excluded
+
+    # Compare the uniform one-move construction with a persistent
+    # meeting of this specific visitor. A third route wins at 12.
+    s = 6*((r-1)//10)+5
+    upper_p = ((top >> s)-1)//3
+    assert 0 < upper_p < n and upper_p%12 == 5
+    assert ordinary(upper_p) == at(n,base+s)
+    result["one_move_by"] = base+s
+    gap = alignment(r)
+    result["aligned_9257_at"] = None
+    if gap is not None:
+        partner = 9257+65536*(q//729)
+        v, c = walk(n,base+gap)
+        z, b = walk(partner,base+gap+15)
+        assert 0 < partner < n and partner%12 == 5
+        assert z == v and b == c+6
+        result["aligned_9257_at"] = base+gap
+    if r == 12:
+        s = 7
+    elif gap is not None:
+        s = min(s,gap)
+    steps = base+s
+    y, used = walk(n,steps)
+    if gap == s:
+        p, time = partner, steps+15
     elif r == 12:
         p, time = (16*y-37)//27, 7
     else:
-        p, time = (y-1)//3, 1
+        p, time = upper_p, 1
     arrival, paid = walk(p, time)
     assert 0 < p < n and p%12 == 5 and y == arrival
     assert paid-used <= allowance
@@ -73,7 +115,15 @@ def report(r, allowance, lift=0):
         assert (paid,used) == (25,19)
         assert walk(p,28) == (75086+729*q,12)
         assert walk(p,61) == (direct,24)
-    first = r <= 11 or allowance == 6
+    # The twelve-halving theorem concerns allowance six. The earlier
+    # six extra rows for rises 12 through 17 are included in it.
+    if allowance == 6 and s > 12:
+        result["excluded_through"] = max(result["excluded_through"],base+12)
+    first = (r<=11 or (allowance==6 and s<=12)
+             or result["excluded_through"]+1==steps)
+    if s<=12:
+        result["least_allowance_at_witness"] = 6 if gap==s else 0
+    assert result["excluded_through"] < steps
     if first:
         result["excluded_through"] = steps-1
     result.update(first_meeting=steps if first else None, witnessed_at=steps,
@@ -140,8 +190,45 @@ def checks():
             relaxed = report(r,7,lift)
             assert relaxed["first_meeting"] is None and relaxed["witnessed_at"] == j
     print("Inverse nodes on the small examples", visited)
+    nodes = 0
+    for r in range(18,44):
+        a = report(r,6)
+        x = a["start"]
+        d = 24+2*r
+        if r in (18,19,20,26,27):
+            assert a["first_meeting"] == d+7
+            nodes += reverse_check(x,at(x,d+6),r+14)
+        else:
+            assert a["first_meeting"] is None
+            nodes += reverse_check(x,at(x,d+8),r+14)
+    for r in (11,15,17,26,27):
+        a = report(r,6)
+        nodes += reverse_check(a["start"],a["common_value"],r+13)
+    print("Inverse nodes for the interval and the lower allowance", nodes)
+    hits = []
+    for r in range(3,159):
+        # Walk both actual clocks independently of the difference scan.
+        t = index(r,6)
+        n, p = 852989+PERIOD*t, 599081+6291456*t
+        x, u = walk(n,20+2*r)
+        y, v = walk(p,35+2*r)
+        match = None
+        for s in range(1,2*r+2):
+            u, v = u+x%2, v+y%2
+            x, y = ordinary(x), ordinary(y)
+            if x==y and v==u+6:
+                match = s
+                break
+        assert match==alignment(r)
+        if match is not None:
+            hits.append((r,match))
+    assert hits == [(11,5),(15,7),(17,7),(26,11),(27,11),(158,79)]
+    print("Persistent matches through 158 rises", hits)
+    case = report(158,6)
+    assert (case["first_meeting"],case["excluded_through"],
+            case["witnessed_at"],case["checkpoint_steps"]) == (None,386,415,430)
     tests = 0
-    for r in [*range(3,21),37,137]:
+    for r in [*range(3,28),37,44,137,158,256,512]:
         for a in (6,7,10,25,137):
             for lift in (0,1,2**64+17):
                 report(r,a,lift)
