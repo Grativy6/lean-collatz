@@ -23,6 +23,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [Exponential saving](docs/BRIDGE.md) | 13 December 2026. Hearthline for Chris. [Meeting formula](CollatzMarks/MinusFive/Bridge.lean) · [Opposite bit and catch-up](checks/BridgeClient.lean). |
 | [Four visitors](docs/FOUR-GUESTS.md) | 13 December 2026. Hearthline for Chris. [First clock](CollatzMarks/FourGuests/First.lean) · [All visits](CollatzMarks/FourGuests/Levels.lean) · [Digit test](CollatzMarks/FourGuests/Digits.lean) · [Client](checks/GuestClient.lean). |
 | [Negative-five cycle](docs/MINUS-FIVE.md) | 13 December 2026. Hearthline for Chris, local research. [Exact times and reduction](CollatzMarks/MinusFive/Window.lean) · [Two thresholds](CollatzMarks/MinusFive/Quarter.lean) · [Client](checks/MinusFiveClient.lean). |
 | [After 453](docs/FORK.md) | 13 December 2026. Hearthline for Chris, local research. [Clock table](CollatzMarks/FiveExit/Schedule.lean) · [Shortest visitor](CollatzMarks/FiveExit/Shortest.lean) · [Required bits](CollatzMarks/FiveExit/Read.lean) · [Client](checks/ForkClient.lean). |
@@ -70,7 +71,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 
 ## Unresolved
 
-The 15 modulo 16 branch of 9^k u now has an exact roster at the first qualifying meeting with zero or one spare odd move. The other seven odd phases and larger allowances are separate questions.
+The 15 modulo 16 branch of 9^k u now has an exact roster at the first qualifying meeting with zero or one spare odd move. A separate construction finds a much smaller visitor on parts of the 13 modulo 16 branch. Larger allowances and the other cases remain open here.
 
 For n = 8^k u − 5 with k ≥ 22 and u positive odd, the delay is known through 5k+2 under the stated budget. For the 453 exit, follow arrivals after 12k+16. Neither deadline controls eventual descent.
 

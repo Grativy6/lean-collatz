@@ -86,6 +86,10 @@ The low ternary representative matters there.
 For k ≥ 10 it gives a smaller partner at 5k+4 and identifies
 every visitor at the first meeting at allowances zero and one.
 
+On a different branch, [a much smaller start](BRIDGE.md) can
+meet the original with the same odd-move count. This uses two
+specified clocks without a first-arrival claim.
+
 ## How far this takes us
 
 Every positive cell rules out a least failure by using d = 0.

@@ -4,6 +4,8 @@
 
 ## When does a smaller path get in?
 
+[A visitor smaller by an exponential factor](docs/BRIDGE.md). For every k ≥ 2 there are arbitrarily large starts that meet a partner less than 1/2^(k+1) of their size. One bit can change the answer at the proposed clocks. A second family catches up eight ticks later.
+
 [Four visitors at the same meeting](docs/FOUR-GUESTS.md). On an infinite family the original start and its neighbour two below meet after exactly 5k+4 steps. For k ≥ 18 the fastest visitor uses 5k−9 steps at zero allowance. One more odd move can change the number of visitors while leaving the meeting time unchanged.
 
 [The negative-five cycle](docs/MINUS-FIVE.md) gives an exact rule for every n = 8^k u − 5 with k positive and u odd. With no extra odd moves the first meeting is at 5k through nine repeats. After that a different entrance can work at 5k+2. From 22 repeats onward every such start is still clear at that deadline. The visitor has its own unrestricted clock.

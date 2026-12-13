@@ -72,5 +72,5 @@ import CollatzMarks.Halving.Components
 import CollatzMarks.Spare.Trit
 import CollatzMarks.Beyond.Logarithm
 import CollatzMarks.FiveExit.Read
-import CollatzMarks.MinusFive.Powers
+import CollatzMarks.MinusFive.Bridge
 import CollatzMarks.FourGuests.Minimum

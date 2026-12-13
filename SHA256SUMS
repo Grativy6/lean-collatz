@@ -3,7 +3,7 @@ b106ca338a4196e7d8823996e2a123473d0a555d7d5e1c7c67171ee0062f5222  ./.github/work
 e9e75b14e42e3189197e446ed76bcb1aea2a69f35b6941c8c84e10963b2a18c3  ./.gitignore
 e3e3fff6d5ba4b1885061796825c2c3fd198c5219fe1fc8822490661ff0d6fc5  ./BUILD-KEY.md
 d4620a972604501e8341b523cd19d31c096fb86f6ff57512f6b22b158f9b788b  ./CERTIFICATE.md
-473f036af1600bea4559c8e92dfdc79e31a07e64e728e812faffe2d0ff062815  ./CollatzMarks.lean
+078fabd3f76693398a12302b056740fd4572eea1a25232525f80b80f03490f6a  ./CollatzMarks.lean
 20cada53aa9bd83fe064f06790487ef42449fd0188ae80d5212bfa4fb9396875  ./CollatzMarks/APath/Certificate.lean
 c1fe518a6d8ccb2a3fcf28acf3c70cf04677d14f89af9b9bb03e65efd9a640c0  ./CollatzMarks/APath/Closed.lean
 d7af83ae0b5881fa185311b9c234c848242a316b5d9744f275eca42854fb5148  ./CollatzMarks/APath/Controls.lean
@@ -46,7 +46,7 @@ f57b58e4b83cec234b8f7a4a9caf3bc23e9f4bf206392dd4653033e7515df353  ./CollatzMarks
 44057dcf11bfa212adf3e04e8b646b7156c6fb7f5630f630ffeb8391f0e05c4a  ./CollatzMarks/Alternates/Tight.lean
 3012d17125690f1475bc2cd0844020cfc140b2e9196f198c0667446f6c19c0c2  ./CollatzMarks/Alternates/Unit.lean
 784c01eb5178da4786116bb707d1ed3c7e76f65a115b6d377d4c04a4da58fde3  ./CollatzMarks/Ancestry.lean
-ceed97d3913521cb3c36fa023bec7918c71ce5670b116d2b44d8a6559d5b14a3  ./CollatzMarks/Audit.lean
+910275527fbae5f542289ea314b8c0f14963a02d5eb264963f22701f636fce23  ./CollatzMarks/Audit.lean
 40ecd485abed5aa50d347c6def72391f7c5d79d15d83d34d27887d467b1055bf  ./CollatzMarks/Backtrack.lean
 c835c5e7f7e9c14c9474c79511c0615ef4cdb7a50e5bf8956a6902756e3227d7  ./CollatzMarks/Basic.lean
 e4bb7b2513807716cc6e1180ba2abe7e70c3c7e1ebff275eb3d2e68c57924a4a  ./CollatzMarks/Beyond/Address.lean
@@ -249,6 +249,7 @@ cd840082f322a09946dc91e93c32d668782ae55ff3011d2196812fd7fe74d1d7  ./CollatzMarks
 799f8745005fb9cf3fe7636f03ac88440ae6835b3c808b9e704872a5a074c3d7  ./CollatzMarks/MarkLimits.lean
 21d108b2c93c53a60ecd96ccbd7f14de93684d3b1b77d9b2b09517651e41e18c  ./CollatzMarks/MarkSieve.lean
 8fa408a57962c716262f1a2257af0016810e7350f7d5b40f8a82fa42711a8c18  ./CollatzMarks/MinusFive/Balance.lean
+3c39957adb4cd209fa0bea52be19344626a2f9fa69f3d3672989772b179970a3  ./CollatzMarks/MinusFive/Bridge.lean
 9fde11b67bd90a323efd8713aee86f63982679081c11645570aa5dc5ab887736  ./CollatzMarks/MinusFive/Energy.lean
 51fcea6c79b2d6424c3dbd18a0163c69e00964df11816fe9f77f8659fcac326e  ./CollatzMarks/MinusFive/Gate.lean
 7844d8fb0f354498ac81ebb5691bef8d5a0a0cf30b858f67895a16eba9a8f8d8  ./CollatzMarks/MinusFive/Ladder.lean
@@ -590,8 +591,8 @@ fd482856c04fedd7e8ff66e84af444d919e19a40904cf3adc01c9a6f8e9c447c  ./CollatzMarks
 119f094cb5cf21b975c9345a6d05ba2161f4df3fb5bb86327a8654de012e43bb  ./CollatzMarks/Window.lean
 7ad1acc0bc721dbc9b554f35aa720b1cdf1a35018ae4ad439a97ee8c8beeed1e  ./CollatzMarks/Words.lean
 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  ./LICENSE
-3ee5824992b4d6f60fe9229702ea763a4e3fb27274f6a55f6a197678cb974cc0  ./MAP.md
-5193aff82f76261e3d19c8c2c18f29666f48f2959f63571d1bcb55971fa7bf82  ./README.md
+a2db2c41170aae6f570d073b8c1972dac6db2b29dcd23a3f4bfedbd59524b36d  ./MAP.md
+738affd6ac8d3f3d876e0c19a09f4d0b5e22d5b9b3712b53d3be387d67b5bfb0  ./README.md
 b4beccc74ca1f10904a0faf24712d157f5283eade14da880f57813ffb742cbfa  ./TARGETS.md
 004f8bcc1569dde129a04296d6fd72bf97ef785c1b404f4d21c7e503dbdd2dd0  ./checks/AfterTurnClient.lean
 6e312db14efca9f53d33671dba2105ad564b56fa6a2d19507b6269ef5e1966a7  ./checks/AgainstUpstream.lean
@@ -600,6 +601,7 @@ b4beccc74ca1f10904a0faf24712d157f5283eade14da880f57813ffb742cbfa  ./TARGETS.md
 7b1f256a50644eda5faaeda2bfad574d211766df0c6489e41a54b7f6fa975944  ./checks/ArrivalClient.lean
 e855ce099ddfcefa8cdafa36eeb298568b751d8464399cdecb0ca7b01a3bf2c0  ./checks/BeyondClient.lean
 4eaf97741edc6f5152ea88a6e69ca13918fe8d13f4aa686247a56c9c9fd334cb  ./checks/BoundedGaps.lean
+a1551b83e5936ed1091a0c0f1035a5b0124b750ab701287eddf567d59aeaf4b9  ./checks/BridgeClient.lean
 9153a09827ad36e5908147c0daeaafb4f97b3a8b924bcab88922b4737fb637c4  ./checks/Certificate.lean
 e9cb13dd90962b3edb103ac69cabf7de7b4cadbb0d7ea2635b76a3b283393698  ./checks/ChildAssignments.lean
 1b08b96ac385485e03d757c473b768aac8b8ce273ce926facf3fcc19b3137759  ./checks/ChildCensus.lean
@@ -660,6 +662,7 @@ f060a9b84225c44bb846d09ee1c84cc52a2a0afb429c179da1eb771c3e38e5bb  ./checks/Windo
 f143b279d49b68472cc11361dd4702684261fbe881335d55a5b59687b4b0b43c  ./docs/AFTER-SEVEN.md
 09eb3655b972ec239d1d122e33a264881d1f696af124044f507b17b53a7a1617  ./docs/AFTER-THE-BITS.md
 7bb5357f22db2823f62571a93711754ed5cc8a05f91939c4891b71de6af750a3  ./docs/AFTER-TURN.md
+d546ab4554d6e963691982e84eceab4326579055fdb9e5028859f9ed345935fa  ./docs/BRIDGE.md
 cef31aa0ea4af6bfbf11adcbf3a44e1e8d8275e1d981c54beba39a22f5c5fc81  ./docs/CHILD-GRID.md
 9aeb6449802b19917f6f1c67712491e4443c49148b334480686e8f1e99c058f6  ./docs/CLOCK-ORDER.md
 1c5d46d69ab7d042ccde98138ca5be030d14b54c4ecc66b332fe692d93539631  ./docs/CYCLE-GATE.md
@@ -678,7 +681,7 @@ ace8867f8019ded55ef5724c6fa39de44414f18633dc1831303fed98cc00b39c  ./docs/LEAST-M
 d3a13eb5187c5120958ecd19b0c5161ad95e1e1ff58484197c5c74e4bdac40d3  ./docs/LINEAR-WINDOWS.md
 b08e32e58cf5e1e329b263fbb1020b1955e5eb97ac34fea353550b05d245944a  ./docs/LONG-RETURN.md
 aae6108f2c8c22e0cd85d43c1a9364ac53165190fe7ffedda535b45f26f00f13  ./docs/MARKED-CUTS.md
-cf8f78d9897d7b4966d85dae5d1dcb60e1a48af2331e0b9f0bc450fda4c170d5  ./docs/MINUS-FIVE.md
+e25ac37fd1971db8c53299d1c9879ef116ab838cf7daee87e23a6f0a6cd39440  ./docs/MINUS-FIVE.md
 c50a27667c9d008fae94109da120c6c67a725a00343ea95240950d3cf69f71a9  ./docs/MIXED-CELLS.md
 21d5d970b8d989f3cf20dcce1d37b403dcc92f3b60e7bc13be3e8803e9ef56f8  ./docs/NOTHING-YET.md
 f82abf4f4dea42d0f2037ea6eab6347bea653e74039224502190c08034af3b1e  ./docs/ONE-MORE-BIT.md
@@ -746,5 +749,5 @@ f805f43c9055681ad08551adaad77fc9996d452f67f686f22c86a7bd3bf41017  ./scripts/shor
 8556f99be638fe2e064f3a724f08728e3c06e5a63390124698425bcfea30489c  ./scripts/swap_price.py
 6dc134ad385c222633b404ff32b9ada34cd8be4e3fb57ce94353189cdca90795  ./scripts/swap_reader.py
 9f7e6193d37155ccbf45355f09c2f17a5ce7712cedb1a1f439207b5083d9688c  ./scripts/three_clocks.py
-7ee53347f0e2a0f56f4d484511389d62bdc9a607ca06d0775270877b8d745bc1  ./scripts/verify.py
+bef47d8d422f2e61f69d24d2526aab9166d6f40311d320eb4cb99a6a368960dd  ./scripts/verify.py
 198876e132c5b0b1dcf976768f97774bdaf4d1d75d42191b6c817821aea8d62d  ./scripts/wide_reader.py
