@@ -2,6 +2,10 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## What does a direct visit remove?
+
+[All direct paths through twelve odd moves](docs/DIRECT-SPECTRUM.md) exclude **786,567 of 32,127,030** refined classes. All 44,070 original parents retain a survivor. The largest reduction is at target remainder 137 modulo 2187, where 591 of 729 refinements have a visitor. Try `python3 -B scripts/direct_spectrum.py --column 137` or [read the separate Lean client](checks/DirectSpectrum.lean).
+
 ## What if the original clock stays at zero?
 
 [One more odd move](docs/TWELVE.md) admits **17 additional index residues** through tick 20. One arrival happens at the starting line. The smaller checkpoint 6,240,032,681 reaches 6,325,167,101 in 31 ordinary steps. Its whole progression is verified. Try `python3 -B scripts/allowance.py --read 531441 487760 12 0`, then replace 531441 with 1594323.

@@ -23,6 +23,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [Direct visits across the grid](docs/DIRECT-SPECTRUM.md) | 13 December 2026. Hearthline for Chris. [Grid](CollatzMarks/Across/Grid.lean) · [Any binary prefix](CollatzMarks/Across/Opposite.lean) · [Three minima](CollatzMarks/Across/Three.lean) · [Remaining target](CollatzMarks/Across/Exit.lean) · [Reader](scripts/direct_spectrum.py) |
 | [Twelve extra odds](docs/TWELVE.md) | 13 December 2026. Hearthline for Chris. [Only direct family](CollatzMarks/Full158/Direct.lean) · [23 residues](CollatzMarks/Full158/Twelve.lean) · [Whole deadline](CollatzMarks/Full158/Complete.lean) · [Exact precision](CollatzMarks/Full158/Exact.lean) |
 | [137 and all 486 cells](docs/FULL-158.md) | 13 December 2026. Hearthline for Chris. [Climb](CollatzMarks/Full158/Transfer.lean) · [Fall](CollatzMarks/Full158/Fall.lean) · [Answers](CollatzMarks/Full158/Verdict.lean) · [Remainders](CollatzMarks/Full158/Reader.lean) · [Witnesses](scripts/allowance.py) |
 | [More odd moves](docs/ALLOWANCE.md) | 13 December 2026. Hearthline for Chris. [Tagged allowance](CollatzMarks/Allowance/Meeting.lean) · [Two early entries](CollatzMarks/Allowance/Early.lean) · [Three times](CollatzMarks/Allowance/Three.lean) · [Exact moduli](CollatzMarks/Allowance/Precision.lean) · [Client](checks/AllowanceClient.lean) · [Replay](scripts/allowance.py) |
@@ -84,6 +85,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 13 December 2026. The clock and prefix results are local research under Chris’s ongoing goal. Both Python controls are in the verification driver.
 
 ## Unresolved
+
+[The direct filter](CollatzMarks/Across/Frontier.lean) leaves 31,340,463 of 32,127,030 refined classes. Each binary prefix of a live parent admits at least 138 negative readings at this budget. The [fixed-index question](CollatzMarks/Across/Exit.lean) now intersects this filter with the earlier screens.
 
 [The shorter clock cuts](CollatzMarks/ClockGap/Survivors.lean) leave every original parent represented. All 44,070 remain. The [158-rise proof](docs/FIRST-415.md) closes 387 through 414 at allowance six. The [allowance proof](docs/ALLOWANCE.md) closes seven and every higher allowance on its tagged family. The [full answer](docs/FULL-158.md) settles all 486 cells through 415 at allowances through eleven, including 137. The [twelfth move](docs/TWELVE.md) settles the larger 1,458-cell table. What changes at thirteen or past 415?
 
