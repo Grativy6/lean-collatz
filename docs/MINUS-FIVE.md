@@ -80,6 +80,12 @@ last required odd steps force the preceding point to lie in a
 [protected interval](../CollatzMarks/MinusFive/Wall.lean).
 The low ternary representative matters there.
 
+## Two ticks farther
+
+[Four visitors](FOUR-GUESTS.md) follows the branch 9^k u ≡ 15 modulo 16.
+For k ≥ 10 it gives a smaller partner at 5k+4 and identifies
+every visitor at the first meeting at allowances zero and one.
+
 ## How far this takes us
 
 Every positive cell rules out a least failure by using d = 0.

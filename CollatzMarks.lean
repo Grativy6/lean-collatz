@@ -73,3 +73,4 @@ import CollatzMarks.Spare.Trit
 import CollatzMarks.Beyond.Logarithm
 import CollatzMarks.FiveExit.Read
 import CollatzMarks.MinusFive.Powers
+import CollatzMarks.FourGuests.Minimum
