@@ -23,6 +23,7 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 | [Inside all 44,074 addresses](docs/THINNING.md) | The [grid proof](CollatzMarks/Thin.lean), the [exact numerator](checks/ExactCount.lean) and a [reader](scripts/read_frontier.py). One surviving lift at every finite depth can still reach 1. |
 | [Companion prices](docs/LINEAR-WINDOWS.md) | [Rising bound](CollatzMarks/RisingPrice.lean), [linear construction](CollatzMarks/LinearExit.lean), [opposite answers](CollatzMarks/Clock.lean), [one-odd comparison](CollatzMarks/OneOdd.lean) and [growing budgets](CollatzMarks/Prices.lean). |
 | [First clocks](checks/FirstClockBoard.lean) | Time 55 above the old floor and a common time of 406 on the first 6,561 representatives. [Optional replay](scripts/check_windows.py). |
+| [First three target steps](docs/MOVING-CUT.md) | 13 December 2026. Hearthline for Chris. [Moving visits](CollatzMarks/MovingCut/Three.lean) · [Counts](CollatzMarks/MovingCut/Census.lean) · [Precision](CollatzMarks/MovingCut/Modulus.lean) · [Fixed inputs](CollatzMarks/MovingCut/Exit.lean) · [Reader](scripts/moving_cut.py) |
 | [Direct visits across the grid](docs/DIRECT-SPECTRUM.md) | 13 December 2026. Hearthline for Chris. [Grid](CollatzMarks/Across/Grid.lean) · [Any binary prefix](CollatzMarks/Across/Opposite.lean) · [Three minima](CollatzMarks/Across/Three.lean) · [Remaining target](CollatzMarks/Across/Exit.lean) · [Reader](scripts/direct_spectrum.py) |
 | [Twelve extra odds](docs/TWELVE.md) | 13 December 2026. Hearthline for Chris. [Only direct family](CollatzMarks/Full158/Direct.lean) · [23 residues](CollatzMarks/Full158/Twelve.lean) · [Whole deadline](CollatzMarks/Full158/Complete.lean) · [Exact precision](CollatzMarks/Full158/Exact.lean) |
 | [137 and all 486 cells](docs/FULL-158.md) | 13 December 2026. Hearthline for Chris. [Climb](CollatzMarks/Full158/Transfer.lean) · [Fall](CollatzMarks/Full158/Fall.lean) · [Answers](CollatzMarks/Full158/Verdict.lean) · [Remainders](CollatzMarks/Full158/Reader.lean) · [Witnesses](scripts/allowance.py) |
@@ -85,6 +86,8 @@ On 11 December 2026 Chris Pang chose this repository for the marked-cut certific
 13 December 2026. The clock and prefix results are local research under Chris’s ongoing goal. Both Python controls are in the verification driver.
 
 ## Unresolved
+
+[Three target ticks](CollatzMarks/MovingCut/Exit.lean) leave 31,244,791 of 32,127,030 classes. Each parent retains a survivor at every finite binary depth. Determine what further movement can exclude without imposing a visitor-clock cap.
 
 [The direct filter](CollatzMarks/Across/Frontier.lean) leaves 31,340,463 of 32,127,030 refined classes. Each binary prefix of a live parent admits at least 138 negative readings at this budget. The [fixed-index question](CollatzMarks/Across/Exit.lean) now intersects this filter with the earlier screens.
 
