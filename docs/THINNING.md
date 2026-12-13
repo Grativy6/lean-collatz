@@ -1,5 +1,7 @@
 # Less than one address, still 44,074 places to look
 
+[A later count](PREFIXES.md) uses all prefix scores and a sharper bound at the same horizon. This page preserves the original single-horizon calculation for comparison.
+
 The [previous reduction](AFTER-SEVEN.md) left 44,074 possible remainders for a least failing checkpoint. The test here looks inside every one of them. Write the actual start as
 
 ```text

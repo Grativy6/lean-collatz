@@ -1,4 +1,4 @@
-import CollatzMarks.Thin
+import CollatzMarks.SievePath.Screen
 
 /-! An executable version of the binomial count. The recurrence needs only
 the current binomial coefficient and a running total. -/
@@ -101,6 +101,69 @@ theorem parent_share :
   rw [exact_total]
   decide +kernel
 
+/-- Same parent grid and same number of extra binary digits.
+The percentage is relative to the older survivor count. -/
+theorem window_comparison :
+    4522512 * children 44 < 100000000 * SievePath.cells 352 ∧
+    100000000 * SievePath.cells 352 < 4522513 * children 44 := by
+  rw [exact_total,SievePath.census]
+  decide +kernel
+
+open private gates from CollatzMarks.SievePath.Grid
+
+/-- Hold the new threshold fixed and look only at the final score.
+This isolates what the earlier observations add. -/
+def finalOnly (a : ℕ) :=
+  (Finset.range (2^352)).filter fun k => SievePath.bar 352≤score a 352 k
+
+def finalGrid :=
+  (SievePath.rows.map fun d => SievePath.weight d * (finalOnly d).card).sum
+
+def lastTotal : ℕ :=
+  898972144370695274540599665894884383280937340178688112315940610464692541159923800446283326430642113973908
+
+private theorem shifted_price {a : ℕ} (live : 5≤odds 11 a) :
+    (finalOnly a).card=width 44 (odds 11 a-2) := by
+  rw [finalOnly,Finset.card_filter,width,accumulate_spec]
+  change (∑ k ∈ Finset.range (2^352), if SievePath.bar 352≤score a 352 k then 1 else 0)=
+    ∑ j ∈ Finset.range (352+1),
+      if 225≤odds 11 a-2+j then Nat.choose 352 j else 0
+  have eq := binomial_reading a 352 (fun i => if SievePath.bar 352 ≤ i then 1 else 0)
+  rw [eq]
+  apply Finset.sum_congr rfl
+  intro j _
+  have same : SievePath.bar 352≤odds 11 a+j ↔ 225≤odds 11 a-2+j := by
+    rw [show SievePath.bar 352=227 by decide]
+    omega
+  simp [same]
+
+private def shiftedGrid :=
+  (SievePath.rows.map fun d => SievePath.weight d*at44 (odds 11 d-2)).sum
+
+private theorem shifted_eq : finalGrid=shiftedGrid := by
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro d mem
+  rcases gates d mem with empty|live
+  · simp [empty]
+  rw [shifted_price live]
+  have bound : odds 11 d≤11 := count_le ..
+  exact congrArg (fun z => SievePath.weight d*z) (prices ⟨odds 11 d-2,by omega⟩)
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 9000000 in
+theorem last_exact : finalGrid=lastTotal := by
+  rw [shifted_eq]
+  decide +kernel
+
+theorem history_comparison :
+    12391405 * finalGrid < 100000000 * SievePath.cells 352 ∧
+    100000000 * SievePath.cells 352 < 12391406 * finalGrid := by
+  rw [last_exact,SievePath.census]
+  decide +kernel
+
+#print axioms history_comparison
+#print axioms window_comparison
 #print axioms exact_total
 #print axioms parent_share
 

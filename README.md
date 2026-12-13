@@ -2,9 +2,71 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## What changes when the target moves?
+
+[The first three steps](docs/MOVING-CUT.md) rule out **95,672 additional refined classes** as least failing checkpoints. Step two adds none. At step three, 6,653 and 19,138,529 have opposite answers despite agreeing modulo 3^14. Try `python3 -B scripts/moving_cut.py --remainder 6653` or [read the separate client](checks/MovingCutClient.lean).
+
+## What does a direct visit remove?
+
+[All direct paths through twelve odd moves](docs/DIRECT-SPECTRUM.md) exclude **786,567 of 32,127,030** refined classes. All 44,070 original parents retain a survivor. The largest reduction is at target remainder 137 modulo 2187, where 591 of 729 refinements have a visitor. Try `python3 -B scripts/direct_spectrum.py --column 137` or [read the separate Lean client](checks/DirectSpectrum.lean).
+
+## What if the original clock stays at zero?
+
+[One more odd move](docs/TWELVE.md) admits **17 additional index residues** through tick 20. One arrival happens at the starting line. The smaller checkpoint 6,240,032,681 reaches 6,325,167,101 in 31 ordinary steps. Its whole progression is verified. Try `python3 -B scripts/allowance.py --read 531441 487760 12 0`, then replace 531441 with 1594323.
+
+## What changes with five more odd moves?
+
+[Three starts can share any finite forward parity record](docs/ALLOWANCE.md). At allowance six their first meetings with smaller checkpoints are all at step 415. Raise the allowance to eleven and the answers become **3, 19 and 415**. The [fourth row at 137](docs/FULL-158.md) is now exact too. It stays at 415. Try `python3 -B scripts/allowance.py --length 137` or open the [separate Lean client](checks/AllowanceClient.lean).
+
+To test a partial reading, run `python3 -B scripts/allowance.py --read 531441 463703 11 414`. Change only the final number to 415. The same reading now has two possible answers. The program returns an actual start for each.
+
+## First at 415
+
+[The 158-rise question](docs/FIRST-415.md) now has an exact answer. Across a whole progression the first eligible meeting is at step **415** with allowance six. A unique smaller checkpoint reaches that value at **430**. The other arm has exactly the same first 249 shortcut parities and no qualifying meeting by the deadline. Try `python3 -B scripts/first_158.py` or inspect [the receiver proof](checks/First158Client.lean).
+
+## Why fifteen steps apart?
+
+[Two paths keep arriving fifteen ticks apart](docs/CLOCK-GAP.md). On this family the difference has to be six odd moves and nine halvings. The [twelve-halving table](docs/CLOCK-GAP.md#the-first-twelve-halvings) gives the first possible entry in that window and the least allowance that buys it, for every selected rise of length three or more.
+
+Replay the original 158-rise example with `python3 -B scripts/side_step.py --rises 158` or inspect [the earlier proof](checks/ClockGapClient.lean). The [shorter clock rules](docs/CLOCK-GAP.md#how-much-of-the-start-matters) remove six more progressions and the odd half of address 852,989 from the refined count.
+
+## How much can a forward history tell us?
+
+[Two starts can share any finite number of shortcut parities](docs/PARITY-TWINS.md) and still have different earliest meetings with smaller checkpoints. With eleven extra odd moves both first meet at step 31. With twelve, one first meets at **3** and the other at **31**. A single bit from the starting number decides which answer to give on the two families.
+
+On the even-index half of 852,989 there are also arbitrarily long delays followed by a guaranteed smaller checkpoint. [Try the step-47 example](checks/SideClient.lean) with `python3 -B scripts/side_step.py --rises 11`.
+
+At a fixed allowance of six, [the next six exact times](docs/PARITY-TWINS.md#six-more-rows) move both ways. Fourteen rises give a first meeting at 59. Fifteen give one at 57.
+
+## Four whole addresses
+
+[Every lift has a smaller partner](docs/WHOLE-ADDRESSES.md) on four more arithmetic progressions, leaving **44,070** candidate addresses modulo 4,478,976. Try `python3 -B scripts/whole_addresses.py 614299865` for one meeting.
+
+The same odd count can allow two different answers. Keeping the current value modulo 27 cuts a further **75.514%** of the refinements left by the earlier checks at depth 352. [Try indices 137 and 225](checks/LocalFloorClient.lean).
+
+[Why 25?](docs/WHY-25.md) At 24 repeats a price already rules out the height-12 family. At 25 and above the score passes through the defining prefix. The clock proof still gives a smaller partner. [Check the two clocks](checks/HorizonClient.lean) or run `python3 -B scripts/clock_intersection.py --check`.
+
+## What happened before the last tick?
+
+[Checking every prefix](docs/PREFIXES.md) keeps **4.522512%** of the cells allowed by the old final score on the same 352-bit refinement. In that earlier test each of the 44,074 parent addresses had surviving children. A separate pair of clocks resolves more children of 236,201. The pointwise obligation remains open.
+
+[Changing the visitor’s initial climb](docs/CLIMBS.md) turns a missed comparison into two successful lengths on one family. Another has eight lengths in three groups. Try `python3 -B scripts/read_climbs.py 23 4933` or `python3 -B scripts/read_prefixes.py --check`.
+
+## When does a smaller path get in?
+
+[A visitor smaller by an exponential factor](docs/BRIDGE.md). For every k ≥ 2 there are arbitrarily large starts that meet a partner less than 1/2^(k+1) of their size. One bit can change the answer at the proposed clocks. A second family catches up eight ticks later.
+
+[Four visitors at the same meeting](docs/FOUR-GUESTS.md). On an infinite family the original start and its neighbour two below meet after exactly 5k+4 steps. For k ≥ 18 the fastest visitor uses 5k−9 steps at zero allowance. One more odd move can change the number of visitors while leaving the meeting time unchanged.
+
+[The negative-five cycle](docs/MINUS-FIVE.md) gives an exact rule for every n = 8^k u − 5 with k positive and u odd. With no extra odd moves the first meeting is at 5k through nine repeats. After that a different entrance can work at 5k+2. From 22 repeats onward every such start is still clear at that deadline. The visitor has its own unrestricted clock.
+
+[The next three ticks on the 453 branch](docs/FORK.md) distinguish two first-meeting times and a miss. At fourteen repeats a smaller visitor takes three ticks to do what takes just one at thirteen.
+
 ## Two clocks, 29 steps apart
 
 [Arbitrarily late first meetings](docs/PAIRED-DELAY.md). For every k ≥ 0, arbitrarily large starts wait exactly 12k+41 steps for a qualifying visitor, even with a logarithmic allowance of extra odd moves. A smaller partner takes 12k+12 steps. [Try step 41](checks/BeyondClient.lean).
+
+[When the first partner misses](docs/EXIT-FIVE.md), the smaller path can catch up eight ticks later. At nine repeats one digit changes which branch gets there first. In the step-41 example left open earlier, the first qualifying arrival is at 71. The proposed partner joins at 171.
 
 ## One more halving
 
@@ -141,13 +203,13 @@ The two starts give the same **199 readings** modulo 1,679,616, including 4 → 
 
 **[Replay the finite certificate](CERTIFICATE.md)**. Lean proves that all **4,478,976** positive starts in the first period reach 1. The same page links the 77 infinite-family witnesses and the reduction of unrestricted Collatz to the single progression `17 + 384q`.
 
-The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. The split proofs remove **623** homes for a least failing checkpoint, leaving **44,074** on the original period. The all-index obligation remains open.
+The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. The first split proofs removed **623** homes for a least failing checkpoint. The [new return proof](docs/WHOLE-ADDRESSES.md) removes **four more**. The all-index obligation remains open.
 
 At **236,201** no smaller checkpoint ever reaches the start, yet one joins its orbit exactly 42 steps later. The [reverse-depth certificate](docs/REVERSE-DEPTH.md) classifies direct visits through fourteen odd updates and constructs entire families whose minimum meeting cost through a chosen time is any prescribed integer from ten upward.
 
 [One start, three clocks](docs/THREE-CLOCKS.md) gives exact first meetings at **0, 3 and 42** under three companion rules. A partner formula reduces the unrestricted question to a transfer between 3q + 2 and 18q + 13. The conditional period test has a smaller upper bound. Try `python3 -B scripts/three_clocks.py`.
 
-**How small can the unresolved part get?** The [counting proof](docs/THINNING.md) splits each of those 44,074 addresses by 352 more binary digits. The exact remaining share is about **0.26849 of one original address**. Every parent still has surviving children. The unresolved condition is whether every fixed natural index eventually exits.
+**How small can the unresolved part get?** The [counting proof](docs/THINNING.md) splits each of the earlier 44,074 addresses by 352 more binary digits. That single score left about **0.26849 of one original address**. Including the new tests leaves about **0.00297311** in the same units. The unresolved condition is whether every fixed natural index eventually exits.
 
 The [two clocks](docs/LINEAR-WINDOWS.md) show how to find an actual cheaper companion, what a receipt can tell you about it and how much work a fixed budget can miss. For a concrete answer run `python3 -B scripts/read_frontier.py --quotient 0`.
 
@@ -189,7 +251,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,227 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs twenty-four receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and twenty-one arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [4,198 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs thirty-six receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
