@@ -62,7 +62,7 @@ def read(n):
 
 
 @lru_cache(maxsize=1)
-def forward():
+def tables():
     """Enumerate forward visitor words, independently of the inverse tree.
 
     For s>=2, 5 mod 12 fixes the low two binary digits and the
@@ -72,6 +72,8 @@ def forward():
     # Code 4 means no qualifying visitor by the third tick.
     first = bytearray([4])*SIZE
     third = bytearray([4])*SIZE
+    # In the optional fourth-tick extension, 5 means unresolved.
+    fourth = bytearray([5])*SIZE
 
     def save(table, tick, prefix, stride):
         for i in range(prefix%stride, SIZE, stride):
@@ -89,7 +91,9 @@ def forward():
                 x = (3*x+1)//2 if x%2 else x//2
             if h <= 12 and 2**s < 3**h:
                 for b, base, tick, dst in ((0,5,0,first), (4,85,1,first),
-                                           (6,341,1,first), (0,4,3,third)):
+                                           (6,341,1,first), (0,4,3,third),
+                                           (1,11,4,fourth), (5,181,4,fourth),
+                                           (7,725,4,fourth), (7,739,4,fourth)):
                     if x%3 != base%3 or 2**(s+b) >= 3**h:
                         continue
                     q = ((x-base)//3) * pow(4*2**b,-1,3**h)
@@ -98,7 +102,12 @@ def forward():
                 # This inverse has already spent one odd move.
                 q = (x-1)*pow(4,-1,3**(h+1))
                 save(third,3,q,3**(h+1))
-    return first,bytearray(map(min,zip(first,third)))
+    return first, bytearray(map(min, zip(first, third))), fourth
+
+
+def forward():
+    """The original through-three tables, including code 4 for a miss."""
+    return tables()[:2]
 
 
 def cells():

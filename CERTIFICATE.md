@@ -28,6 +28,14 @@ The interval covers exactly one period of this workbench's residue table. Indepe
 
 [Four complete progressions](docs/WHOLE-ADDRESSES.md) reduce the earlier count of 44,074 parent addresses to **44,070**. Split each into 729 ternary refinements. The [direct test](docs/DIRECT-SPECTRUM.md) and the [first three target steps](docs/MOVING-CUT.md) together exclude 882,239 of 32,127,030 refined classes as possible least failing checkpoints. Every parent still has surviving refinements. The finite bound above is unchanged.
 
+The [fourth tick](docs/FOURTH-TICK.md) raises that count to 1,530,869 and leaves at least 122 refinements per parent. The [replacement theorem](docs/PERSISTENT-VISITORS.md) also gives a uniform guarantee for visits above the verified interval at bounded prices and deadlines. The [new cover equivalence](CollatzMarks/VisitRay/Cover.lean) keeps the question of unrestricted deadlines open.
+
+The [next two ticks](docs/FIFTH-SIXTH.md) exclude another 191 refinements for a total of 1,531,060. They leave all 44,070 parents represented. The [revised coverage criterion](CollatzMarks/Fifth/Exit.lean) retains the ordinary target and the earlier binary filters.
+
+The [seventh tick](docs/SEVENTH.md) adds 7,797 at price twelve. At 231,413 a further refinement clears at price fourteen, leaving 30,588,172 on the original grid after this targeted extension. [The coverage statement](CollatzMarks/Seventh/Exit.lean) keeps the finer partial exclusions too.
+
+[Adaptive meetings](docs/NEIGHBOR.md) exclude 1,434 whole parents. The combined test leaves **42,636 parents** with **29,600,332 refinements**. [The overlap proof](CollatzMarks/Neighbor/Final.lean) subtracts the one refinement already cleared at price fourteen. The deadline can now depend on the input. [The remaining condition](CollatzMarks/Neighbor/Exit.lean) still quantifies over every index in a surviving progression.
+
 For a short replay, compare the opposite answers from the same partial reading.
 
 ```sh

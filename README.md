@@ -2,6 +2,28 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## Let the meeting time depend on the start
+
+[Two smaller visitors](docs/NEIGHBOR.md) settle the entire 231,413 family. Together with 32 more routes, they exclude 1,434 whole classes of potential least failures. Try `python3 -B scripts/neighbor.py --target 231413` to replay the meeting at 370,696. [Lean client](checks/NeighborClient.lean)
+
+## What changes at seven?
+
+[The seventh tick](docs/SEVENTH.md) rules out 7,797 more refined classes under the twelve-extra-odd-move limit. Only fourteen refinements remain at address 231,413. One of those clears completely at price fourteen. Try `python3 -B scripts/seventh_tick.py --target 4541441` or [inspect the Lean client](checks/SeventhClient.lean).
+
+## What changes at five and six?
+
+[The fifth and sixth ticks](docs/FIFTH-SIXTH.md) add 135 and 56 exclusions on the same refined grid. On the surviving binary branches only one progression first meets at six. Try `python3 -B scripts/six_step.py --target 14949545` or [read the client](checks/FifthClient.lean) for the exception outside those branches.
+
+## What does the fourth tick buy?
+
+[One more target tick](docs/FOURTH-TICK.md) excludes **648,630 more** possible least-failure classes at twelve extra odd moves. It leaves 30,596,161 of 32,127,030 refinements. All 44,070 parents still have survivors. Try `python3 -B scripts/fourth_cut.py --target 4495481`.
+
+[Two routes from 5 to 1](docs/PERSISTENT-VISITORS.md) give opposite results when lifted alongside 17. Above the verified floor, a successful visitor can always be replaced by one that stays smaller throughout the matched progression for deadlines through 610 and allowances through 305.
+
+## When can one small exception spoil every modulus?
+
+[The sixth tick](docs/VISIT-RAYS.md) is the first such deadline with zero extra odd moves. For checkpoints above 5 the modulus 128 suffices. Include 5 itself and no positive modulus suffices. The general proof gives eventual periodicity for every fixed deadline and allowance.
+
 ## What changes when the target moves?
 
 [The first three steps](docs/MOVING-CUT.md) rule out **95,672 additional refined classes** as least failing checkpoints. Step two adds none. At step three, 6,653 and 19,138,529 have opposite answers despite agreeing modulo 3^14. Try `python3 -B scripts/moving_cut.py --remainder 6653` or [read the separate client](checks/MovingCutClient.lean).
