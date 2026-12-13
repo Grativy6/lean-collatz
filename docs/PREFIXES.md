@@ -1,5 +1,7 @@
 # An earlier low score still counts
 
+[Four whole addresses and the next trit](WHOLE-ADDRESSES.md) takes this comparison further. The clock correction below is included in the newer test at shortcut 43.
+
 The [original count](THINNING.md) tested a single horizon on the
 44,074 possible addresses for a least failing checkpoint. Keep
 the same 352 additional binary digits per address. There are

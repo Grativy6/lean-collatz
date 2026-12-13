@@ -2,9 +2,15 @@
 
 **The unrestricted Collatz conjecture remains open.** This Lean 4 project proves that every positive start through **4,478,976** reaches 1 and gives exact results about infinite families of paths. Christopher D. Pang’s starting idea was to record the number of halvings after each odd step. These counts are the marks.
 
+## Four whole addresses
+
+[Every lift has a smaller partner](docs/WHOLE-ADDRESSES.md) on four more arithmetic progressions, leaving **44,070** candidate addresses modulo 4,478,976. Try `python3 -B scripts/whole_addresses.py 614299865` for one meeting.
+
+The same odd count can allow two different answers. Keeping the current value modulo 27 cuts a further **75.514%** of the refinements left by the earlier checks at depth 352. [Try indices 137 and 225](checks/LocalFloorClient.lean).
+
 ## What happened before the last tick?
 
-[Checking every prefix](docs/PREFIXES.md) keeps **4.522512%** of the cells allowed by the old final score on the same 352-bit refinement. Each of the 44,074 parent addresses still has surviving children. A separate pair of clocks resolves more children of 236,201. The pointwise obligation remains open.
+[Checking every prefix](docs/PREFIXES.md) keeps **4.522512%** of the cells allowed by the old final score on the same 352-bit refinement. In that earlier test each of the 44,074 parent addresses had surviving children. A separate pair of clocks resolves more children of 236,201. The pointwise obligation remains open.
 
 [Changing the visitor’s initial climb](docs/CLIMBS.md) turns a missed comparison into two successful lengths on one family. Another has eight lengths in three groups. Try `python3 -B scripts/read_climbs.py 23 4933` or `python3 -B scripts/read_prefixes.py --check`.
 
@@ -159,13 +165,13 @@ The two starts give the same **199 readings** modulo 1,679,616, including 4 → 
 
 **[Replay the finite certificate](CERTIFICATE.md)**. Lean proves that all **4,478,976** positive starts in the first period reach 1. The same page links the 77 infinite-family witnesses and the reduction of unrestricted Collatz to the single progression `17 + 384q`.
 
-The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. The split proofs remove **623** homes for a least failing checkpoint, leaving **44,074** on the original period. The all-index obligation remains open.
+The [seven-step handoff](docs/AFTER-SEVEN.md) reads a smaller seventeen-family index from subsequent marks. The first split proofs removed **623** homes for a least failing checkpoint. The [new return proof](docs/WHOLE-ADDRESSES.md) removes **four more**. The all-index obligation remains open.
 
 At **236,201** no smaller checkpoint ever reaches the start, yet one joins its orbit exactly 42 steps later. The [reverse-depth certificate](docs/REVERSE-DEPTH.md) classifies direct visits through fourteen odd updates and constructs entire families whose minimum meeting cost through a chosen time is any prescribed integer from ten upward.
 
 [One start, three clocks](docs/THREE-CLOCKS.md) gives exact first meetings at **0, 3 and 42** under three companion rules. A partner formula reduces the unrestricted question to a transfer between 3q + 2 and 18q + 13. The conditional period test has a smaller upper bound. Try `python3 -B scripts/three_clocks.py`.
 
-**How small can the unresolved part get?** The [counting proof](docs/THINNING.md) splits each of those 44,074 addresses by 352 more binary digits. The exact remaining share is about **0.26849 of one original address**. Every parent still has surviving children. The unresolved condition is whether every fixed natural index eventually exits.
+**How small can the unresolved part get?** The [counting proof](docs/THINNING.md) splits each of the earlier 44,074 addresses by 352 more binary digits. That single score left about **0.26849 of one original address**. Including the new tests leaves about **0.00297311** in the same units. The unresolved condition is whether every fixed natural index eventually exits.
 
 The [two clocks](docs/LINEAR-WINDOWS.md) show how to find an actual cheaper companion, what a receipt can tell you about it and how much work a fixed budget can miss. For a concrete answer run `python3 -B scripts/read_frontier.py --quotient 0`.
 
@@ -207,7 +213,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and thirteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,308 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs twenty-five receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and seventeen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,714 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs thirty-two receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 
