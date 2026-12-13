@@ -8,6 +8,8 @@
 
 The same odd count can allow two different answers. Keeping the current value modulo 27 cuts a further **75.514%** of the refinements left by the earlier checks at depth 352. [Try indices 137 and 225](checks/LocalFloorClient.lean).
 
+[Why 25?](docs/WHY-25.md) At 24 repeats a price already rules out the height-12 family. At 25 and above the score passes through the defining prefix. The clock proof still gives a smaller partner. [Check the two clocks](checks/HorizonClient.lean) or run `python3 -B scripts/clock_intersection.py --check`.
+
 ## What happened before the last tick?
 
 [Checking every prefix](docs/PREFIXES.md) keeps **4.522512%** of the cells allowed by the old final score on the same 352-bit refinement. In that earlier test each of the 44,074 parent addresses had surviving children. A separate pair of clocks resolves more children of 236,201. The pointwise obligation remains open.
@@ -213,7 +215,7 @@ With Python 3.10+ and Elan installed, run this from the checkout:
 python3 scripts/verify.py --fetch-cache
 ```
 
-The driver checks the original Python receipt and seventeen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,714 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs thirty-two receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
+The driver checks the original Python receipt and eighteen arithmetic readers, builds with **Lean 4.33.1**, audits the transitive axioms of [3,767 named declarations](CollatzMarks/Audit.lean), replays the project modules with `leanchecker` and runs thirty-three receiving clients. Once dependencies are present, `python3 scripts/verify.py` repeats the checks. Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 For the additional target comparison, pass `--upstream /path/to/formal-conjectures` with that checkout at `257e56652a37ca1bc24f201bb6eb248e558ab8c3`. The separate client checks the actual Wikipedia and Erdős 1135 target types by definitional equality and uses the pinned ordinary step for the specimen. [Compatibility client](checks/AgainstUpstream.lean) · [Verification receipt](receipts/README.md)
 

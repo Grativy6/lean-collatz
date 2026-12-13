@@ -114,6 +114,8 @@ lake build CollatzMarks.LocalFloor.Census
 lake env lean -DwarningAsError=true checks/LocalFloorClient.lean
 ```
 
+[Why 25?](WHY-25.md) counts the additional removals from the height-12 clock proof and gives the exact threshold for all repeat counts.
+
 ## Unresolved
 
 Every remaining address has a passing refinement at every finite depth.
